@@ -11,17 +11,17 @@
 html,body{height:100%;background:#05070a}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f1ea;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 #stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#05070a}
-.layer{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .7s ease-in-out;pointer-events:none}
+.layer{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .35s ease-in-out;pointer-events:none}
 .layer video{width:100%;height:100%;object-fit:cover;display:block}
 video::-webkit-media-controls,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .shade{position:absolute;left:0;right:0;height:130px;pointer-events:none;z-index:3}
 .shade.top{top:0;height:90px;background:linear-gradient(to bottom,rgba(0,0,0,.28),transparent)}
 .shade.bottom{display:none}
-header{position:absolute;left:0;top:0;z-index:5;padding:14px 18px;opacity:.88;text-shadow:0 1px 6px rgba(0,0,0,.75)}
-.logoRow{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.logoText{font-family:Georgia,"Times New Roman",serif;font-size:17px;letter-spacing:.34em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.92)}
-.logoText b{color:rgba(255,255,255,.92);font-weight:400}
-.eloRow{display:flex;align-items:center;gap:8px;margin-top:2px}
+header{position:absolute;left:0;top:0;z-index:5;padding:10px 14px;opacity:.62;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+.logoRow{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.logoText{font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.26em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.62)}
+.logoText b{color:rgba(255,255,255,.62);font-weight:400}
+.eloRow{display:flex;align-items:center;gap:8px;margin-top:1px}
 .elo{display:inline-flex;align-items:center;gap:6px;background:rgba(90,96,104,.88);color:#fff;border-radius:2px;padding:2px 9px;font-size:10px;font-weight:700;letter-spacing:.3em}
 .elo i{width:5px;height:5px;border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite}
 .tagline{font-size:11px;color:rgba(255,255,255,.82)}
@@ -83,7 +83,7 @@ header{position:absolute;left:0;top:0;z-index:5;padding:14px 18px;opacity:.88;te
 .no-gfx header,.no-gfx #bpClock,.no-gfx #weatherBar,.no-gfx #infoCard,.no-gfx .shade{display:none}
 [hidden]{display:none!important}
 @media (max-width:640px){
-  .logoText{font-size:19px}.tagline,#bpDate,#placeSub .sub,#wCond,.wItem,#wMeta,#volume{display:none}
+  .logoText{font-size:11px}.tagline,#bpDate,#placeSub .sub,#wCond,.wItem,#wMeta,#volume{display:none}
   #placeName{font-size:19px}#wTemp{font-size:25px}#wIcon{font-size:22px}
   #bpTime{font-size:16px}header{padding:11px 13px}#bpClock{padding:13px}
   #weatherBar{padding:8px 13px calc(8px + env(safe-area-inset-bottom))}
@@ -93,7 +93,10 @@ header{position:absolute;left:0;top:0;z-index:5;padding:14px 18px;opacity:.88;te
 }
 
 .logoMark{width:118px;height:30px;flex:none;opacity:.95;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
-.logoText{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+header .logoMark{width:62px;height:16px;opacity:.55;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+header .elo{background:rgba(90,96,104,.55);color:rgba(255,255,255,.88);padding:1px 6px;font-size:8px;letter-spacing:.26em}
+header .elo i{width:4px;height:4px}
+.logoText{text-shadow:0 1px 3px rgba(0,0,0,.55)}
 #infoCard{position:absolute;left:18px;bottom:84px;z-index:5;width:min(400px,calc(100vw - 36px));background:transparent;border:0;padding:6px 2px;opacity:.92;text-shadow:0 1px 7px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95);pointer-events:none}
 #infoTitle{font-size:11px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.85);text-transform:uppercase}
 #infoFact{margin-top:4px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -103,9 +106,9 @@ header{position:absolute;left:0;top:0;z-index:5;padding:14px 18px;opacity:.88;te
 #listPager button:disabled{opacity:.35}
 #pageInfo{font-size:12px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 body.weak .elo i,body.weak .camItem.active .dot{animation:none}
-body.weak .layer{transition:opacity .45s linear}
-@media (max-height:620px){#infoCard{bottom:76px;padding:9px 12px}#infoFact{font-size:13px;-webkit-line-clamp:2}#infoMeta{display:none}.logoMark{width:96px;height:25px}}
-@media (max-width:640px){#infoCard{left:10px;bottom:70px;width:calc(100vw - 20px);padding:9px 12px}#infoFact{font-size:13px;-webkit-line-clamp:2}#infoMeta{display:none}.logoMark{width:96px;height:25px}}
+body.weak .layer{transition:opacity .28s linear}
+@media (max-height:620px){#infoCard{bottom:76px;padding:9px 12px}#infoFact{font-size:13px;-webkit-line-clamp:2}#infoMeta{display:none}.logoMark{width:96px;height:25px}header .logoMark{width:54px;height:14px}}
+@media (max-width:640px){#infoCard{left:10px;bottom:70px;width:calc(100vw - 20px);padding:9px 12px}#infoFact{font-size:13px;-webkit-line-clamp:2}#infoMeta{display:none}.logoMark{width:96px;height:25px}header .logoMark{width:54px;height:14px}}
 @media (prefers-reduced-motion:reduce){.elo i,.camItem.active .dot{animation:none}.layer{transition:none}}
 </style>
 </head>
@@ -154,19 +157,19 @@ body.weak .layer{transition:opacity .45s linear}
 
   <div id="controls" hidden>
     <div id="controlBar">
-      <button type="button" id="btnPrev" aria-label="Előző kamera" title="Előző kamera">‹</button>
-      <button type="button" id="btnHold" aria-label="Kamera tartása" title="Kamera tartása / automatikus váltás">❚❚</button>
-      <button type="button" id="btnNext" aria-label="Következő kamera" title="Következő kamera">›</button>
-      <button type="button" id="btnShuffle" class="on" aria-label="Kevert sorrend ki- és bekapcsolása" title="Kevert sorrend">⇄</button>
+      <button type="button" id="btnPrev" aria-label="Előző kamera">‹</button>
+      <button type="button" id="btnHold" aria-label="Kamera tartása">❚❚</button>
+      <button type="button" id="btnNext" aria-label="Következő kamera">›</button>
+      <button type="button" id="btnShuffle" class="on" aria-label="Kevert sorrend ki- és bekapcsolása">⇄</button>
       <span class="sep"></span>
-      <button type="button" id="btnMusic" aria-label="Zene szüneteltetése vagy indítása" title="Zene">♪</button>
-      <button type="button" id="btnNextTrack" aria-label="Következő zeneszám" title="Következő zeneszám">▶|</button>
-      <button type="button" id="btnMute" aria-label="Némítás" title="Némítás (M)">🔊</button>
+      <button type="button" id="btnMusic" aria-label="Zene szüneteltetése vagy indítása">♪</button>
+      <button type="button" id="btnNextTrack" aria-label="Következő zeneszám">▶|</button>
+      <button type="button" id="btnMute" aria-label="Némítás">🔊</button>
       <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Hangerő">
       <span class="sep"></span>
-      <button type="button" id="btnList" aria-label="Kameralista" title="Kameralista">☰</button>
-      <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása" title="Grafika">◐</button>
-      <button type="button" id="btnFs" aria-label="Teljes képernyő" title="Teljes képernyő (F)">⛶</button>
+      <button type="button" id="btnList" aria-label="Kameralista">☰</button>
+      <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
+      <button type="button" id="btnFs" aria-label="Teljes képernyő">⛶</button>
     </div>
     <div id="nowPlaying"></div>
   </div>
@@ -231,9 +234,9 @@ function startLayer(layer, camIdx){
     video.src = cam.stream;
   } else if (window.Hls && Hls.isSupported()){
     var hls = new Hls({
-      enableWorker: true, lowLatencyMode: false, capLevelToPlayerSize: true,
+      enableWorker: true, lowLatencyMode: false, capLevelToPlayerSize: true, startLevel: 0,
       maxBufferLength: WEAK ? 24 : 30, maxMaxBufferLength: 45, backBufferLength: 0,
-      liveSyncDurationCount: 3, liveMaxLatencyDurationCount: 8,
+      liveSyncDurationCount: 2, liveMaxLatencyDurationCount: 8,
       manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, fragLoadingMaxRetry: 6,
       fragLoadingRetryDelay: 500, manifestLoadingRetryDelay: 500
     });
@@ -264,7 +267,7 @@ function startLayer(layer, camIdx){
     layer.ready = true; failStreak = 0;
     if (layer === front){ progTime = layer.video.currentTime; progAt = Date.now(); freezeStage = 0; }
     if (layer === front) $("connecting").hidden = true;
-    if (layer === back && pendingSwitch) setTimeout(swapToNext, 60);
+    if (layer === back && pendingSwitch) swapToNext();
   });
   layer.video.addEventListener("canplay", function(){
     if (layer.camIdx >= 0 && layer.video.paused){ var cp = layer.video.play(); if (cp && cp.catch) cp.catch(function(){}); }
@@ -312,7 +315,7 @@ function swapToNext(){
     leaving.el.style.opacity = 0; leaving.el.style.zIndex = 0;
     stopLayer(leaving); leaving.camIdx = nextIdx;
     if (!WEAK) startLayer(leaving, nextIdx);
-  }, WEAK ? 750 : 1400);
+  }, WEAK ? 380 : 480);
 }
 function requestAdvance(){
   if (leavingLayer === back){ pendingSwitch = true; return; }
@@ -390,8 +393,12 @@ setInterval(function(){
   pendingSince = 0;
   if (!front.ready) return;
   if (hold){ switchAt = now - Math.min(DWELL_SEC, (now - switchAt) / 1000) * 1000; return; }
-  if ((now - switchAt) / 1000 >= DWELL_SEC) requestAdvance();
-}, 500);
+  var elapsedSec = (now - switchAt) / 1000;
+  /* következő kamera előkapcsolása 5 mp-pel a váltás előtt (gyenge eszközön is),
+     így a váltás pillanatában már futó képre úszunk át */
+  if (!back.loaded && back.camIdx >= 0 && elapsedSec >= DWELL_SEC - 5) startLayer(back, back.camIdx);
+  if (elapsedSec >= DWELL_SEC) requestAdvance();
+}, 250);
 
 /* ---------- helyszín, óra, időjárás ---------- */
 var weatherById = {}, weatherState = "loading";
@@ -625,11 +632,19 @@ function pokeControls(){
   hideTimer = setTimeout(function(){
     if (!$("listPanel").hidden) return;
     c.style.opacity = 0; c.style.pointerEvents = "none";
-  }, 4500);
+  }, document.fullscreenElement ? 2500 : 4500);
 }
 $("stage").addEventListener("mousemove", pokeControls);
 $("stage").addEventListener("touchstart", pokeControls, { passive: true });
 
+document.addEventListener("fullscreenchange", function(){
+  if (!document.fullscreenElement) return;
+  clearTimeout(hideTimer);
+  var c = $("controls");
+  c.style.opacity = 0; c.style.pointerEvents = "none";
+  $("notice").hidden = true;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+});
 function toggleFullscreen(){
   if (document.fullscreenElement){ document.exitFullscreen().catch(function(){}); }
   else if (document.documentElement.requestFullscreen){
@@ -691,7 +706,7 @@ $("btnGfx").addEventListener("click", function(){
   $("stage").classList.toggle("no-gfx");
   pokeControls();
 });
-$("btnFs").addEventListener("click", function(){ toggleFullscreen(); pokeControls(); });
+$("btnFs").addEventListener("click", function(){ toggleFullscreen(); if (document.activeElement) document.activeElement.blur(); });
 
 document.addEventListener("keydown", function(e){
   if (!started){ if (e.key === "Enter") startBroadcast(); return; }
