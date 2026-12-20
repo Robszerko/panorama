@@ -401,18 +401,40 @@ setInterval(function(){
 }, 250);
 
 /* ---------- helyszín, óra, időjárás ---------- */
-var weatherById = {}, weatherState = "loading";
+var weatherById = {}, weatherState = "loading", lastDayKey = "";
 function fmt(n, d){ return n === null || n === undefined ? "—" : Number(n).toFixed(d || 0).replace(".", ","); }
 function hhmm(iso){ if (!iso) return "—"; var m = String(iso).match(/T(\d{2}:\d{2})/); return m ? m[1] : "—"; }
-function wmo(code){
+function isoMinutes(iso){
+  var m = iso && String(iso).match(/T(\d{2}):(\d{2})/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+function localMinutes(tz){
+  try {
+    var parts = new Intl.DateTimeFormat("hu-HU", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz }).formatToParts(new Date());
+    var h = 0, mi = 0;
+    parts.forEach(function(x){ if (x.type === "hour") h = Number(x.value) % 24; if (x.type === "minute") mi = Number(x.value); });
+    return h * 60 + mi;
+  } catch (e) { return null; }
+}
+/* nappal/éjszaka a helyszín pontos helyi ideje és napkelte/napnyugta alapján */
+function isDayAt(cam, w){
+  var now = localMinutes(cam.tz), rise = w && isoMinutes(w.sunrise), set = w && isoMinutes(w.sunset);
+  if (now !== null && rise !== null && set !== null && rise !== set){
+    return set > rise ? (now >= rise && now < set) : (now >= rise || now < set);
+  }
+  if (w && (w.isDay === 0 || w.isDay === 1)) return w.isDay === 1;
+  return now === null ? true : (now >= 360 && now < 1080);
+}
+function wmo(code, isDay){
   if (code === null || code === undefined) return ["☁", "—"];
-  if (code === 0) return ["☀", "Derült"];
-  if (code === 1) return ["🌤", "Többnyire derült"];
-  if (code === 2) return ["⛅", "Változóan felhős"];
+  if (code === 0) return [isDay ? "☀" : "🌙", "Derült"];
+  if (code === 1) return [isDay ? "🌤" : "🌛", "Többnyire derült"];
+  if (code === 2) return [isDay ? "⛅" : "🌥", "Változóan felhős"];
   if (code === 3) return ["☁", "Borult"];
   if (code === 45 || code === 48) return ["🌫", "Köd"];
-  if (code >= 51 && code <= 57) return ["🌦", "Szitálás"];
-  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return ["🌧", "Eső"];
+  if (code >= 51 && code <= 57) return [isDay ? "🌦" : "🌧", "Szitálás"];
+  if (code >= 80 && code <= 82) return [isDay ? "🌦" : "🌧", "Zápor"];
+  if (code >= 61 && code <= 67) return ["🌧", "Eső"];
   if ((code >= 71 && code <= 77) || code === 85 || code === 86) return ["🌨", "Havazás"];
   if (code >= 95) return ["⛈", "Zivatar"];
   return ["☁", "Változékony"];
@@ -437,7 +459,8 @@ function renderWeather(){
     if (r) r.addEventListener("click", function(){ fetchWeather(true); });
     return;
   }
-  var c = wmo(w.weatherCode);
+  var dayNow = isDayAt(cam, w); lastDayKey = cam.id + ':' + (dayNow ? 'd' : 'n');
+  var c = wmo(w.weatherCode, dayNow);
   box.innerHTML =
     '<span id="wIcon">' + c[0] + '</span><span id="wTemp">' + fmt(w.temperature, 1) + '°</span>' +
     '<span id="wCond">' + c[1] + '<br>hőérzet ' + fmt(w.apparent, 1) + '°</span>' +
@@ -447,7 +470,7 @@ function renderWeather(){
     '<span id="wMeta">Open-Meteo ' + hhmm(w.observedAt) + '<br>' + esc(cam.source) + '</span>';
 }
 function fetchWeather(force){
-  var CACHE_KEY = "panorama-tv-weather-v2", CACHE_MS = 10 * 60 * 1000;
+  var CACHE_KEY = "panorama-tv-weather-v3", CACHE_MS = 10 * 60 * 1000;
   if (!force){
     try {
       var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
@@ -459,7 +482,7 @@ function fetchWeather(force){
   var lats = CAMS.map(function(c){ return c.lat; }).join(",");
   var lons = CAMS.map(function(c){ return c.lon; }).join(",");
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lats + "&longitude=" + lons +
-    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m" +
+    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,is_day" +
     "&daily=sunrise,sunset&timezone=auto&forecast_days=1";
   fetch(url).then(function(res){
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -475,7 +498,7 @@ function fetchWeather(force){
         windSpeed: c.wind_speed_10m, windDirection: c.wind_direction_10m,
         sunrise: e.daily && e.daily.sunrise && e.daily.sunrise[0],
         sunset: e.daily && e.daily.sunset && e.daily.sunset[0],
-        observedAt: c.time
+        observedAt: c.time, isDay: c.is_day
       };
     });
     if (Object.keys(out).length === 0) throw new Error("üres válasz");
@@ -494,6 +517,11 @@ function fmtTime(tz){
 }
 function tickClock(){
   $("placeTime").textContent = fmtTime(CAMS[currentIdx].tz);
+  var cw = weatherById[CAMS[currentIdx].id];
+  if (cw && cw.temperature !== null && cw.temperature !== undefined){
+    var dk = CAMS[currentIdx].id + ':' + (isDayAt(CAMS[currentIdx], cw) ? 'd' : 'n');
+    if (lastDayKey && dk !== lastDayKey) renderWeather();
+  }
   $("bpTime").textContent = fmtTime("Europe/Budapest");
   $("bpDate").textContent = dateFmt.format(new Date());
 }
