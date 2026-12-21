@@ -52,12 +52,16 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #startScreen p{margin-top:16px;max-width:540px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.9)}
 #startBtn{margin-top:28px;display:inline-flex;align-items:center;gap:11px;background:#c9a45c;color:#14100a;border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:800;cursor:pointer}
 #startBtn:hover{filter:brightness(1.1)}
-#startBtn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
+#startBtn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
+.apkLink{display:inline-flex;align-items:center;justify-content:center;color:#f4f1ea;text-decoration:none;border-radius:999px;cursor:pointer;line-height:1}
+#startApk{margin-top:14px;padding:9px 18px;border:1px solid rgba(255,255,255,.35);background:rgba(20,28,36,.34);font-size:13px;font-weight:700}
+#startApk:hover{background:rgba(255,255,255,.15)}
 #startNote{margin-top:15px;font-size:12px;color:rgba(255,255,255,.72)}
 #controls{position:absolute;right:3.2vw;bottom:3.4vh;z-index:8;transition:opacity .5s;text-align:right;max-width:92vw;contain:layout paint}
 #controlBar{display:flex;align-items:center;gap:2px;background:rgba(20,28,36,.34);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 7px}
 #controlBar button{background:transparent;color:#f4f1ea;border:0;border-radius:999px;min-width:26px;height:26px;padding:0 5px;font-size:13px;cursor:pointer;line-height:1}
-#controlBar button:hover{background:rgba(255,255,255,.15)}
+#controlBar button:hover,#controlBar .apkLink:hover{background:rgba(255,255,255,.15)}
+#controlBar .apkLink{min-width:26px;height:26px;padding:0 7px;font-size:11px;font-weight:800;letter-spacing:.04em}
 #controlBar button.on{color:#c9a45c}
 .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
 #volume{width:54px;accent-color:#c9a45c}
@@ -89,6 +93,7 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
   #startScreen h1{font-size:34px}#startScreen{padding-bottom:104px}
   #controls{right:10px;bottom:10px}#listPanel{bottom:64px;right:10px}
   #controlBar button{min-width:28px;height:28px;font-size:12px;padding:0 3px}
+  #controlBar .apkLink{min-width:28px;height:28px;padding:0 5px;font-size:10px}
 }
 
 header .elo{opacity:.92}header .elo i{width:6px;height:6px}
@@ -135,7 +140,8 @@ body.weak header{opacity:.95}
   <div id="startScreen"><h1>PANORÁMA <b>TV</b></h1>
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Háromszáz élő kamera a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — turisztikai, szöveg nélküli zenékkel.</p>
-    <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button>
+    <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
+    <a id="startApk" class="apkLink" href="https://muse.ai/files/912407938612973/1844954856757250/gm7qmrtj9lo6a6ax18gb0au8/panorama-tv-0.1.4.apk" download="panorama-tv-0.1.4.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · 1000 kamera · 200 turisztikai zene</div>
   </div>
 
@@ -159,6 +165,7 @@ body.weak header{opacity:.95}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
+      <a id="btnApk" class="apkLink" href="https://muse.ai/files/912407938612973/1844954856757250/gm7qmrtj9lo6a6ax18gb0au8/panorama-tv-0.1.4.apk" download="panorama-tv-0.1.4.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" tabindex="-1" aria-hidden="true">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -874,11 +881,13 @@ function pokeControls(){
   clearTimeout(hideTimer);
   hideTimer = setTimeout(function(){
     if (!$("listPanel").hidden) return;
+    if ($("controls").contains(document.activeElement)){ lastPoke = 0; pokeControls(); return; }
     hideControls();
   }, document.fullscreenElement ? 1800 : 4500);
 }
 $("stage").addEventListener("mousemove", pokeControls);
 $("stage").addEventListener("touchstart", pokeControls, { passive: true });
+$("controls").addEventListener("focusin", pokeControls);
 
 document.addEventListener("fullscreenchange", function(){
   if (!document.fullscreenElement) return;
@@ -951,9 +960,10 @@ $("btnGfx").addEventListener("click", function(){
 $("btnFs").addEventListener("click", function(){ toggleFullscreen(); if (document.activeElement) document.activeElement.blur(); });
 
 document.addEventListener("keydown", function(e){
-  if (!started){ if (e.key === "Enter") startBroadcast(); return; }
+  if (!started){ if (e.key === "Enter" && !(e.target && e.target.classList && e.target.classList.contains("apkLink"))) startBroadcast(); return; }
   var t = e.target;
   if (t && t.tagName === "INPUT" && t.type !== "range") return;
+  if (t && $("controls").contains(t) && e.key.indexOf("Arrow") === 0){ pokeControls(); return; }
   if (e.key === "ArrowRight") requestAdvance();
   else if (e.key === "ArrowLeft") $("btnPrev").click();
   else if (e.key === "ArrowUp"){ volume = Math.min(1, volume + 0.1); muted = false; $("volume").value = volume; if (!fading) activeAudio.volume = targetVol(); }
