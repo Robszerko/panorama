@@ -29,22 +29,21 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #localPill{display:none;gap:7px;align-items:center;margin-top:9px;background:rgba(0,0,0,.42);border-radius:999px;padding:4px 12px;font-size:13px}
 #localPill .dim{color:rgba(255,255,255,.7)}
 #localTime{font-weight:800;font-variant-numeric:tabular-nums}
-#placeCard{position:absolute;left:3.2vw;top:3.4vh;z-index:5;width:min(205px,30vw);background:linear-gradient(160deg,rgba(20,28,36,.30),rgba(20,28,36,.16));text-shadow:0 1px 3px rgba(0,0,0,.75);border-left:2px solid rgba(201,164,92,.85);border-radius:0 8px 8px 0;padding:7px 10px 8px;pointer-events:none;contain:layout paint}
-#placeName{font-size:13.5px;font-weight:800;line-height:1.15;letter-spacing:.01em}
+#placeCard{position:absolute;left:3.2vw;top:3.4vh;z-index:5;width:min(258px,34vw);background:linear-gradient(160deg,rgba(20,28,36,.30),rgba(20,28,36,.16));text-shadow:0 1px 3px rgba(0,0,0,.75);border-left:2px solid rgba(201,164,92,.85);border-radius:0 8px 8px 0;padding:7px 10px 8px;pointer-events:none;contain:layout paint}
+#placeName{display:block;font-size:14px;font-weight:800;line-height:1.25;letter-spacing:.01em;overflow-wrap:break-word}
 #placeTime{display:block;margin-top:1px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;color:#e8c37a}
-#placeSub{display:block;margin-top:1px;font-size:10px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#placeSub{display:block;margin-top:2px;font-size:10.5px;line-height:1.4;color:rgba(255,255,255,.88);overflow-wrap:break-word}
 /* kompakt függőleges időjárás-kártya oldalt, broadcast stílusban */
-#weatherInfo{position:absolute;right:3.2vw;top:50%;transform:translateY(-50%);z-index:6;width:112px;text-shadow:0 1px 3px rgba(0,0,0,.75);display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,rgba(28,42,56,.38),rgba(20,28,36,.46));border:1px solid rgba(201,164,92,.5);border-radius:10px;padding:0 9px 8px;overflow:hidden;pointer-events:none;contain:layout paint}
-.wTitle{margin:0 -9px;padding:5px 9px 4px;background:rgba(201,164,92,.14);border-bottom:1px solid rgba(201,164,92,.45);color:#e8c37a;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;letter-spacing:.24em}.wHead{display:flex;align-items:center;gap:10px;padding-top:2px}
+#weatherInfo{position:absolute;right:3.2vw;top:50%;transform:translateY(-50%);z-index:6;width:142px;text-shadow:0 1px 3px rgba(0,0,0,.75);display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,rgba(28,42,56,.38),rgba(20,28,36,.46));border:1px solid rgba(201,164,92,.5);border-radius:10px;padding:0 9px 8px;overflow:hidden;pointer-events:none;contain:layout paint}
+.wTitle{margin:0 -9px;padding:5px 9px 4px;background:rgba(201,164,92,.14);border-bottom:1px solid rgba(201,164,92,.45);color:#e8c37a;font-size:9.5px;line-height:1.35;text-align:center;overflow-wrap:break-word;font-weight:800;letter-spacing:.18em}.wHead{display:flex;align-items:center;gap:10px;padding-top:2px}
 #wIcon{font-size:17px;line-height:1}
 #wTemp{font-size:17px;font-weight:800;line-height:1}
-#wCond{font-size:10.5px;color:rgba(255,255,255,.94);line-height:1.35;border-bottom:1px solid rgba(201,164,92,.3);padding-bottom:4px}
-.wItem{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;white-space:nowrap;color:rgba(255,255,255,.96)}
+#wCond{font-size:11px;color:rgba(255,255,255,.94);line-height:1.45;overflow-wrap:break-word;border-bottom:1px solid rgba(201,164,92,.3);padding-bottom:4px}
+.wItem{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;line-height:1.45;white-space:nowrap;color:rgba(255,255,255,.96)}
 .wItem b{color:#c9a45c;font-weight:700}
-#wMeta{font-size:8.5px;color:rgba(255,255,255,.7);line-height:1.35;border-top:1px solid rgba(201,164,92,.3);padding-top:4px}
+#wMeta{font-size:9px;color:rgba(255,255,255,.72);line-height:1.45;overflow-wrap:break-word;border-top:1px solid rgba(201,164,92,.3);padding-top:4px}
 #weatherInfo button{pointer-events:auto}
 #weatherRetry{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;cursor:pointer}
-#notice{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:8;width:max-content;max-width:92vw;background:rgba(0,0,0,.72);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;text-align:center}
 #startScreen{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 22px 120px;background:radial-gradient(ellipse at 50% 42%,rgba(5,10,16,.25),rgba(5,10,16,.72) 78%)}
 #startScreen h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:52px;letter-spacing:.14em;margin-top:16px;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 #startScreen h1 b{color:#fff;font-weight:400}
@@ -88,7 +87,7 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
   .logoText{font-size:9px}.tagline,#volume{display:none}
   #placeName{font-size:14px}#placeSub{font-size:9.5px}#placeTime{font-size:10.5px}
   header{right:5vw;top:3.6vh}
-    #weatherInfo{right:10px;bottom:56px;top:auto;transform:none;width:96px;gap:3px;padding:0 8px calc(7px + env(safe-area-inset-bottom));border-radius:9px;padding-bottom:7px}.wTitle{margin:0 -8px;padding:4px 8px 3px}
+    #weatherInfo{right:10px;bottom:56px;top:auto;transform:none;width:122px;gap:3px;padding:0 8px calc(7px + env(safe-area-inset-bottom));border-radius:9px;padding-bottom:7px}.wTitle{margin:0 -8px;padding:4px 8px 3px}
   #wTemp{font-size:18px}#wIcon{font-size:18px}#wCond{font-size:10px;padding-bottom:3px}.wItem{font-size:10px}#wMeta{font-size:8px;padding-top:3px}
   #startScreen h1{font-size:34px}#startScreen{padding-bottom:104px}
   #controls{right:10px;bottom:10px}#listPanel{bottom:64px;right:10px}
@@ -97,10 +96,10 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 }
 
 header .elo{opacity:.92}header .elo i{width:6px;height:6px}
-#infoCard{position:absolute;right:3.2vw;bottom:calc(3.4vh + 52px);z-index:5;width:min(262px,34vw);background:linear-gradient(160deg,rgba(20,28,36,.30),rgba(20,28,36,.16));border-right:2px solid rgba(201,164,92,.85);border-radius:8px 0 0 8px;padding:7px 10px 8px;text-shadow:0 1px 3px rgba(0,0,0,.75);pointer-events:none;contain:layout paint}
+#infoCard{position:absolute;right:3.2vw;bottom:calc(3.4vh + 52px);z-index:5;width:min(304px,36vw);background:linear-gradient(160deg,rgba(20,28,36,.30),rgba(20,28,36,.16));border-right:2px solid rgba(201,164,92,.85);border-radius:8px 0 0 8px;padding:7px 10px 8px;text-shadow:0 1px 3px rgba(0,0,0,.75);pointer-events:none;contain:layout paint}
 #infoTitle{font-size:9.5px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.85);text-transform:uppercase}
-#infoFact{margin-top:2px;font-size:9.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#infoMeta{margin-top:5px;font-size:9.5px;line-height:1.4;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#infoFact{margin-top:3px;font-size:10.5px;line-height:1.5;overflow-wrap:break-word}
+#infoMeta{margin-top:5px;font-size:9.5px;line-height:1.45;color:rgba(255,255,255,.78);overflow-wrap:break-word}
 #listPager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.1)}
 #listPager button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;min-width:42px;height:36px;font-size:18px;cursor:pointer}
 #listPager button:disabled{opacity:.35}
@@ -110,10 +109,10 @@ body.weak .shade{display:none}
 body.weak .layer{transition:opacity .15s linear}
 body.weak #controls{transition:none}
 body.weak header{opacity:.95}
-@media (max-height:620px){#infoCard{width:min(220px,42vw)}#infoFact{font-size:11px;-webkit-line-clamp:2}#infoMeta{display:none}#weatherInfo{top:54%;transform:translateY(-50%);gap:3px;padding:0 8px 7px}.wTitle{margin:0 -8px;padding:4px 8px 3px}#wTemp{font-size:18px}#wIcon{font-size:18px}.wItem{font-size:10px}}
-@media (max-width:640px){#infoCard{right:10px;bottom:64px;width:min(200px,52vw)}#infoFact{font-size:10.5px;-webkit-line-clamp:2}#infoMeta{display:none}}
+@media (max-height:620px){#infoCard{width:min(248px,44vw)}#infoFact{font-size:10.5px;line-height:1.45}#infoMeta{font-size:9px}#weatherInfo{top:54%;transform:translateY(-50%);gap:3px;padding:0 8px 7px}.wTitle{margin:0 -8px;padding:4px 8px 3px}#wTemp{font-size:18px}#wIcon{font-size:18px}.wItem{font-size:10px}}
+@media (max-width:640px){#infoCard{right:10px;bottom:64px;width:min(262px,66vw)}#infoFact{font-size:11px;line-height:1.5}#infoMeta{font-size:9.5px}}
 @media (prefers-reduced-motion:reduce){.elo i,.camItem.active .dot{animation:none}.layer{transition:none}}
-@media (max-width:640px){#placeCard{left:10px;top:10px;width:min(158px,46vw);padding:5px 8px}#weatherInfo{right:10px;top:32%}}
+@media (max-width:640px){#placeCard{left:10px;top:10px;width:min(196px,52vw);padding:6px 9px}#weatherInfo{right:10px;top:30%;bottom:auto}}
 </style>
 </head>
 <body>
@@ -134,13 +133,12 @@ body.weak header{opacity:.95}
   <section id="placeCard" aria-live="polite"><span id="placeName">Budapest</span><span id="placeSub"></span><span id="placeTime">--:--:--</span></section>
   <div id="infoCard"><div id="infoTitle">A helyszínről</div><div id="infoFact"></div><div id="infoMeta"></div></div>
   <aside id="weatherInfo" aria-label="Időjárás"><span id="wText">Időjárás betöltése…</span></aside>
-  <div id="notice" role="status" hidden></div>
 
   <div id="startScreen"><h1>PANORÁMA <b>TV</b></h1>
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Ezer élő kamera a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — turisztikai, szöveg nélküli zenékkel.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.1.6" download="panorama-tv-0.1.6.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.1.7" download="panorama-tv-0.1.7.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · 1000 kamera · 200 turisztikai zene</div>
   </div>
 
@@ -164,7 +162,7 @@ body.weak header{opacity:.95}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.1.6" download="panorama-tv-0.1.6.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.1.7" download="panorama-tv-0.1.7.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" tabindex="-1" aria-hidden="true">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -187,11 +185,57 @@ function $(id){ return document.getElementById(id); }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
+
+/* ---------- éjszakai mód ----------
+   22:00–06:00 Europe/Budapest idő szerint csak olyan kamera választható
+   automatikusan, ahol helyi idő szerint nappal/kora este van és élet van:
+   helyi 07:00–21:00 sáv (a kamera tz mezője alapján). Ha a részhalmaz
+   30 kameránál kisebb lenne, a sáv fokozatosan tágul (06–22, majd 05–23),
+   végül minden kamera választható. 06:00 után újra minden kamera.
+   Az átállás a következő választástól él, a szóló kamera nem szakad meg.
+   Kézi, listából történő választást a néző felülírhat. */
+var tzHourFmt = {};
+function hourInTz(tz, date){
+  try {
+    if (!tzHourFmt[tz]) tzHourFmt[tz] = new Intl.DateTimeFormat("hu-HU", { hour: "2-digit", hourCycle: "h23", timeZone: tz });
+    var parts = tzHourFmt[tz].formatToParts(date);
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === "hour") return Number(parts[i].value) % 24;
+  } catch (e) {}
+  return null;
+}
+function isNightModeAt(date){
+  var h = hourInTz("Europe/Budapest", date);
+  return h !== null && (h >= 22 || h < 6);
+}
+function eligibleCamsAt(date){
+  var all = CAMS.map(function(_, i){ return i; });
+  if (!isNightModeAt(date)) return all;
+  var hours = {};
+  CAMS.forEach(function(cam){ if (!(cam.tz in hours)) hours[cam.tz] = hourInTz(cam.tz, date); });
+  var bands = [[7, 21], [6, 22], [5, 23]];
+  for (var b = 0; b < bands.length; b++){
+    var lo = bands[b][0], hi = bands[b][1];
+    var list = all.filter(function(i){ var h = hours[CAMS[i].tz]; return h !== null && h >= lo && h < hi; });
+    if (list.length >= 30) return list;
+  }
+  return all;
+}
+var eligibleCacheKey = -1, eligibleCacheSet = null;
+function eligibleSetNow(){
+  var now = Date.now(), key = Math.floor(now / 60000);
+  if (key !== eligibleCacheKey){
+    eligibleCacheKey = key; eligibleCacheSet = {};
+    eligibleCamsAt(new Date(now)).forEach(function(i){ eligibleCacheSet[i] = 1; });
+  }
+  return eligibleCacheSet;
+}
+function isEligibleNow(idx){ return !!eligibleSetNow()[idx]; }
+
 /* ---------- állapot ---------- */
 var started = false, hold = false, shuffleOn = true, pendingSwitch = false;
 var order = CAMS.map(function(_, i){ return i; });
 var currentIdx = 0, nextIdx = 1, switchAt = 0, failStreak = 0;
-var noticeTimer = 0, hideTimer = 0;
+var hideTimer = 0;
 
 /* Kamera shuffle-bag/LRU: minden kamera sorra kerül, ismétlés csak a teljes
    zsák után, új zsák legrégebben játszottakkal kezdődik (localStorage). */
@@ -228,32 +272,61 @@ function buildOrder(startIdx){
   order = [startIdx].concat(camBag);
   saveCamBag();
 }
+function ensureEligibleInBag(excludeA, excludeB){
+  var set = eligibleSetNow();
+  function ok(i){ return !!set[i] && i !== excludeA && i !== excludeB; }
+  if (camBag.some(ok)) return;
+  /* a választható részhalmaz elfogyott a zsákból: LRU sorrendben pótoljuk,
+     a többi (most nem választható) elem a zsákban marad későbbre */
+  var extra = CAMS.map(function(_, i){ return i; }).filter(function(i){ return ok(i) && camBag.indexOf(i) < 0; });
+  extra = shuffle(extra).sort(function(a, b){ return (camPlayed[a] || 0) - (camPlayed[b] || 0); });
+  if (extra.length > 1 && extra[0] === camLast) extra.push(extra.shift());
+  camBag = camBag.concat(extra);
+  saveCamBag();
+}
 function idxAfter(camIdx){
-  if (camIdx !== currentIdx){
-    var pos = order.indexOf(camIdx);
-    if (pos >= 0) return order[(pos + 1) % order.length];
-  }
-  if (!camBag.length) refillCamBag(currentIdx);
-  if (camBag[0] === camLast && camBag.length > 1) camBag.push(camBag.shift());
+  ensureEligibleInBag(currentIdx, camIdx === currentIdx ? -1 : camIdx);
+  var set = eligibleSetNow();
   order = [currentIdx].concat(camBag);
-  return camBag[0];
+  for (var i = 0; i < camBag.length; i++){
+    var idx = camBag[i];
+    if (set[idx] && idx !== currentIdx && idx !== camIdx) return idx;
+  }
+  return camBag.length ? camBag[0] : currentIdx;
 }
 function takeFirstCam(){
   loadCamBag();
-  if (!camBag.length) refillCamBag(-1);
-  var idx = camBag.shift();
-  if (idx === camLast && camBag.length){ camBag.push(idx); idx = camBag.shift(); }
-  return idx;
+  ensureEligibleInBag(-1, -1);
+  var set = eligibleSetNow(), pos = -1, fallback = -1;
+  camBag.forEach(function(idx, i){
+    if (!set[idx]) return;
+    if (fallback < 0) fallback = i;
+    if (pos < 0 && idx !== camLast) pos = i;
+  });
+  if (pos < 0) pos = fallback;
+  if (pos < 0){ refillCamBag(-1); pos = 0; }
+  return camBag.splice(pos, 1)[0];
 }
-function showNotice(msg){
-  var n = $("notice"); n.textContent = msg; n.hidden = false;
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(function(){ n.hidden = true; }, 6000);
-}
+/* Hiba-/verziófelirat az adásképen nincs (bal alsó sarok is üres):
+   a hibák némán, automatikus újrapróbálkozással kezelődnek. */
 
 /* ---------- kamera-rétegek (aktuális + előpufferelt következő) ---------- */
 function makeLayer(el){ return { el: el, video: el.querySelector("video"), hls: null, camIdx: -1, ready: false, loaded: false, since: 0 }; }
 var front = makeLayer($("layerA")), back = makeLayer($("layerB"));
+var manualBackIdx = -1; /* listából kézzel választott kamera: éjszaka is mehet */
+function fixNextEligibility(){
+  if (leavingLayer === back || back.camIdx < 0 || back.camIdx !== nextIdx) return false;
+  if (back.camIdx === currentIdx || back.camIdx === manualBackIdx) return false;
+  if (isEligibleNow(back.camIdx)) return false;
+  var repl = idxAfter(back.camIdx);
+  if (repl === back.camIdx || repl === currentIdx) return false;
+  nextIdx = repl; warmedIdx = -1;
+  if (back.loaded || pendingSwitch){
+    back.el.style.opacity = 0; back.el.style.zIndex = 0;
+    startLayer(back, repl, pendingSwitch || !WEAK);
+  } else { back.camIdx = repl; back.loaded = false; }
+  return true;
+}
 var leavingLayer = null;
 var progTime = -1, progAt = 0, freezeStage = 0, pendingSince = 0;
 var backProgTime = -1, backProgAt = 0;
@@ -349,6 +422,7 @@ function frontBufferAhead(){
 }
 function warmNext(camIdx, force){
   if (camIdx < 0 || camIdx === currentIdx || warmedIdx === camIdx) return;
+  if (camIdx !== manualBackIdx && !isEligibleNow(camIdx)) return;
   var conn = navigator.connection || {};
   if (conn.saveData || /2g/.test(conn.effectiveType || "")) return;
   if (!force && (!front.ready || frontBufferAhead() < 4)) return; /* ne zavarja az adást */
@@ -446,7 +520,7 @@ function swapToNext(){
   if (back.video.paused){ var sp2 = back.video.play(); if (sp2 && sp2.catch) sp2.catch(function(){}); }
   var old = front;
   front = back; back = old;
-  currentIdx = front.camIdx; markCamPlayed(currentIdx);
+  currentIdx = front.camIdx; manualBackIdx = -1; markCamPlayed(currentIdx);
   front.el.style.zIndex = 2; front.el.style.opacity = 1;
   back.el.style.zIndex = 1; /* a távozó kép alul marad az átúszás alatt */
   pendingSwitch = false;
@@ -464,6 +538,7 @@ function swapToNext(){
   }, WEAK ? 240 : 480);
 }
 function requestAdvance(){
+  fixNextEligibility();
   if (leavingLayer === back){ pendingSwitch = true; return; }
   if (!back.loaded && back.camIdx >= 0){ warmNext(back.camIdx, true); startLayer(back, back.camIdx, true); }
   if (back.ready) swapToNext(); else { pendingSwitch = true; watchBackProgress(); }
@@ -473,7 +548,7 @@ function goTo(camIdx){
   clearSwitchTimers();
   if (back.camIdx === camIdx){ requestAdvance(); return; }
   failStreak = 0;
-  nextIdx = camIdx; warmedIdx = -1;
+  nextIdx = camIdx; manualBackIdx = camIdx; warmedIdx = -1;
   warmNext(camIdx, true);
   leavingLayer = null;
   back.el.style.opacity = 0; back.el.style.zIndex = 0;
@@ -487,7 +562,7 @@ function onFail(layer){
   failStreak++;
   if (failStreak >= CAMS.length){
     pendingSwitch = false; failStreak = 0;
-    showNotice("Egyik kamera sem kapcsolódik most — az adás újrapróbálkozik.");
+    /* némán újrapróbálkozik, felirat nélkül */
   }
   if (layer === back){
     var replacement = idxAfter(layer.camIdx);
@@ -508,8 +583,8 @@ function scheduleSwitchTimers(){
   if (!started || hold || pendingSwitch) return;
   var remain = DWELL_SEC * 1000 - (Date.now() - switchAt);
   function at(ms, fn){ if (ms <= 0) fn(); else switchTimers.push(setTimeout(fn, ms)); }
-  at(remain - 12000, function(){ if (!hold && back.camIdx >= 0) warmNext(back.camIdx, false); });
-  at(remain - (WEAK ? 2000 : 5000), function(){ if (!hold && !back.loaded && back.camIdx >= 0) startLayer(back, back.camIdx, !WEAK); });
+  at(remain - 12000, function(){ fixNextEligibility(); if (!hold && back.camIdx >= 0) warmNext(back.camIdx, false); });
+  at(remain - (WEAK ? 2000 : 5000), function(){ fixNextEligibility(); if (!hold && !back.loaded && back.camIdx >= 0) startLayer(back, back.camIdx, !WEAK); });
   at(remain, function(){ if (!hold) requestAdvance(); });
 }
 /* belső időzítő: kapcsolódási/fagyás watchdog (a néző nem látja) */
@@ -541,6 +616,7 @@ setInterval(function(){
   if (!front.ready && now - front.since > CONNECT_TIMEOUT_MS){ onFail(front); return; }
   if (back.loaded && back.camIdx >= 0 && !back.ready && now - back.since > CONNECT_TIMEOUT_MS && now - switchAt > 1400){ onFail(back); return; }
   if (pendingSwitch){
+    fixNextEligibility();
     maybeSwap();
     if (!pendingSwitch) return;
     if (!pendingSince) pendingSince = now;
@@ -554,6 +630,7 @@ setInterval(function(){
   pendingSince = 0;
   if (!front.ready) return;
   if (hold){ switchAt = now - Math.min(DWELL_SEC, (now - switchAt) / 1000) * 1000; return; }
+  fixNextEligibility();
   var elapsedSec = (now - switchAt) / 1000;
   /* hálózati előmelegítés decode nélkül már 12 mp-pel váltás előtt,
      egészséges puffer esetén; dekódolás csak az utolsó 2 (gyenge) / 5 mp-ben */
@@ -611,7 +688,7 @@ function renderPlace(){
   $("placeSub").innerHTML = '<span class="sub">' + esc(cam.sub) + " · </span>" + esc(cam.country);
   $("infoTitle").textContent = "A helyszínről · " + cam.region;
   $("infoFact").textContent = cam.fact || (cam.name + " " + cam.country + " egyik panoráma-helyszíne; a kamera " + cam.sub.toLowerCase() + " mutatja.");
-  $("infoMeta").textContent = cam.country + " · " + cam.tz + " · " + cam.source;
+  $("infoMeta").textContent = cam.country + " · " + cam.source;
   renderWeather(); tickClock(); fetchWeather(false, [CAMS[currentIdx], CAMS[nextIdx]]);
 }
 var lastWeatherSig = "";
@@ -632,7 +709,7 @@ function renderWeather(){
   var dayNow = isDayAt(cam, w); lastDayKey = cam.id + ':' + (dayNow ? 'd' : 'n');
   var c = wmo(w.weatherCode, dayNow);
   box.innerHTML =
-    '<span class="wTitle">IDŐJÁRÁS · ' + esc(cam.name) + '</span>' +
+    '<span class="wTitle">IDŐJÁRÁS</span>' +
     '<span class="wHead"><span id="wIcon">' + c[0] + '</span><span id="wTemp">' + fmt(w.temperature, 1) + '°</span></span>' +
     '<span id="wCond">' + c[1] + '<br>hőérzet ' + fmt(w.apparent, 1) + '°</span>' +
     '<span class="wItem"><b>Szél</b><span>' + fmt(w.windSpeed) + ' km/h ' + (w.windDirection === null ? "" : DIRS[Math.round(w.windDirection / 45) % 8]) + '</span></span>' +
@@ -892,14 +969,11 @@ document.addEventListener("fullscreenchange", function(){
   if (!document.fullscreenElement) return;
   clearTimeout(hideTimer);
   hideControls();
-  $("notice").hidden = true;
 });
 function toggleFullscreen(){
   if (document.fullscreenElement){ document.exitFullscreen().catch(function(){}); }
   else if (document.documentElement.requestFullscreen){
-    document.documentElement.requestFullscreen().catch(function(){
-      showNotice("Ez a nézet nem érhető el.");
-    });
+    document.documentElement.requestFullscreen().catch(function(){});
   }
 }
 $("btnPrev").addEventListener("click", function(){
@@ -919,7 +993,6 @@ $("btnShuffle").addEventListener("click", function(){
   buildOrder(currentIdx);
   nextIdx = idxAfter(currentIdx); warmedIdx = -1;
   if (!pendingSwitch){ leavingLayer = null; back.el.style.opacity = 0; back.el.style.zIndex = 0; if (!WEAK) startLayer(back, nextIdx); else { stopLayer(back); back.camIdx = nextIdx; back.loaded = false; } }
-  showNotice(shuffleOn ? "Kevert kamerasorrend bekapcsolva." : "Egymás utáni kamerasorrend.");
   pokeControls();
 });
 $("btnMusic").addEventListener("click", function(){
@@ -980,7 +1053,7 @@ function ensureHls(cb){
   var s = document.createElement("script");
   s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
   s.onload = cb;
-  s.onerror = function(){ var f = document.createElement("script"); f.src = "https://unpkg.com/hls.js@1.5.17/dist/hls.min.js"; f.onload = cb; f.onerror = function(){ showNotice("A videólejátszó nem töltődött be — ellenőrizd a kapcsolatot."); cb(); }; document.head.appendChild(f); };
+  s.onerror = function(){ var f = document.createElement("script"); f.src = "https://unpkg.com/hls.js@1.5.17/dist/hls.min.js"; f.onload = cb; f.onerror = function(){ cb(); }; document.head.appendChild(f); };
   document.head.appendChild(s);
 }
 function startBroadcast(){
