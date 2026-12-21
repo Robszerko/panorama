@@ -19,7 +19,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-overlay-play-button,
 .shade.bottom{display:none}
 header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:right;pointer-events:none;contain:layout paint}
 .logoRow{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.logoText{font-size:12px;opacity:.88;font-weight:800;letter-spacing:.22em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.logoText{font-size:10.5px;opacity:.82;font-weight:800;letter-spacing:.22em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(0,0,0,.65)}
 .logoText b{color:#e8c37a;font-weight:800}
 .eloRow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:4px;padding-top:4px;border-top:1px solid rgba(201,164,92,.6)}
 .elo{display:inline-flex;align-items:center;gap:4px;background:rgba(200,16,46,.92);color:#fff;border-radius:3px;padding:2px 6px;font-size:8px;font-weight:800;letter-spacing:.28em}
@@ -29,17 +29,17 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #localPill{display:none;gap:7px;align-items:center;margin-top:9px;background:rgba(0,0,0,.42);border-radius:999px;padding:4px 12px;font-size:13px}
 #localPill .dim{color:rgba(255,255,255,.7)}
 #localTime{font-weight:800;font-variant-numeric:tabular-nums}
-#placeCard{position:absolute;left:3.2vw;top:3.4vh;z-index:5;width:min(252px,34vw);background:linear-gradient(160deg,rgba(4,8,12,.52),rgba(4,8,12,.34));border-left:2px solid rgba(201,164,92,.85);border-radius:0 8px 8px 0;padding:7px 10px 8px;pointer-events:none;contain:layout paint}
-#placeName{font-size:16px;font-weight:800;line-height:1.15;letter-spacing:.01em}
+#placeCard{position:absolute;left:3.2vw;top:3.4vh;z-index:5;width:min(205px,30vw);background:linear-gradient(160deg,rgba(20,28,36,.30),rgba(20,28,36,.16));text-shadow:0 1px 3px rgba(0,0,0,.75);border-left:2px solid rgba(201,164,92,.85);border-radius:0 8px 8px 0;padding:7px 10px 8px;pointer-events:none;contain:layout paint}
+#placeName{font-size:13.5px;font-weight:800;line-height:1.15;letter-spacing:.01em}
 #placeTime{display:block;margin-top:1px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;color:#e8c37a}
 #placeSub{display:block;margin-top:1px;font-size:10px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* kompakt függőleges időjárás-kártya oldalt, broadcast stílusban */
-#weatherInfo{position:absolute;right:3.2vw;bottom:calc(3.4vh + 68px);z-index:6;width:138px;display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,rgba(10,18,26,.72),rgba(4,8,12,.82));border:1px solid rgba(201,164,92,.5);border-radius:10px;padding:0 9px 8px;overflow:hidden;pointer-events:none;contain:layout paint}
+#weatherInfo{position:absolute;right:3.2vw;bottom:calc(3.4vh + 58px);z-index:6;width:112px;text-shadow:0 1px 3px rgba(0,0,0,.75);display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,rgba(28,42,56,.38),rgba(20,28,36,.46));border:1px solid rgba(201,164,92,.5);border-radius:10px;padding:0 9px 8px;overflow:hidden;pointer-events:none;contain:layout paint}
 .wTitle{margin:0 -9px;padding:5px 9px 4px;background:rgba(201,164,92,.14);border-bottom:1px solid rgba(201,164,92,.45);color:#e8c37a;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;letter-spacing:.24em}.wHead{display:flex;align-items:center;gap:10px;padding-top:2px}
-#wIcon{font-size:20px;line-height:1}
-#wTemp{font-size:20px;font-weight:800;line-height:1}
+#wIcon{font-size:17px;line-height:1}
+#wTemp{font-size:17px;font-weight:800;line-height:1}
 #wCond{font-size:10.5px;color:rgba(255,255,255,.94);line-height:1.35;border-bottom:1px solid rgba(201,164,92,.3);padding-bottom:4px}
-.wItem{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;white-space:nowrap;color:rgba(255,255,255,.96)}
+.wItem{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;white-space:nowrap;color:rgba(255,255,255,.96)}
 .wItem b{color:#c9a45c;font-weight:700}
 #wMeta{font-size:8.5px;color:rgba(255,255,255,.7);line-height:1.35;border-top:1px solid rgba(201,164,92,.3);padding-top:4px}
 #weatherInfo button{pointer-events:auto}
@@ -55,8 +55,8 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #startBtn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
 #startNote{margin-top:15px;font-size:12px;color:rgba(255,255,255,.72)}
 #controls{position:absolute;right:3.2vw;bottom:3.4vh;z-index:8;transition:opacity .5s;text-align:right;max-width:92vw;contain:layout paint}
-#controlBar{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 7px}
-#controlBar button{background:transparent;color:#f4f1ea;border:0;border-radius:999px;min-width:30px;height:30px;padding:0 5px;font-size:13px;cursor:pointer;line-height:1}
+#controlBar{display:flex;align-items:center;gap:2px;background:rgba(20,28,36,.34);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 7px}
+#controlBar button{background:transparent;color:#f4f1ea;border:0;border-radius:999px;min-width:26px;height:26px;padding:0 5px;font-size:13px;cursor:pointer;line-height:1}
 #controlBar button:hover{background:rgba(255,255,255,.15)}
 #controlBar button.on{color:#c9a45c}
 .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
@@ -81,10 +81,10 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 .no-gfx header,.no-gfx #placeCard,.no-gfx #weatherInfo,.no-gfx .shade{display:none}
 [hidden]{display:none!important}
 @media (max-width:640px){
-  .logoText{font-size:10px}.tagline,#volume{display:none}
+  .logoText{font-size:9px}.tagline,#volume{display:none}
   #placeName{font-size:14px}#placeSub{font-size:9.5px}#placeTime{font-size:10.5px}
   header{right:5vw;top:3.6vh}
-    #weatherInfo{right:10px;bottom:64px;top:auto;transform:none;width:114px;gap:3px;padding:0 8px calc(7px + env(safe-area-inset-bottom));border-radius:9px;padding-bottom:7px}.wTitle{margin:0 -8px;padding:4px 8px 3px}
+    #weatherInfo{right:10px;bottom:56px;top:auto;transform:none;width:96px;gap:3px;padding:0 8px calc(7px + env(safe-area-inset-bottom));border-radius:9px;padding-bottom:7px}.wTitle{margin:0 -8px;padding:4px 8px 3px}
   #wTemp{font-size:18px}#wIcon{font-size:18px}#wCond{font-size:10px;padding-bottom:3px}.wItem{font-size:10px}#wMeta{font-size:8px;padding-top:3px}
   #startScreen h1{font-size:34px}#startScreen{padding-bottom:104px}
   #controls{right:10px;bottom:10px}#listPanel{bottom:64px;right:10px}
@@ -94,7 +94,7 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 header .elo{opacity:.92}header .elo i{width:6px;height:6px}
 #infoCard{margin-top:5px;border-top:1px solid rgba(201,164,92,.3);padding-top:5px}
 #infoTitle{font-size:9.5px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.85);text-transform:uppercase}
-#infoFact{margin-top:2px;font-size:11px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#infoFact{margin-top:2px;font-size:9.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #infoMeta{margin-top:5px;font-size:9.5px;line-height:1.4;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #listPager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.1)}
 #listPager button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;min-width:42px;height:36px;font-size:18px;cursor:pointer}
@@ -108,7 +108,7 @@ body.weak header{opacity:.95}
 @media (max-height:620px){#infoCard{margin-top:5px;border-top:1px solid rgba(201,164,92,.3);padding-top:5px}#infoFact{font-size:11px;-webkit-line-clamp:2}#infoMeta{display:none}#weatherInfo{bottom:64px;top:auto;transform:none;gap:3px;padding:0 8px 7px}.wTitle{margin:0 -8px;padding:4px 8px 3px}#wTemp{font-size:18px}#wIcon{font-size:18px}.wItem{font-size:10px}}
 @media (max-width:640px){#infoCard{margin-top:5px;border-top:1px solid rgba(201,164,92,.3);padding-top:5px}#infoFact{font-size:10.5px;-webkit-line-clamp:2}#infoMeta{display:none}}
 @media (prefers-reduced-motion:reduce){.elo i,.camItem.active .dot{animation:none}.layer{transition:none}}
-@media (max-width:640px){#placeCard{left:10px;top:10px;width:min(196px,52vw);padding:6px 9px}}
+@media (max-width:640px){#placeCard{left:10px;top:10px;width:min(158px,46vw);padding:5px 8px}}
 </style>
 </head>
 <body>
