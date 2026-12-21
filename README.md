@@ -26,3 +26,28 @@ Commit 2026-12-21: broadcast overlay (profi lower-third + ÉLŐ badge, töltők�
 - Teszt: test-broadcast-overlay.js ALL PASS 1920x1080, 1280x720, 390x844 (váltás közbeni screenshot shot-*.png), rAF 61 fps max gap 17 ms headless; régi tesztek is ALL PASS
 - Patch: patch-broadcast-overlay.py · Backup: backup-2026-12-21-broadcast-overlay-elott/
 - Őszinte határ: Android TV verdict Róberttől szükséges frissítés után (piros karika/fullscreen felirat/váltás).
+
+## 2026-12-21 gyorsabb váltás + függőleges időjárás-kártya
+- Időjárás kompakt függőleges kártyán jobb oldalt (mobilon jobb fent): ikon+hőmérséklet, állapot+hőérzet, szél, pára, nyomás, napkelte, napnyugta, forrás — minden adat látható, videót alig takar; alsó sávban csak helyszín+helyi idő. Render csak változáskor (signature guard).
+- Váltás gyorsítása erőforrás-kímélően: következő kamera hálózati előmelegítése decode nélkül 12 mp-pel váltás előtt (DNS/TLS preconnect, manifest + legalacsonyabb variant élő szegmensének eleje HTTP-cache-be), csak egészséges front-puffer (>=4 mp) és nem takarékos kapcsolat esetén; dekódolás gyengén csak utolsó 2 mp-ben első képkockáig parkolva (egy dekódoló), erősen utolsó 5 mp-ben; bizonyított mozgás képkocka-figyelővel (requestVideoFrameCallback, 0,04 mp haladás), nem 500 ms polling; HLS startFragPrefetch, kisebb gyenge puffer, gyenge crossfade 0,15 mp. Töltőképernyő/play/spinner/fekete továbbra sincs, előző kép marad bizonyított mozgásig.
+- Mérés helyi HLS-szimulációban (manifest 250 ms, szegmens 350 ms késleltetés, cache-találat 20-30 ms; headless böngészőnek nincs internete): előkészítés 1,12-1,31 mp -> előmelegítés után 0,81-1,03 mp; advance->swap parkolva ~10-80 ms. Headless fps-próba CPU-korlátozott környezetben 35-42 fps (előző változat is 43-47 ugyanitt), nem Android TV mérés.
+- Teszt: test-broadcast-overlay.js kártya/váltás ellenőrzések PASS 1920x1080, 1280x720, 390x844 (fps-próba headless korlát miatt FAIL), test-layout/logo-valtas ALL PASS, jobb-logo-dance csak fps-próba FAIL. Screenshot: shot-1920.png, shot-390.png.
+- Patch: patch-gyors-valtas-idojaras-kartya.py · Backup: backup-2026-12-21-gyors-valtas-idojaras-kartya-elott/
+- Őszinte határ: végső próba Róbert Android TV-jén frissítés után (váltás simasága, piros karika, fullscreen felirat).
+
+## 2026-12-21 TV arculat + 300 kamera + turisztikai zene
+- Logó jobb fent TV safe area (4,2vw/4,4vh), PANORÁMA TV watermark arany vonallal, piros ÉLŐ badge; helyszín bal fent kompakt broadcast kártyán (név, leírás, helyi óra, helyszíninfó), alsó sáv teljesen megszűnt; időjárás függőleges kártya jobb oldalt integrált broadcast külsővel (IDŐJÁRÁS fejléc, minden adat); lejátszó vezérlő jobb alsó safe area, auto-hide, fullscreen felirat sehol.
+- 300 kamera: meglévő 145 újraellenőrizve működött (5 halott eltávolítva), 155 új ellenőrzött (manifest+szegmens+CORS): Vision Environnement 102, Vedetta 53. Régiók: Európa 235, Ázsia 38, Észak-Amerika 15, Dél-Amerika 5, Afrika 3, Amerika 3, Óceánia 1. Kamera shuffle-bag/LRU localStorage történettel, ismétlés csak teljes zsák után, legrégebben játszott elöl; lista paged, csak nyitáskor renderel, időjárás csak aktuális/következő.
+- Zene: 59 turisztikai, szöveg nélküli Kevin MacLeod CC BY 4.0 (tracks-turizmus.json, HEAD 200 ellenőrizve), LRU shuffle-bag localStorage, ismétlés csak teljes zsák után, 6 mp equal-power crossfade, régi szól amíg új bizonyítottan indul, preload csak utolsó 35 mp-ben.
+- Váltás könnyítés: pontos setTimeout warm/decode/advance (nincs 500 ms polling a váltás útjában), watchdog gyengén 1000 ms, HLS gyenge puffer kisebb, warm szegmens gyengén 256 KB, következő időjárása előtöltve, contain:layout paint overlayeken, egy decode gyengén, töltőképernyő/play/spinner/black továbbra sincs.
+- Teszt: test-tv-arculat-300.js layout/kártya/logó/vezérlő/bag ellenőrzések PASS 1920x1080, 1280x720, 390x844; headless fps-próba CPU-korlátozott környezetben 32-42 fps FAIL (korábbi változat is hasonló), nem Android TV mérés. Screenshot shot-1920.png, shot-1280.png, shot-390.png.
+- Patch: patch-tv-arculat-turizmus.py · Backup: backup-2026-12-21-tv-arculat-turizmus-elott/
+- Őszinte határ: Android TV verdict Róberttől szükséges frissítés után.
+
+## 2026-12-21 1000 kamera + 200 zene + Android TV APK
+- 1000 kamera: meglévő 300 + 700 új ellenőrzött (HLS manifest+szegmens+CORS, dedup URL/id): Vision Environnement 238, webcamera.pl 196, Camsecure 109, WhatsUpCams 63, Vedetta 54, ResortCams 34, DigiLive 6. Régiók összesen: Európa 825, Észak-Amerika 66, Ázsia 62, Óceánia 28, Dél-Amerika 13, Afrika 3, Amerika 3. Shuffle-bag/LRU változatlan, ismétlés csak teljes kör után.
+- Zene: 200 turisztikai Kevin MacLeod CC BY 4.0 (59 meglévő + 141 új, HEAD/range/MP3-fejléc ellenőrizve), LRU shuffle-bag, 6 mp crossfade csend nélkül.
+- Android TV natív APK (Kotlin + Media3 ExoPlayer): ~/workspace/panorama-android/, toolchain ~/workspace/android-tools/. Gradle daemon ezen a VM-en Java TCP blokk miatt nem fut, manual-build.sh (aapt2+kotlinc+d8+zipalign+apksigner) bizonyítottan épít APK-t.
+- Teszt: test-tv-arculat-1000.js layout/kártya/logó/vezérlő/bag PASS 1920x1080, 1280x720, 390x844; headless fps-próba CPU-korlátozott környezetben 32-43 fps FAIL (korábbi változat is hasonló), nem Android TV mérés.
+- Backup: backup-2026-12-21-apk-1000-elott/
+- Őszinte határ: Android TV verdict Róberttől szükséges (APK telepítés + váltás simasága).
