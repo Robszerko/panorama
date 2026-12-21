@@ -4251,17 +4251,17 @@
   "fact": "Orosei Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "alaior",
-  "name": "Alaior",
-  "sub": "Hegyvidéki panoráma",
+  "id": "portals-nous",
+  "name": "Portals Nous",
+  "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=alaior/c/111&f=.m3u8",
-  "lat": 39.983792,
-  "lon": 4.11255,
-  "fact": "Alaior Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=portals-nous/c/71&f=.m3u8",
+  "lat": 39.546443,
+  "lon": 2.531364,
+  "fact": "Portals Nous Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "catskill-mountings-york",
@@ -4498,17 +4498,17 @@
   "fact": "Santa Teresa Gallura Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "portals-nous",
-  "name": "Portals Nous",
-  "sub": "Városkép panoráma",
+  "id": "bahia-de-cala-millor",
+  "name": "Bahía de Cala Millor",
+  "sub": "Tengerparti panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=portals-nous/c/71&f=.m3u8",
-  "lat": 39.546443,
-  "lon": 2.531364,
-  "fact": "Portals Nous Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=bahia-de-cala-millor/c/113&f=.m3u8",
+  "lat": 39.624203,
+  "lon": 3.375469,
+  "fact": "Bahía de Cala Millor Spanyolország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "beech-mountain",
@@ -4719,17 +4719,17 @@
   "fact": "Sassari Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "monte-toro",
-  "name": "Monte Toro",
-  "sub": "Hegyvidéki panoráma",
+  "id": "bahia-de-palma",
+  "name": "Bahía de Palma",
+  "sub": "Tengerparti panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=monte-toro/c/110&f=.m3u8",
-  "lat": 40.009691,
-  "lon": 3.874793,
-  "fact": "Monte Toro Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=bahia-de-palma/c/103&f=.m3u8",
+  "lat": 39.566328,
+  "lon": 2.592771,
+  "fact": "Bahía de Palma Spanyolország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "blowing-rock",
@@ -4758,17 +4758,17 @@
   "fact": "Mestecăniș Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "moonta-bay",
-  "name": "Moonta Bay",
+  "id": "port-victoria",
+  "name": "Port Victoria",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=a23ecdd8-85b7-4d5c-8270-935d8383ecd6&org=dit&f=.m3u8",
-  "lat": -34.0555,
-  "lon": 137.564,
-  "fact": "Moonta Bay Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=ee388999-2b75-48b7-918c-16f3b38dfbac&org=dit&f=.m3u8",
+  "lat": -34.495,
+  "lon": 137.4835,
+  "fact": "Port Victoria Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "zrece",
@@ -4940,17 +4940,17 @@
   "fact": "Caorle Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "bahia-de-cala-millor",
-  "name": "Bahía de Cala Millor",
-  "sub": "Tengerparti panoráma",
+  "id": "cura-montuiri",
+  "name": "Cura - Montuïri",
+  "sub": "Hegyvidéki panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=bahia-de-cala-millor/c/113&f=.m3u8",
-  "lat": 39.624203,
-  "lon": 3.375469,
-  "fact": "Bahía de Cala Millor Spanyolország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cura-montuiri/c/68&f=.m3u8",
+  "lat": 39.527393,
+  "lon": 2.926192,
+  "fact": "Cura - Montuïri Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
   "id": "helen",
@@ -4979,17 +4979,17 @@
   "fact": "Sfântu Gheorghe Románia panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "port-victoria",
-  "name": "Port Victoria",
+  "id": "seacliff",
+  "name": "Seacliff",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=ee388999-2b75-48b7-918c-16f3b38dfbac&org=dit&f=.m3u8",
-  "lat": -34.495,
-  "lon": 137.4835,
-  "fact": "Port Victoria Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=b7a1a2c2-a4f0-4022-aee7-3b7c75ff692a&org=dit&f=.m3u8",
+  "lat": -35.0357,
+  "lon": 138.5173,
+  "fact": "Seacliff Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "bled",
@@ -5148,17 +5148,17 @@
   "fact": "Champoluc Ski Resort Olaszország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "bahia-de-palma",
-  "name": "Bahía de Palma",
-  "sub": "Tengerparti panoráma",
+  "id": "galilea",
+  "name": "Galilea",
+  "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=bahia-de-palma/c/103&f=.m3u8",
-  "lat": 39.566328,
-  "lon": 2.592771,
-  "fact": "Bahía de Palma Spanyolország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=galilea/c/100&f=.m3u8",
+  "lat": 39.606229,
+  "lon": 2.517697,
+  "fact": "Galilea Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "lenoir",
@@ -5187,17 +5187,17 @@
   "fact": "Băile Homorod Románia panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "seacliff",
-  "name": "Seacliff",
+  "id": "victor-harbor",
+  "name": "Victor Harbor",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=b7a1a2c2-a4f0-4022-aee7-3b7c75ff692a&org=dit&f=.m3u8",
-  "lat": -35.0357,
-  "lon": 138.5173,
-  "fact": "Seacliff Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=880e3017-6166-415a-bc78-90875563d034&org=dit&f=.m3u8",
+  "lat": -35.5576,
+  "lon": 138.6238,
+  "fact": "Victor Harbor Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "kanal-ob-soci",
@@ -5356,17 +5356,17 @@
   "fact": "Porto Sangiorgio Meuble Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "castell-de-santueri",
-  "name": "Castell de Santueri",
-  "sub": "Tavi panoráma",
+  "id": "alaro",
+  "name": "Alaró",
+  "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=castell-de-santueri/c/114&f=.m3u8",
-  "lat": 39.389881,
-  "lon": 3.148978,
-  "fact": "Castell de Santueri Spanyolország panoráma-helyszíne: tavi panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=alaro/c/89&f=.m3u8",
+  "lat": 39.693708,
+  "lon": 2.797111,
+  "fact": "Alaró Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "mchenry",
@@ -5395,17 +5395,17 @@
   "fact": "Băileşti Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "victor-harbor",
-  "name": "Victor Harbor",
+  "id": "henley-beach",
+  "name": "Henley Beach",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=880e3017-6166-415a-bc78-90875563d034&org=dit&f=.m3u8",
-  "lat": -35.5576,
-  "lon": 138.6238,
-  "fact": "Victor Harbor Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=fd2bc1e2-00bc-431b-bed3-e52e6ac06aac&org=dit&f=.m3u8",
+  "lat": -34.9204,
+  "lon": 138.4937,
+  "fact": "Henley Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "sentjanz-pri-dravogradu",
@@ -5551,17 +5551,17 @@
   "fact": "Vista Lecco Olaszország panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
-  "id": "cura-montuiri",
-  "name": "Cura - Montuïri",
-  "sub": "Hegyvidéki panoráma",
+  "id": "ariany",
+  "name": "Ariany",
+  "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cura-montuiri/c/68&f=.m3u8",
-  "lat": 39.527393,
-  "lon": 2.926192,
-  "fact": "Cura - Montuïri Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=ariany/c/95&f=.m3u8",
+  "lat": 39.650367,
+  "lon": 3.108617,
+  "fact": "Ariany Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "mt-van-hoevenberg",
@@ -5590,17 +5590,17 @@
   "fact": "Fundata Románia panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "aldinga-beach",
-  "name": "Aldinga Beach",
+  "id": "o-sullivan-beach",
+  "name": "O'Sullivan Beach",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=f50650c5-0fd9-4719-8ade-856aa468314e&org=dit&f=.m3u8",
-  "lat": -35.3105,
-  "lon": 138.4485,
-  "fact": "Aldinga Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=cb2dab24-9563-4dae-8521-9a155a203483&org=dit&f=.m3u8",
+  "lat": -35.1229,
+  "lon": 138.4683,
+  "fact": "O'Sullivan Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "medvode",
@@ -5720,17 +5720,17 @@
   "fact": "Pietracamela Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "galilea",
-  "name": "Galilea",
+  "id": "badia-alcudia",
+  "name": "Badia Alcudia",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=galilea/c/100&f=.m3u8",
-  "lat": 39.606229,
-  "lon": 2.517697,
-  "fact": "Galilea Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-alcudia/c/73&f=.m3u8",
+  "lat": 39.843083,
+  "lon": 2.98158,
+  "fact": "Badia Alcudia Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "snowbird-the-cliff-lodge",
@@ -5759,17 +5759,17 @@
   "fact": "Izvoru Románia panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
-  "id": "henley-beach",
-  "name": "Henley Beach",
+  "id": "sellicks-beach",
+  "name": "Sellicks Beach",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=fd2bc1e2-00bc-431b-bed3-e52e6ac06aac&org=dit&f=.m3u8",
-  "lat": -34.9204,
-  "lon": 138.4937,
-  "fact": "Henley Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=d17b66db-7967-41da-9067-59f885347a2f&org=dit&f=.m3u8",
+  "lat": -35.3345,
+  "lon": 138.4515,
+  "fact": "Sellicks Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "nova-gorica",
@@ -5876,17 +5876,17 @@
   "fact": "Tarvisio Olaszország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "porreres",
-  "name": "Porreres",
-  "sub": "Hegyvidéki panoráma",
+  "id": "badia-de-alcudia",
+  "name": "Badia de Alcúdia",
+  "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=porreres/c/35&f=.m3u8",
-  "lat": 39.496255,
-  "lon": 3.016667,
-  "fact": "Porreres Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-de-alcudia/c/12&f=.m3u8",
+  "lat": 39.765189,
+  "lon": 3.343763,
+  "fact": "Badia de Alcúdia Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "bar-harbor",
@@ -5915,17 +5915,17 @@
   "fact": "Moieciu de Sus Románia panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "o-sullivan-beach",
-  "name": "O'Sullivan Beach",
+  "id": "west-beach",
+  "name": "West Beach",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=cb2dab24-9563-4dae-8521-9a155a203483&org=dit&f=.m3u8",
-  "lat": -35.1229,
-  "lon": 138.4683,
-  "fact": "O'Sullivan Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=8ae25d44-7e6e-486a-aad5-5b2fcc33f7de&org=dit&f=.m3u8",
+  "lat": -34.9462,
+  "lon": 138.5014,
+  "fact": "West Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "celje",
@@ -6032,17 +6032,17 @@
   "fact": "Manerba Del Garda Olaszország panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
-  "id": "alaro",
-  "name": "Alaró",
+  "id": "badia-de-campos",
+  "name": "Badia de Campos",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=alaro/c/89&f=.m3u8",
-  "lat": 39.693708,
-  "lon": 2.797111,
-  "fact": "Alaró Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-de-campos/c/102&f=.m3u8",
+  "lat": 39.366172,
+  "lon": 2.947595,
+  "fact": "Badia de Campos Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "black-mountain",
@@ -6071,17 +6071,17 @@
   "fact": "Nădlac Románia panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
-  "id": "sellicks-beach",
-  "name": "Sellicks Beach",
+  "id": "port-vincent",
+  "name": "Port Vincent",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=d17b66db-7967-41da-9067-59f885347a2f&org=dit&f=.m3u8",
-  "lat": -35.3345,
-  "lon": 138.4515,
-  "fact": "Sellicks Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=2dd08e06-9bcf-47da-9644-cd4564640dcb&org=dit&f=.m3u8",
+  "lat": -34.779,
+  "lon": 137.858,
+  "fact": "Port Vincent Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "novo-mesto",
@@ -6175,17 +6175,17 @@
   "fact": "Roburent Olaszország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "ariany",
-  "name": "Ariany",
+  "id": "biniancolla",
+  "name": "Biniancolla",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=ariany/c/95&f=.m3u8",
-  "lat": 39.650367,
-  "lon": 3.108617,
-  "fact": "Ariany Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=biniancolla/c/54&f=.m3u8",
+  "lat": 39.825747,
+  "lon": 4.271974,
+  "fact": "Biniancolla Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "bryson-city",
@@ -6214,17 +6214,17 @@
   "fact": "Alba Iulia Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "west-beach",
-  "name": "West Beach",
+  "id": "port-augusta",
+  "name": "Port Augusta",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=8ae25d44-7e6e-486a-aad5-5b2fcc33f7de&org=dit&f=.m3u8",
-  "lat": -34.9462,
-  "lon": 138.5014,
-  "fact": "West Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=b73bae60-b9fd-4393-915c-7be1096059fd&org=dit&f=.m3u8",
+  "lat": -32.488,
+  "lon": 137.764,
+  "fact": "Port Augusta Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "kranjska-gora",
@@ -6305,17 +6305,17 @@
   "fact": "Aglientu Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "badia-alcudia",
-  "name": "Badia Alcudia",
+  "id": "binibequer",
+  "name": "Binibèquer",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-alcudia/c/73&f=.m3u8",
-  "lat": 39.843083,
-  "lon": 2.98158,
-  "fact": "Badia Alcudia Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=binibequer/c/55&f=.m3u8",
+  "lat": 39.824814,
+  "lon": 4.25036,
+  "fact": "Binibèquer Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "davis",
@@ -6344,17 +6344,17 @@
   "fact": "Alexandria Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "port-vincent",
-  "name": "Port Vincent",
+  "id": "brighton",
+  "name": "Brighton",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=2dd08e06-9bcf-47da-9644-cd4564640dcb&org=dit&f=.m3u8",
-  "lat": -34.779,
-  "lon": 137.858,
-  "fact": "Port Vincent Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=91614f11-d9cd-4974-a36f-3cc824ac78eb&org=dit&f=.m3u8",
+  "lat": -35.0188,
+  "lon": 138.5154,
+  "fact": "Brighton Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "zelezniki",
@@ -6435,17 +6435,17 @@
   "fact": "Alghero Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "badia-de-alcudia",
-  "name": "Badia de Alcúdia",
+  "id": "binissalem",
+  "name": "Binissalem",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-de-alcudia/c/12&f=.m3u8",
-  "lat": 39.765189,
-  "lon": 3.343763,
-  "fact": "Badia de Alcúdia Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=binissalem/c/90&f=.m3u8",
+  "lat": 39.689094,
+  "lon": 2.841936,
+  "fact": "Binissalem Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "duluth",
@@ -6474,17 +6474,17 @@
   "fact": "Alexandru Odobescu Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "port-augusta",
-  "name": "Port Augusta",
+  "id": "edithburgh",
+  "name": "Edithburgh",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=b73bae60-b9fd-4393-915c-7be1096059fd&org=dit&f=.m3u8",
-  "lat": -32.488,
-  "lon": 137.764,
-  "fact": "Port Augusta Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=bc479324-5f00-44f5-8913-a144c5772dd2&org=dit&f=.m3u8",
+  "lat": -35.0848,
+  "lon": 137.748,
+  "fact": "Edithburgh Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "polhov-gradec",
@@ -6565,17 +6565,17 @@
   "fact": "Bosa Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "badia-de-campos",
-  "name": "Badia de Campos",
+  "id": "caimari",
+  "name": "Caimari",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-de-campos/c/102&f=.m3u8",
-  "lat": 39.366172,
-  "lon": 2.947595,
-  "fact": "Badia de Campos Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=caimari/c/63&f=.m3u8",
+  "lat": 39.755268,
+  "lon": 2.901441,
+  "fact": "Caimari Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "ghent",
@@ -6604,17 +6604,17 @@
   "fact": "Arad Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "brighton",
-  "name": "Brighton",
+  "id": "glenelg",
+  "name": "Glenelg",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=91614f11-d9cd-4974-a36f-3cc824ac78eb&org=dit&f=.m3u8",
-  "lat": -35.0188,
-  "lon": 138.5154,
-  "fact": "Brighton Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=5e6e27e5-5d99-41c8-904d-2581914bb44b&org=dit&f=.m3u8",
+  "lat": -34.9791,
+  "lon": 138.5112,
+  "fact": "Glenelg Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "ankaran",
@@ -6695,17 +6695,17 @@
   "fact": "Budoni Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "biniancolla",
-  "name": "Biniancolla",
+  "id": "cala-llamp",
+  "name": "Cala Llamp",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=biniancolla/c/54&f=.m3u8",
-  "lat": 39.825747,
-  "lon": 4.271974,
-  "fact": "Biniancolla Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-llamp/c/19&f=.m3u8",
+  "lat": 39.571094,
+  "lon": 2.369518,
+  "fact": "Cala Llamp Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "hendersonville",
@@ -6734,17 +6734,17 @@
   "fact": "Bacău Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "coffin-bay",
-  "name": "Coffin Bay",
+  "id": "glenelg-south",
+  "name": "Glenelg South",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=ff1ed60e-a4aa-46d4-b293-3adf87729616&org=dit&f=.m3u8",
-  "lat": -34.623,
-  "lon": 135.471,
-  "fact": "Coffin Bay Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=5649ee44-5a6d-44b9-841c-a66faa436c2a&org=dit&f=.m3u8",
+  "lat": -34.988,
+  "lon": 138.5136,
+  "fact": "Glenelg South Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "oplotnica",
@@ -6825,17 +6825,17 @@
   "fact": "Cagliari Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "binibequer",
-  "name": "Binibèquer",
+  "id": "cala-romantica",
+  "name": "Cala Romàntica",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=binibequer/c/55&f=.m3u8",
-  "lat": 39.824814,
-  "lon": 4.25036,
-  "fact": "Binibèquer Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-romantica/c/17&f=.m3u8",
+  "lat": 39.517019,
+  "lon": 3.300661,
+  "fact": "Cala Romàntica Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "hiawassee",
@@ -6864,17 +6864,17 @@
   "fact": "Borşa Románia panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "edithburgh",
-  "name": "Edithburgh",
+  "id": "goolwa",
+  "name": "Goolwa",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=bc479324-5f00-44f5-8913-a144c5772dd2&org=dit&f=.m3u8",
-  "lat": -35.0848,
-  "lon": 137.748,
-  "fact": "Edithburgh Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=c2410f1a-a7a3-47a5-a423-26fefff33373&org=dit&f=.m3u8",
+  "lat": -35.5225,
+  "lon": 138.7735,
+  "fact": "Goolwa Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "zalec",
@@ -6942,17 +6942,17 @@
   "fact": "Cardedu Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "binissalem",
-  "name": "Binissalem",
+  "id": "badia-de-pollenca",
+  "name": "Badia de Pollença",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=binissalem/c/90&f=.m3u8",
-  "lat": 39.689094,
-  "lon": 2.841936,
-  "fact": "Binissalem Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-de-pollenca/c/97&f=.m3u8",
+  "lat": 39.835806,
+  "lon": 3.095697,
+  "fact": "Badia de Pollença Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "johnson-city",
@@ -6981,17 +6981,17 @@
   "fact": "Brăila Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "glenelg",
-  "name": "Glenelg",
+  "id": "moana",
+  "name": "Moana",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=5e6e27e5-5d99-41c8-904d-2581914bb44b&org=dit&f=.m3u8",
-  "lat": -34.9791,
-  "lon": 138.5112,
-  "fact": "Glenelg Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=bf464823-6af8-4bd2-930a-06e10d651083&org=dit&f=.m3u8",
+  "lat": -35.1982,
+  "lon": 138.4708,
+  "fact": "Moana Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "gorenja-vas",
@@ -7059,17 +7059,17 @@
   "fact": "Castelsardo Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "buger",
-  "name": "Búger",
+  "id": "cala-sant-vicenc",
+  "name": "Cala Sant Vicenç",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=buger/c/23&f=.m3u8",
-  "lat": 39.759068,
-  "lon": 2.985225,
-  "fact": "Búger Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-sant-vicenc/c/43&f=.m3u8",
+  "lat": 39.919181,
+  "lon": 3.058902,
+  "fact": "Cala Sant Vicenç Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "la-pointe",
@@ -7098,17 +7098,17 @@
   "fact": "Buşteni Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "glenelg-south",
-  "name": "Glenelg South",
+  "id": "north-haven",
+  "name": "North Haven",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=5649ee44-5a6d-44b9-841c-a66faa436c2a&org=dit&f=.m3u8",
-  "lat": -34.988,
-  "lon": 138.5136,
-  "fact": "Glenelg South Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=0c0fb550-964e-4deb-a272-249fbbccc0a8&org=dit&f=.m3u8",
+  "lat": -34.7842,
+  "lon": 138.4815,
+  "fact": "North Haven Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "jesenice",
@@ -7176,17 +7176,17 @@
   "fact": "Golfo Aranci Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "caimari",
-  "name": "Caimari",
+  "id": "cala-tarida",
+  "name": "Cala Tarida",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=caimari/c/63&f=.m3u8",
-  "lat": 39.755268,
-  "lon": 2.901441,
-  "fact": "Caimari Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-tarida/c/32&f=.m3u8",
+  "lat": 38.948156,
+  "lon": 1.234747,
+  "fact": "Cala Tarida Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "laurel-springs",
@@ -7215,17 +7215,17 @@
   "fact": "Cajvana Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "goolwa",
-  "name": "Goolwa",
+  "id": "point-turton",
+  "name": "Point Turton",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=c2410f1a-a7a3-47a5-a423-26fefff33373&org=dit&f=.m3u8",
-  "lat": -35.5225,
-  "lon": 138.7735,
-  "fact": "Goolwa Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=aa1854f6-4193-44e5-acbd-12cb946cbb18&org=dit&f=.m3u8",
+  "lat": -34.9345,
+  "lon": 137.3535,
+  "fact": "Point Turton Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "jezioro-mucharskie",
@@ -7267,17 +7267,17 @@
   "fact": "Loiri Porto San Paolo Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "cala-llamp",
-  "name": "Cala Llamp",
+  "id": "cales-de-mallorca",
+  "name": "Cales de Mallorca",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-llamp/c/19&f=.m3u8",
-  "lat": 39.571094,
-  "lon": 2.369518,
-  "fact": "Cala Llamp Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cales-de-mallorca/c/78&f=.m3u8",
+  "lat": 39.467256,
+  "lon": 3.276669,
+  "fact": "Cales de Mallorca Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "maggie-valley",
@@ -7306,17 +7306,17 @@
   "fact": "Câmpulung Moldovenesc Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "moana",
-  "name": "Moana",
+  "id": "stansbury",
+  "name": "Stansbury",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=bf464823-6af8-4bd2-930a-06e10d651083&org=dit&f=.m3u8",
-  "lat": -35.1982,
-  "lon": 138.4708,
-  "fact": "Moana Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=e4812d48-aa5c-4878-ac49-0f297b053685&org=dit&f=.m3u8",
+  "lat": -34.903,
+  "lon": 137.7955,
+  "fact": "Stansbury Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "jezioro-roznowskie",
@@ -7358,17 +7358,17 @@
   "fact": "Oristano Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "cala-millor-cala-bona",
-  "name": "Cala Millor - Cala Bona",
+  "id": "campos",
+  "name": "Campos",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-millor-cala-bona/c/84&f=.m3u8",
-  "lat": 39.616072,
-  "lon": 3.357135,
-  "fact": "Cala Millor - Cala Bona Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=campos/c/83&f=.m3u8",
+  "lat": 39.431842,
+  "lon": 3.012908,
+  "fact": "Campos Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "marathon",
@@ -7397,17 +7397,17 @@
   "fact": "Caraiman Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "north-haven",
-  "name": "North Haven",
+  "id": "wallaroo",
+  "name": "Wallaroo",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=0c0fb550-964e-4deb-a272-249fbbccc0a8&org=dit&f=.m3u8",
-  "lat": -34.7842,
-  "lon": 138.4815,
-  "fact": "North Haven Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=4e3b30a5-56fe-4c68-90e4-2119f2195f58&org=dit&f=.m3u8",
+  "lat": -33.93,
+  "lon": 137.624,
+  "fact": "Wallaroo Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "jezioro-wdzydze",
@@ -7449,17 +7449,17 @@
   "fact": "Posada Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "cala-romantica",
-  "name": "Cala Romàntica",
+  "id": "canyamel",
+  "name": "Canyamel",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-romantica/c/17&f=.m3u8",
-  "lat": 39.517019,
-  "lon": 3.300661,
-  "fact": "Cala Romàntica Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=canyamel/c/49&f=.m3u8",
+  "lat": 39.646114,
+  "lon": 3.427396,
+  "fact": "Canyamel Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "mountain-city",
@@ -7488,17 +7488,17 @@
   "fact": "Castelu Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "point-turton",
-  "name": "Point Turton",
+  "id": "normanville",
+  "name": "Normanville",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=aa1854f6-4193-44e5-acbd-12cb946cbb18&org=dit&f=.m3u8",
-  "lat": -34.9345,
-  "lon": 137.3535,
-  "fact": "Point Turton Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=d9ec3b4b-d4af-4611-946e-4ced29e88ab8&org=dit&f=.m3u8",
+  "lat": -35.4452,
+  "lon": 138.3086,
+  "fact": "Normanville Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "kasina",
@@ -7540,17 +7540,17 @@
   "fact": "Stintino Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "badia-de-pollenca",
-  "name": "Badia de Pollença",
+  "id": "cap-de-barbaria",
+  "name": "Cap de Barbaria",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=badia-de-pollenca/c/97&f=.m3u8",
-  "lat": 39.835806,
-  "lon": 3.095697,
-  "fact": "Badia de Pollença Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cap-de-barbaria/c/21&f=.m3u8",
+  "lat": 38.667708,
+  "lon": 1.39295,
+  "fact": "Cap de Barbaria Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "scaly-mountain",
@@ -7579,17 +7579,17 @@
   "fact": "Cetatea Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "stansbury",
-  "name": "Stansbury",
-  "sub": "Tengerparti panoráma",
+  "id": "port-lincoln",
+  "name": "Port Lincoln",
+  "sub": "Kikötői panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=e4812d48-aa5c-4878-ac49-0f297b053685&org=dit&f=.m3u8",
-  "lat": -34.903,
-  "lon": 137.7955,
-  "fact": "Stansbury Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=785b0d29-eefd-4567-995c-8fc8bd5547b3&org=dit&f=.m3u8",
+  "lat": -34.7447,
+  "lon": 135.8893,
+  "fact": "Port Lincoln Ausztrália panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
   "id": "kasprowy",
@@ -7631,17 +7631,17 @@
   "fact": "Valledoria Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "cala-sant-vicenc",
-  "name": "Cala Sant Vicenç",
+  "id": "costitx",
+  "name": "Costitx",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-sant-vicenc/c/43&f=.m3u8",
-  "lat": 39.919181,
-  "lon": 3.058902,
-  "fact": "Cala Sant Vicenç Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=costitx/c/118&f=.m3u8",
+  "lat": 39.657547,
+  "lon": 2.950201,
+  "fact": "Costitx Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "sky-valley",
@@ -7670,17 +7670,17 @@
   "fact": "Colibița Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "wallaroo",
-  "name": "Wallaroo",
+  "id": "moonta-bay",
+  "name": "Moonta Bay",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=4e3b30a5-56fe-4c68-90e4-2119f2195f58&org=dit&f=.m3u8",
-  "lat": -33.93,
-  "lon": 137.624,
-  "fact": "Wallaroo Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=a23ecdd8-85b7-4d5c-8270-935d8383ecd6&org=dit&f=.m3u8",
+  "lat": -34.0555,
+  "lon": 137.564,
+  "fact": "Moonta Bay Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "kazimierz-dolny-stok-narciarski",
@@ -7722,17 +7722,17 @@
   "fact": "Rosolina Mare Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "cala-tarida",
-  "name": "Cala Tarida",
+  "id": "el-telegraf",
+  "name": "El Telègraf",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-tarida/c/32&f=.m3u8",
-  "lat": 38.948156,
-  "lon": 1.234747,
-  "fact": "Cala Tarida Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=el-telegraf/c/40&f=.m3u8",
+  "lat": 39.639228,
+  "lon": 3.266332,
+  "fact": "El Telègraf Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "copper-mountain",
@@ -7761,17 +7761,17 @@
   "fact": "Durău Románia panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "normanville",
-  "name": "Normanville",
+  "id": "aldinga-beach",
+  "name": "Aldinga Beach",
   "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=d9ec3b4b-d4af-4611-946e-4ced29e88ab8&org=dit&f=.m3u8",
-  "lat": -35.4452,
-  "lon": 138.3086,
-  "fact": "Normanville Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=f50650c5-0fd9-4719-8ade-856aa468314e&org=dit&f=.m3u8",
+  "lat": -35.3105,
+  "lon": 138.4485,
+  "fact": "Aldinga Beach Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "kiczera-ski",
@@ -7813,17 +7813,17 @@
   "fact": "Roccaruja Stintino Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "cales-de-mallorca",
-  "name": "Cales de Mallorca",
+  "id": "es-mirador-formentera",
+  "name": "Es Mirador Formentera",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cales-de-mallorca/c/78&f=.m3u8",
-  "lat": 39.467256,
-  "lon": 3.276669,
-  "fact": "Cales de Mallorca Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=es-mirador-formentera/c/20&f=.m3u8",
+  "lat": 38.669475,
+  "lon": 1.529478,
+  "fact": "Es Mirador Formentera Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "whiteface-mountain",
@@ -7852,17 +7852,17 @@
   "fact": "Bucharest Románia panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "port-lincoln",
-  "name": "Port Lincoln",
-  "sub": "Kikötői panoráma",
+  "id": "coffin-bay",
+  "name": "Coffin Bay",
+  "sub": "Tengerparti panoráma",
   "country": "Ausztrália",
   "region": "Óceánia",
   "tz": "Australia/Adelaide",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=785b0d29-eefd-4567-995c-8fc8bd5547b3&org=dit&f=.m3u8",
-  "lat": -34.7447,
-  "lon": 135.8893,
-  "fact": "Port Lincoln Ausztrália panoráma-helyszíne: kikötői panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=ff1ed60e-a4aa-46d4-b293-3adf87729616&org=dit&f=.m3u8",
+  "lat": -34.623,
+  "lon": 135.471,
+  "fact": "Coffin Bay Ausztrália panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "kompleks-beskid-spytkowice",
@@ -7904,17 +7904,17 @@
   "fact": "Misano Adriatico Marina Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "campos",
-  "name": "Campos",
+  "id": "font-de-sa-cala",
+  "name": "Font de Sa Cala",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=campos/c/83&f=.m3u8",
-  "lat": 39.431842,
-  "lon": 3.012908,
-  "fact": "Campos Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=font-de-sa-cala/c/41&f=.m3u8",
+  "lat": 39.67792,
+  "lon": 3.451425,
+  "fact": "Font de Sa Cala Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "cape-girardeau",
@@ -7982,17 +7982,17 @@
   "fact": "Marina Palmense Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "canyamel",
-  "name": "Canyamel",
+  "id": "llubi",
+  "name": "Llubí",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=canyamel/c/49&f=.m3u8",
-  "lat": 39.646114,
-  "lon": 3.427396,
-  "fact": "Canyamel Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=llubi/c/119&f=.m3u8",
+  "lat": 39.701119,
+  "lon": 3.004447,
+  "fact": "Llubí Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "brickell-bay",
@@ -8060,17 +8060,17 @@
   "fact": "Camerota Est Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "cap-de-barbaria",
-  "name": "Cap de Barbaria",
+  "id": "llucmajor",
+  "name": "Llucmajor",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cap-de-barbaria/c/21&f=.m3u8",
-  "lat": 38.667708,
-  "lon": 1.39295,
-  "fact": "Cap de Barbaria Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=llucmajor/c/79&f=.m3u8",
+  "lat": 39.490983,
+  "lon": 2.89082,
+  "fact": "Llucmajor Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "lake-placid",
@@ -8138,17 +8138,17 @@
   "fact": "Portonovo Baia Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "costitx",
-  "name": "Costitx",
+  "id": "maria-de-la-salut",
+  "name": "Maria de la Salut",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=costitx/c/118&f=.m3u8",
-  "lat": 39.657547,
-  "lon": 2.950201,
-  "fact": "Costitx Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=maria-de-la-salut/c/94&f=.m3u8",
+  "lat": 39.662121,
+  "lon": 3.073033,
+  "fact": "Maria de la Salut Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "cape-coral",
@@ -8216,17 +8216,17 @@
   "fact": "Nautica Picena Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "crestatx",
-  "name": "Crestatx",
+  "id": "muro",
+  "name": "Muro",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=crestatx/c/48&f=.m3u8",
-  "lat": 39.807595,
-  "lon": 3.015693,
-  "fact": "Crestatx Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=muro/c/59&f=.m3u8",
+  "lat": 39.745463,
+  "lon": 3.054956,
+  "fact": "Muro Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "banner-elk",
@@ -8294,17 +8294,17 @@
   "fact": "Termoli Porto Olaszország panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
-  "id": "el-telegraf",
-  "name": "El Telègraf",
+  "id": "petra",
+  "name": "Petra",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=el-telegraf/c/40&f=.m3u8",
-  "lat": 39.639228,
-  "lon": 3.266332,
-  "fact": "El Telègraf Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=petra/c/65&f=.m3u8",
+  "lat": 39.615144,
+  "lon": 3.11089,
+  "fact": "Petra Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "basye",
@@ -8372,17 +8372,17 @@
   "fact": "Riva Del Garda Spiaggia Centrale Olaszország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "es-mirador-formentera",
-  "name": "Es Mirador Formentera",
+  "id": "poligono-de-son-castello",
+  "name": "Polígono de Son Castelló",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=es-mirador-formentera/c/20&f=.m3u8",
-  "lat": 38.669475,
-  "lon": 1.529478,
-  "fact": "Es Mirador Formentera Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=poligono-de-son-castello/c/13&f=.m3u8",
+  "lat": 39.611017,
+  "lon": 2.670233,
+  "fact": "Polígono de Son Castelló Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "blairsville",
@@ -8450,17 +8450,17 @@
   "fact": "Auronzo Cadore Monteagudo Malon Olaszország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "font-de-sa-cala",
-  "name": "Font de Sa Cala",
+  "id": "poligono-industrial-de-mahon",
+  "name": "Polígono industrial de Mahon",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=font-de-sa-cala/c/41&f=.m3u8",
-  "lat": 39.67792,
-  "lon": 3.451425,
-  "fact": "Font de Sa Cala Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=poligono-industrial-de-mahon/c/105&f=.m3u8",
+  "lat": 39.889197,
+  "lon": 4.231434,
+  "fact": "Polígono industrial de Mahon Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "boone",
@@ -8528,17 +8528,17 @@
   "fact": "Forni Di Sopra Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "illa-de-na-llarga",
-  "name": "Illa de Na Llarga",
+  "id": "poligono-industrial-de-manacor",
+  "name": "Polígono industrial de Manacor",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=illa-de-na-llarga/c/4&f=.m3u8",
-  "lat": 39.325263,
-  "lon": 2.987352,
-  "fact": "Illa de Na Llarga Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=poligono-industrial-de-manacor/c/104&f=.m3u8",
+  "lat": 39.571329,
+  "lon": 3.180769,
+  "fact": "Polígono industrial de Manacor Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "brevard",
@@ -8606,17 +8606,17 @@
   "fact": "Chiavari Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "inca",
-  "name": "Inca",
+  "id": "puig-de-maria",
+  "name": "Puig de Maria",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=inca/c/14&f=.m3u8",
-  "lat": 39.718384,
-  "lon": 2.903457,
-  "fact": "Inca Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=puig-de-maria/c/42&f=.m3u8",
+  "lat": 39.897242,
+  "lon": 3.020059,
+  "fact": "Puig de Maria Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "charlottesville",
@@ -8684,17 +8684,17 @@
   "fact": "San Giovanni Suergiu Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "lloseta",
-  "name": "Lloseta",
-  "sub": "Városkép panoráma",
+  "id": "puig-de-sant-salvador",
+  "name": "Puig de Sant Salvador",
+  "sub": "Folyóparti panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=lloseta/c/81&f=.m3u8",
-  "lat": 39.719424,
-  "lon": 2.864299,
-  "fact": "Lloseta Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=puig-de-sant-salvador/c/58&f=.m3u8",
+  "lat": 39.455489,
+  "lon": 3.186223,
+  "fact": "Puig de Sant Salvador Spanyolország panoráma-helyszíne: folyóparti panoráma élő kameraképpel."
  },
  {
   "id": "galax",
@@ -8762,17 +8762,17 @@
   "fact": "San Vincenzo Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "llubi",
-  "name": "Llubí",
+  "id": "puig-de-santa-magdalena",
+  "name": "Puig de Santa Magdalena",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=llubi/c/119&f=.m3u8",
-  "lat": 39.701119,
-  "lon": 3.004447,
-  "fact": "Llubí Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=puig-de-santa-magdalena/c/37&f=.m3u8",
+  "lat": 39.728619,
+  "lon": 2.957624,
+  "fact": "Puig de Santa Magdalena Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "gatlinburg",
@@ -8840,17 +8840,17 @@
   "fact": "Marotta Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "llucmajor",
-  "name": "Llucmajor",
+  "id": "punta-de-el-toro",
+  "name": "Punta de El Toro",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=llucmajor/c/79&f=.m3u8",
-  "lat": 39.490983,
-  "lon": 2.89082,
-  "fact": "Llucmajor Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=punta-de-el-toro/c/62&f=.m3u8",
+  "lat": 39.477892,
+  "lon": 2.481642,
+  "fact": "Punta de El Toro Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "hot-springs",
@@ -8918,17 +8918,17 @@
   "fact": "Palata Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "maria-de-la-salut",
-  "name": "Maria de la Salut",
+  "id": "s-horta",
+  "name": "S'Horta",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=maria-de-la-salut/c/94&f=.m3u8",
-  "lat": 39.662121,
-  "lon": 3.073033,
-  "fact": "Maria de la Salut Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=s-horta/c/36&f=.m3u8",
+  "lat": 39.410806,
+  "lon": 3.206108,
+  "fact": "S'Horta Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "lafollette",
@@ -8996,17 +8996,17 @@
   "fact": "Trinita Dagultu E Vignola Olaszország panoráma-helyszíne: szigeti panoráma élő kameraképpel."
  },
  {
-  "id": "muro",
-  "name": "Muro",
+  "id": "sant-francesc-xavier-formentera",
+  "name": "Sant Francesc Xavier Formentera",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=muro/c/59&f=.m3u8",
-  "lat": 39.745463,
-  "lon": 3.054956,
-  "fact": "Muro Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-francesc-xavier-formentera/c/120&f=.m3u8",
+  "lat": 38.70535,
+  "lon": 1.421639,
+  "fact": "Sant Francesc Xavier Formentera Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "massanutten",
@@ -9074,17 +9074,17 @@
   "fact": "Rimini Kite Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "petra",
-  "name": "Petra",
+  "id": "sant-honorat",
+  "name": "Sant Honorat",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=petra/c/65&f=.m3u8",
-  "lat": 39.615144,
-  "lon": 3.11089,
-  "fact": "Petra Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-honorat/c/56&f=.m3u8",
+  "lat": 39.519392,
+  "lon": 2.928208,
+  "fact": "Sant Honorat Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "nellysford",
@@ -9152,17 +9152,17 @@
   "fact": "Colico Maufet Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "poligono-de-son-castello",
-  "name": "Polígono de Son Castelló",
+  "id": "sant-llorenc",
+  "name": "Sant Llorenç",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=poligono-de-son-castello/c/13&f=.m3u8",
-  "lat": 39.611017,
-  "lon": 2.670233,
-  "fact": "Polígono de Son Castelló Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-llorenc/c/29&f=.m3u8",
+  "lat": 38.996423,
+  "lon": 1.467787,
+  "fact": "Sant Llorenç Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "paducah",
@@ -9230,17 +9230,17 @@
   "fact": "Siniscola La Caletta Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "poligono-industrial-de-mahon",
-  "name": "Polígono industrial de Mahon",
+  "id": "sant-miquel",
+  "name": "Sant Miquel",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=poligono-industrial-de-mahon/c/105&f=.m3u8",
-  "lat": 39.889197,
-  "lon": 4.231434,
-  "fact": "Polígono industrial de Mahon Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-miquel/c/26&f=.m3u8",
+  "lat": 39.562297,
+  "lon": 3.008572,
+  "fact": "Sant Miquel Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "speculator",
@@ -9308,17 +9308,17 @@
   "fact": "Camaiore Circolo Velico Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "poligono-industrial-de-manacor",
-  "name": "Polígono industrial de Manacor",
+  "id": "santa-margalida",
+  "name": "Santa Margalida",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=poligono-industrial-de-manacor/c/104&f=.m3u8",
-  "lat": 39.571329,
-  "lon": 3.180769,
-  "fact": "Polígono industrial de Manacor Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=santa-margalida/c/122&f=.m3u8",
+  "lat": 39.701469,
+  "lon": 3.102447,
+  "fact": "Santa Margalida Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "west-frankfort",
@@ -9386,17 +9386,17 @@
   "fact": "Sezze Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "puig-de-maria",
-  "name": "Puig de Maria",
+  "id": "serres-de-llevant",
+  "name": "Serres de Llevant",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=puig-de-maria/c/42&f=.m3u8",
-  "lat": 39.897242,
-  "lon": 3.020059,
-  "fact": "Puig de Maria Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=serres-de-llevant/c/86&f=.m3u8",
+  "lat": 39.399837,
+  "lon": 2.925808,
+  "fact": "Serres de Llevant Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "lee-vining",
@@ -9451,17 +9451,17 @@
   "fact": "Ventotene Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "puig-de-sant-salvador",
-  "name": "Puig de Sant Salvador",
-  "sub": "Folyóparti panoráma",
+  "id": "ses-salines",
+  "name": "Ses Salines",
+  "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=puig-de-sant-salvador/c/58&f=.m3u8",
-  "lat": 39.455489,
-  "lon": 3.186223,
-  "fact": "Puig de Sant Salvador Spanyolország panoráma-helyszíne: folyóparti panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=ses-salines/c/117&f=.m3u8",
+  "lat": 39.339322,
+  "lon": 3.053457,
+  "fact": "Ses Salines Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "three-rivers",
@@ -9516,17 +9516,17 @@
   "fact": "Cerveteri Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "puig-de-santa-magdalena",
-  "name": "Puig de Santa Magdalena",
-  "sub": "Városkép panoráma",
+  "id": "alaior",
+  "name": "Alaior",
+  "sub": "Hegyvidéki panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=puig-de-santa-magdalena/c/37&f=.m3u8",
-  "lat": 39.728619,
-  "lon": 2.957624,
-  "fact": "Puig de Santa Magdalena Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=alaior/c/111&f=.m3u8",
+  "lat": 39.983792,
+  "lon": 4.11255,
+  "fact": "Alaior Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
   "id": "aspen",
@@ -9581,17 +9581,17 @@
   "fact": "Torvaianica Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "punta-de-el-toro",
-  "name": "Punta de El Toro",
-  "sub": "Városkép panoráma",
+  "id": "monte-toro",
+  "name": "Monte Toro",
+  "sub": "Hegyvidéki panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=punta-de-el-toro/c/62&f=.m3u8",
-  "lat": 39.477892,
-  "lon": 2.481642,
-  "fact": "Punta de El Toro Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=monte-toro/c/110&f=.m3u8",
+  "lat": 40.009691,
+  "lon": 3.874793,
+  "fact": "Monte Toro Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
   "id": "szczyrk-mountain-resort",
@@ -9633,17 +9633,17 @@
   "fact": "Vado Ligure Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "s-horta",
-  "name": "S'Horta",
-  "sub": "Városkép panoráma",
+  "id": "castell-de-santueri",
+  "name": "Castell de Santueri",
+  "sub": "Tavi panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=s-horta/c/36&f=.m3u8",
-  "lat": 39.410806,
-  "lon": 3.206108,
-  "fact": "S'Horta Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=castell-de-santueri/c/114&f=.m3u8",
+  "lat": 39.389881,
+  "lon": 3.148978,
+  "fact": "Castell de Santueri Spanyolország panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
   "id": "szwajcaria-baltowska",
@@ -9685,17 +9685,17 @@
   "fact": "Cremia Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "sant-francesc-xavier-formentera",
-  "name": "Sant Francesc Xavier Formentera",
-  "sub": "Városkép panoráma",
+  "id": "porreres",
+  "name": "Porreres",
+  "sub": "Hegyvidéki panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-francesc-xavier-formentera/c/120&f=.m3u8",
-  "lat": 38.70535,
-  "lon": 1.421639,
-  "fact": "Sant Francesc Xavier Formentera Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=porreres/c/35&f=.m3u8",
+  "lat": 39.496255,
+  "lon": 3.016667,
+  "fact": "Porreres Spanyolország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
   "id": "szyndzielnia",
@@ -9737,17 +9737,17 @@
   "fact": "Colico Piano Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "sant-honorat",
-  "name": "Sant Honorat",
+  "id": "buger",
+  "name": "Búger",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-honorat/c/56&f=.m3u8",
-  "lat": 39.519392,
-  "lon": 2.928208,
-  "fact": "Sant Honorat Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=buger/c/23&f=.m3u8",
+  "lat": 39.759068,
+  "lon": 2.985225,
+  "fact": "Búger Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "torun",
@@ -9789,17 +9789,17 @@
   "fact": "Badesi Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "sant-joan-bautista",
-  "name": "Sant Joan Bautista",
+  "id": "cala-millor-cala-bona",
+  "name": "Cala Millor - Cala Bona",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-joan-bautista/c/33&f=.m3u8",
-  "lat": 39.079775,
-  "lon": 1.4868,
-  "fact": "Sant Joan Bautista Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=cala-millor-cala-bona/c/84&f=.m3u8",
+  "lat": 39.616072,
+  "lon": 3.357135,
+  "fact": "Cala Millor - Cala Bona Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "ustronie-morskie",
@@ -9841,17 +9841,17 @@
   "fact": "Pieve Santo Stefano Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "sant-llorenc",
-  "name": "Sant Llorenç",
+  "id": "crestatx",
+  "name": "Crestatx",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-llorenc/c/29&f=.m3u8",
-  "lat": 38.996423,
-  "lon": 1.467787,
-  "fact": "Sant Llorenç Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=crestatx/c/48&f=.m3u8",
+  "lat": 39.807595,
+  "lon": 3.015693,
+  "fact": "Crestatx Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "warszawa",
@@ -9893,17 +9893,17 @@
   "fact": "Comacchio Lido Di Volano Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "sant-miquel",
-  "name": "Sant Miquel",
+  "id": "illa-de-na-llarga",
+  "name": "Illa de Na Llarga",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-miquel/c/26&f=.m3u8",
-  "lat": 39.562297,
-  "lon": 3.008572,
-  "fact": "Sant Miquel Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=illa-de-na-llarga/c/4&f=.m3u8",
+  "lat": 39.325263,
+  "lon": 2.987352,
+  "fact": "Illa de Na Llarga Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "wiezyca",
@@ -9945,17 +9945,17 @@
   "fact": "Lido Bagno39 Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "santa-eugenia",
-  "name": "Santa Eugenia",
+  "id": "inca",
+  "name": "Inca",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=santa-eugenia/c/75&f=.m3u8",
-  "lat": 39.621232,
-  "lon": 2.833271,
-  "fact": "Santa Eugenia Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=inca/c/14&f=.m3u8",
+  "lat": 39.718384,
+  "lon": 2.903457,
+  "fact": "Inca Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "wolkowyja-jezioro-solinskie",
@@ -9997,17 +9997,17 @@
   "fact": "Foce Sisto Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "santa-margalida",
-  "name": "Santa Margalida",
+  "id": "lloseta",
+  "name": "Lloseta",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=santa-margalida/c/122&f=.m3u8",
-  "lat": 39.701469,
-  "lon": 3.102447,
-  "fact": "Santa Margalida Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=lloseta/c/81&f=.m3u8",
+  "lat": 39.719424,
+  "lon": 2.864299,
+  "fact": "Lloseta Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "wyciag-narciarski-wojtek",
@@ -10049,17 +10049,17 @@
   "fact": "Piazza Di Sabaudia Giardini Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "santa-ponca",
-  "name": "Santa Ponça",
+  "id": "santa-eugenia",
+  "name": "Santa Eugenia",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=santa-ponca/c/52&f=.m3u8",
-  "lat": 39.50205,
-  "lon": 2.467325,
-  "fact": "Santa Ponça Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=santa-eugenia/c/75&f=.m3u8",
+  "lat": 39.621232,
+  "lon": 2.833271,
+  "fact": "Santa Eugenia Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "zadzial",
@@ -10101,17 +10101,17 @@
   "fact": "Sabaudia Lungomare Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "sencelles",
-  "name": "Sencelles",
+  "id": "santa-ponca",
+  "name": "Santa Ponça",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sencelles/c/70&f=.m3u8",
-  "lat": 39.648023,
-  "lon": 2.897404,
-  "fact": "Sencelles Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=santa-ponca/c/52&f=.m3u8",
+  "lat": 39.50205,
+  "lon": 2.467325,
+  "fact": "Santa Ponça Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "zwardon-ski-stacja-dolna",
@@ -10153,17 +10153,17 @@
   "fact": "Salto Di Fondi Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "serres-de-llevant",
-  "name": "Serres de Llevant",
+  "id": "sencelles",
+  "name": "Sencelles",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=serres-de-llevant/c/86&f=.m3u8",
-  "lat": 39.399837,
-  "lon": 2.925808,
-  "fact": "Serres de Llevant Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sencelles/c/70&f=.m3u8",
+  "lat": 39.648023,
+  "lon": 2.897404,
+  "fact": "Sencelles Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "zywiec",
@@ -10205,17 +10205,17 @@
   "fact": "Torre Paola Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "ses-salines",
-  "name": "Ses Salines",
+  "id": "sant-joan-bautista",
+  "name": "Sant Joan Bautista",
   "sub": "Városkép panoráma",
   "country": "Spanyolország",
   "region": "Európa",
   "tz": "Europe/Madrid",
   "source": "Vision Environnement élő stream",
-  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=ses-salines/c/117&f=.m3u8",
-  "lat": 39.339322,
-  "lon": 3.053457,
-  "fact": "Ses Salines Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sant-joan-bautista/c/33&f=.m3u8",
+  "lat": 39.079775,
+  "lon": 1.4868,
+  "fact": "Sant Joan Bautista Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "bialogora",
@@ -10255,6 +10255,19 @@
   "lat": 41.45263,
   "lon": 12.62157,
   "fact": "Anzio Levante Olaszország panoráma-helyszíne: városkép panoráma élő kameraképpel."
+ },
+ {
+  "id": "sineu",
+  "name": "Sineu",
+  "sub": "Városkép panoráma",
+  "country": "Spanyolország",
+  "region": "Európa",
+  "tz": "Europe/Madrid",
+  "source": "Vision Environnement élő stream",
+  "stream": "https://www.vision-environnement.com/live/hls-proxy.php?visiona=sineu/c/27&f=.m3u8",
+  "lat": 39.642928,
+  "lon": 3.010631,
+  "fact": "Sineu Spanyolország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "debki",
@@ -10738,17 +10751,17 @@
   "fact": "Poland Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "portinscale",
-  "name": "Portinscale",
-  "sub": "Kikötői panoráma",
+  "id": "whitefriars-sailing-club",
+  "name": "Whitefriars Sailing Club",
+  "sub": "Zöldövezeti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
-  "source": "Vision Environnement élő stream",
-  "stream": "https://view.h264.cam/ref/dwm/live.primary.m3u8",
-  "lat": 54.368861,
-  "lon": -3.076331,
-  "fact": "Portinscale Egyesült Királyság panoráma-helyszíne: kikötői panoráma élő kameraképpel."
+  "source": "Camsecure",
+  "stream": "https://camsecure.uk/HLS/whitefriars2.m3u8",
+  "lat": 51.658727,
+  "lon": -1.931512,
+  "fact": "Whitefriars Sailing Club Egyesült Királyság panoráma-helyszíne: zöldövezeti panoráma élő kameraképpel."
  },
  {
   "id": "vulcano-etna-sud-est",
@@ -10777,17 +10790,17 @@
   "fact": "Andrychów Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "whitefriars-sailing-club",
-  "name": "Whitefriars Sailing Club",
-  "sub": "Zöldövezeti panoráma",
+  "id": "coniston",
+  "name": "Coniston",
+  "sub": "Tavi panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/whitefriars2.m3u8",
-  "lat": 51.658727,
-  "lon": -1.931512,
-  "fact": "Whitefriars Sailing Club Egyesült Királyság panoráma-helyszíne: zöldövezeti panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/connistonscam1.m3u8",
+  "lat": 54.358126,
+  "lon": -3.074111,
+  "fact": "Coniston Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
   "id": "marsala-stagnone",
@@ -10816,17 +10829,17 @@
   "fact": "Białystok Lengyelország panoráma-helyszíne: történelmi városkép élő kameraképpel."
  },
  {
-  "id": "coniston",
-  "name": "Coniston",
-  "sub": "Tavi panoráma",
+  "id": "prestatyn-sailing-club",
+  "name": "Prestatyn Sailing Club",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/connistonscam1.m3u8",
-  "lat": 54.358126,
-  "lon": -3.074111,
-  "fact": "Coniston Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
+  "stream": "https://camstream.uk/HLS/prestatyn1.m3u8",
+  "lat": 53.344692,
+  "lon": -3.403835,
+  "fact": "Prestatyn Sailing Club Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "stagnone-marsala",
@@ -10855,17 +10868,17 @@
   "fact": "Bielsko-biała rynek Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "prestatyn-sailing-club",
-  "name": "Prestatyn Sailing Club",
-  "sub": "Városkép panoráma",
+  "id": "thirsk",
+  "name": "Thirsk",
+  "sub": "Tavi panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camstream.uk/HLS/prestatyn1.m3u8",
-  "lat": 53.344692,
-  "lon": -3.403835,
-  "fact": "Prestatyn Sailing Club Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://cam.visitthirsk.uk/images/webcamhls/webcamhls.m3u8",
+  "lat": 54.232787,
+  "lon": -1.343062,
+  "fact": "Thirsk Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
   "id": "via-della-scala",
@@ -10894,17 +10907,17 @@
   "fact": "Bobolin Lengyelország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "thirsk",
-  "name": "Thirsk",
-  "sub": "Tavi panoráma",
+  "id": "dartmoor-princetown",
+  "name": "Dartmoor Princetown",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://cam.visitthirsk.uk/images/webcamhls/webcamhls.m3u8",
-  "lat": 54.232787,
-  "lon": -1.343062,
-  "fact": "Thirsk Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/princetown.m3u8",
+  "lat": 50.548412,
+  "lon": -3.994651,
+  "fact": "Dartmoor Princetown Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "castiglioncello",
@@ -10933,17 +10946,17 @@
   "fact": "Bukowina tatrzańska Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "dartmoor-princetown",
-  "name": "Dartmoor Princetown",
-  "sub": "Városkép panoráma",
+  "id": "dornoch-in-scotland",
+  "name": "Dornoch in Scotland",
+  "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/princetown.m3u8",
-  "lat": 50.548412,
-  "lon": -3.994651,
-  "fact": "Dartmoor Princetown Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/news03cam.m3u8",
+  "lat": 57.87894,
+  "lon": -4.026816,
+  "fact": "Dornoch in Scotland Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "calambrone",
@@ -10972,17 +10985,17 @@
   "fact": "Butorowy wierch Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "dornoch-in-scotland",
-  "name": "Dornoch in Scotland",
-  "sub": "Tengerparti panoráma",
+  "id": "fishbourne-channel-from-chichester",
+  "name": "Fishbourne Channel from Chichester",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/news03cam.m3u8",
-  "lat": 57.87894,
-  "lon": -4.026816,
-  "fact": "Dornoch in Scotland Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/dellquaysequence.m3u8",
+  "lat": 50.825248,
+  "lon": -0.822567,
+  "fact": "Fishbourne Channel from Chichester Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "torbole-segnana",
@@ -11011,17 +11024,17 @@
   "fact": "Bydgoszcz Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "fishbourne-channel-from-chichester",
-  "name": "Fishbourne Channel from Chichester",
+  "id": "psgc-club-house",
+  "name": "PSGC Club House",
   "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/dellquaysequence.m3u8",
-  "lat": 50.825248,
-  "lon": -0.822567,
-  "fact": "Fishbourne Channel from Chichester Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/psgc1.m3u8",
+  "lat": 52.707504,
+  "lon": -0.144737,
+  "fact": "PSGC Club House Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "cerkiew-grekokatolicka-w-polsce",
@@ -11037,17 +11050,17 @@
   "fact": "Cerkiew grekokatolicka w polsce Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "psgc-club-house",
-  "name": "PSGC Club House",
-  "sub": "Városkép panoráma",
+  "id": "llangrannog-beach",
+  "name": "Llangrannog Beach",
+  "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/psgc1.m3u8",
-  "lat": 52.707504,
-  "lon": -0.144737,
-  "fact": "PSGC Club House Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/pentreplaylistz.m3u8",
+  "lat": 52.160095,
+  "lon": -4.472174,
+  "fact": "Llangrannog Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "chelmno",
@@ -11063,17 +11076,17 @@
   "fact": "Chełmno Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "llangrannog-beach",
-  "name": "Llangrannog Beach",
-  "sub": "Tengerparti panoráma",
+  "id": "mundon-creek-in-maylandsea",
+  "name": "Mundon Creek in Maylandsea",
+  "sub": "Tavi panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/pentreplaylistz.m3u8",
-  "lat": 52.160095,
-  "lon": -4.472174,
-  "fact": "Llangrannog Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camstream.uk/HLS/maylandsea.m3u8",
+  "lat": 51.688754,
+  "lon": 0.747748,
+  "fact": "Mundon Creek in Maylandsea Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
   "id": "chlopy",
@@ -11089,17 +11102,17 @@
   "fact": "Chłopy Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "mundon-creek-in-maylandsea",
-  "name": "Mundon Creek in Maylandsea",
-  "sub": "Tavi panoráma",
+  "id": "polzeath-beach",
+  "name": "Polzeath Beach",
+  "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camstream.uk/HLS/maylandsea.m3u8",
-  "lat": 51.688754,
-  "lon": 0.747748,
-  "fact": "Mundon Creek in Maylandsea Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/atlantichouse.m3u8",
+  "lat": 50.578454,
+  "lon": -4.919605,
+  "fact": "Polzeath Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "cienkow",
@@ -11115,17 +11128,17 @@
   "fact": "Cieńków Lengyelország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "polzeath-beach",
-  "name": "Polzeath Beach",
-  "sub": "Tengerparti panoráma",
+  "id": "porlock-weir",
+  "name": "Porlock Weir",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/atlantichouse.m3u8",
-  "lat": 50.578454,
-  "lon": -4.919605,
-  "fact": "Polzeath Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/porlockweir.m3u8",
+  "lat": 51.218886,
+  "lon": -3.627809,
+  "fact": "Porlock Weir Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "cos",
@@ -11141,17 +11154,17 @@
   "fact": "Cos Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "porlock-weir",
-  "name": "Porlock Weir",
-  "sub": "Városkép panoráma",
+  "id": "readymoney-beach",
+  "name": "Readymoney Beach",
+  "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/porlockweir.m3u8",
-  "lat": 51.218886,
-  "lon": -3.627809,
-  "fact": "Porlock Weir Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/readymoney.m3u8",
+  "lat": 50.329849,
+  "lon": -4.646638,
+  "fact": "Readymoney Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "cos-istebna",
@@ -11167,17 +11180,17 @@
   "fact": "Cos istebna Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "readymoney-beach",
-  "name": "Readymoney Beach",
-  "sub": "Tengerparti panoráma",
+  "id": "salcombe-to-portlemouth",
+  "name": "Salcombe to Portlemouth",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/readymoney.m3u8",
-  "lat": 50.329849,
-  "lon": -4.646638,
-  "fact": "Readymoney Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/salcombeyca.m3u8",
+  "lat": 50.235397,
+  "lon": -3.76794,
+  "fact": "Salcombe to Portlemouth Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "cos-szczyrk",
@@ -11193,17 +11206,17 @@
   "fact": "Cos szczyrk Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "salcombe-to-portlemouth",
-  "name": "Salcombe to Portlemouth",
+  "id": "sea-view-yacht-club",
+  "name": "Sea View Yacht Club",
   "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/salcombeyca.m3u8",
-  "lat": 50.235397,
-  "lon": -3.76794,
-  "fact": "Salcombe to Portlemouth Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/seaviewsailing.m3u8",
+  "lat": 50.721622,
+  "lon": -1.112692,
+  "fact": "Sea View Yacht Club Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "cos-szczyrk-jaworzyna",
@@ -11219,17 +11232,17 @@
   "fact": "Cos szczyrk jaworzyna Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "sea-view-yacht-club",
-  "name": "Sea View Yacht Club",
-  "sub": "Városkép panoráma",
+  "id": "southend-pier",
+  "name": "Southend Pier",
+  "sub": "Kikötői panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/seaviewsailing.m3u8",
-  "lat": 50.721622,
-  "lon": -1.112692,
-  "fact": "Sea View Yacht Club Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/southendpier.m3u8",
+  "lat": 51.527309,
+  "lon": 0.70595,
+  "fact": "Southend Pier Egyesült Királyság panoráma-helyszíne: kikötői panoráma élő kameraképpel."
  },
  {
   "id": "czarny-gron",
@@ -11245,17 +11258,17 @@
   "fact": "Czarny groń Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "southend-pier",
-  "name": "Southend Pier",
-  "sub": "Kikötői panoráma",
+  "id": "st-justinians",
+  "name": "St Justinians",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/southendpier.m3u8",
-  "lat": 51.527309,
-  "lon": 0.70595,
-  "fact": "Southend Pier Egyesült Királyság panoráma-helyszíne: kikötői panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/blueshark.m3u8",
+  "lat": 51.878799,
+  "lon": -5.309828,
+  "fact": "St Justinians Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "czestochowa",
@@ -11271,17 +11284,17 @@
   "fact": "Częstochowa Lengyelország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "st-justinians",
-  "name": "St Justinians",
-  "sub": "Városkép panoráma",
+  "id": "thorney-island",
+  "name": "Thorney Island",
+  "sub": "Szigeti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/blueshark.m3u8",
-  "lat": 51.878799,
-  "lon": -5.309828,
-  "fact": "St Justinians Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/tisc.m3u8",
+  "lat": 50.813475,
+  "lon": -0.920439,
+  "fact": "Thorney Island Egyesült Királyság panoráma-helyszíne: szigeti panoráma élő kameraképpel."
  },
  {
   "id": "dab-bartek",
@@ -11297,17 +11310,17 @@
   "fact": "Dąb bartek Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "thorney-island",
-  "name": "Thorney Island",
-  "sub": "Szigeti panoráma",
+  "id": "tresaith-beach",
+  "name": "Tresaith Beach",
+  "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/tisc.m3u8",
-  "lat": 50.813475,
-  "lon": -0.920439,
-  "fact": "Thorney Island Egyesült Királyság panoráma-helyszíne: szigeti panoráma élő kameraképpel."
+  "stream": "https://camstream.uk/HLS/tresaith.m3u8",
+  "lat": 52.135688,
+  "lon": -4.51859,
+  "fact": "Tresaith Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "dabki",
@@ -11323,17 +11336,17 @@
   "fact": "Dąbki Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "tresaith-beach",
-  "name": "Tresaith Beach",
+  "id": "warren-beach",
+  "name": "Warren Beach",
   "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camstream.uk/HLS/tresaith.m3u8",
-  "lat": 52.135688,
-  "lon": -4.51859,
-  "fact": "Tresaith Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/haulfryn.m3u8",
+  "lat": 52.838855,
+  "lon": -4.496608,
+  "fact": "Warren Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "darlowo",
@@ -11349,17 +11362,17 @@
   "fact": "Darłowo Lengyelország panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
-  "id": "warren-beach",
-  "name": "Warren Beach",
+  "id": "whitstable",
+  "name": "Whitstable",
   "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/haulfryn.m3u8",
-  "lat": 52.838855,
-  "lon": -4.496608,
-  "fact": "Warren Beach Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/wyc.m3u8",
+  "lat": 51.362071,
+  "lon": 1.023236,
+  "fact": "Whitstable Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "dom-wczasowy-jedrol",
@@ -11375,17 +11388,17 @@
   "fact": "Dom wczasowy jędrol Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "whitstable",
-  "name": "Whitstable",
+  "id": "marine-parade-worthing",
+  "name": "Marine Parade Worthing",
   "sub": "Tengerparti panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/wyc.m3u8",
-  "lat": 51.362071,
-  "lon": 1.023236,
-  "fact": "Whitstable Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/worthing2.m3u8",
+  "lat": 50.808222,
+  "lon": -0.379394,
+  "fact": "Marine Parade Worthing Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
  },
  {
   "id": "dziwnow",
@@ -11401,17 +11414,17 @@
   "fact": "Dziwnów Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "marine-parade-worthing",
-  "name": "Marine Parade Worthing",
-  "sub": "Tengerparti panoráma",
+  "id": "bexhill-on-sea",
+  "name": "Bexhill On Sea",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/worthing2.m3u8",
-  "lat": 50.808222,
-  "lon": -0.379394,
-  "fact": "Marine Parade Worthing Egyesült Királyság panoráma-helyszíne: tengerparti panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/bexhill2feed.m3u8",
+  "lat": 50.837658,
+  "lon": 0.474869,
+  "fact": "Bexhill On Sea Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "elblag",
@@ -11427,17 +11440,17 @@
   "fact": "Elbląg Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "bexhill-on-sea",
-  "name": "Bexhill On Sea",
-  "sub": "Városkép panoráma",
+  "id": "brighlingsea",
+  "name": "Brighlingsea",
+  "sub": "Tavi panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/bexhill2feed.m3u8",
-  "lat": 50.837658,
-  "lon": 0.474869,
-  "fact": "Bexhill On Sea Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.uk/HLS/brightlingcamsea.m3u8",
+  "lat": 51.806548,
+  "lon": 1.019117,
+  "fact": "Brighlingsea Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
   "id": "gdynia",
@@ -11453,17 +11466,17 @@
   "fact": "Gdynia Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "brighlingsea",
-  "name": "Brighlingsea",
+  "id": "combe-martin",
+  "name": "Combe Martin",
   "sub": "Tavi panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.uk/HLS/brightlingcamsea.m3u8",
-  "lat": 51.806548,
-  "lon": 1.019117,
-  "fact": "Brighlingsea Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/combemartin.m3u8",
+  "lat": 51.206675,
+  "lon": -4.038899,
+  "fact": "Combe Martin Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
   "id": "gizycko",
@@ -11479,17 +11492,17 @@
   "fact": "Giżycko Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "combe-martin",
-  "name": "Combe Martin",
-  "sub": "Tavi panoráma",
+  "id": "docklands",
+  "name": "Docklands",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/combemartin.m3u8",
-  "lat": 51.206675,
-  "lon": -4.038899,
-  "fact": "Combe Martin Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/dswccam.m3u8",
+  "lat": 51.494516,
+  "lon": -0.023371,
+  "fact": "Docklands Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "gliwice",
@@ -11505,17 +11518,17 @@
   "fact": "Gliwice Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "docklands",
-  "name": "Docklands",
+  "id": "froward-point",
+  "name": "Froward Point",
   "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/dswccam.m3u8",
-  "lat": 51.494516,
-  "lon": -0.023371,
-  "fact": "Docklands Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camstream.uk/HLS/froward.m3u8",
+  "lat": 50.336724,
+  "lon": -3.545616,
+  "fact": "Froward Point Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "gogolow-pod-dziedzicem",
@@ -11531,17 +11544,17 @@
   "fact": "Gogołów pod dziedzicem Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
-  "id": "froward-point",
-  "name": "Froward Point",
-  "sub": "Városkép panoráma",
+  "id": "holyhead",
+  "name": "Holyhead",
+  "sub": "Tavi panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camstream.uk/HLS/froward.m3u8",
-  "lat": 50.336724,
-  "lon": -3.545616,
-  "fact": "Froward Point Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
+  "stream": "https://camsecure.co/HLS/hollyhead.m3u8",
+  "lat": 53.317897,
+  "lon": -4.643343,
+  "fact": "Holyhead Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
  },
  {
   "id": "grapa-zieleniec-kolej-g10",
@@ -11557,17 +11570,17 @@
   "fact": "Grapa zieleniec kolej g10 Lengyelország panoráma-helyszíne: hegyvidéki panoráma élő kameraképpel."
  },
  {
-  "id": "holyhead",
-  "name": "Holyhead",
-  "sub": "Tavi panoráma",
+  "id": "isle-of-berneray",
+  "name": "Isle Of Berneray",
+  "sub": "Városkép panoráma",
   "country": "Egyesült Királyság",
   "region": "Európa",
   "tz": "Europe/London",
   "source": "Camsecure",
-  "stream": "https://camsecure.co/HLS/hollyhead.m3u8",
-  "lat": 53.317897,
-  "lon": -4.643343,
-  "fact": "Holyhead Egyesült Királyság panoráma-helyszíne: tavi panoráma élő kameraképpel."
+  "stream": "https://camstream.uk/HLS/berneray.m3u8",
+  "lat": 57.351704,
+  "lon": -2.313928,
+  "fact": "Isle Of Berneray Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "grapa-litwinka",
@@ -11581,19 +11594,6 @@
   "lat": 49.380018,
   "lon": 20.127475,
   "fact": "Grapa-litwinka Lengyelország panoráma-helyszíne: városkép panoráma élő kameraképpel."
- },
- {
-  "id": "isle-of-berneray",
-  "name": "Isle Of Berneray",
-  "sub": "Városkép panoráma",
-  "country": "Egyesült Királyság",
-  "region": "Európa",
-  "tz": "Europe/London",
-  "source": "Camsecure",
-  "stream": "https://camstream.uk/HLS/berneray.m3u8",
-  "lat": 57.351704,
-  "lon": -2.313928,
-  "fact": "Isle Of Berneray Egyesült Királyság panoráma-helyszíne: városkép panoráma élő kameraképpel."
  },
  {
   "id": "grzybowo",
