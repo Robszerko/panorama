@@ -33,13 +33,16 @@ header{position:absolute;right:0;top:0;z-index:5;padding:14px 18px;text-align:ri
 #placeBox{min-width:0;flex:1 1 auto}#placeName{font-size:21px;font-weight:800;line-height:1.15;letter-spacing:.01em}
 #placeTime{display:block;margin-top:2px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#e8c37a}
 #placeSub{display:block;margin-top:1px;font-size:11.5px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#weatherInfo{margin-left:auto;display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;flex:none}
-#wIcon{font-size:26px;line-height:1}
-#wTemp{font-size:27px;font-weight:800;line-height:1}
-#wCond{font-size:11.5px;color:rgba(255,255,255,.92);line-height:1.35}
-.wItem{font-size:12px;white-space:nowrap;color:rgba(255,255,255,.94)}
+/* kompakt függőleges időjárás-kártya oldalt, broadcast stílusban */
+#weatherInfo{position:absolute;right:16px;top:50%;transform:translateY(-54%);z-index:5;width:172px;display:flex;flex-direction:column;gap:7px;font-variant-numeric:tabular-nums;background:linear-gradient(160deg,rgba(4,8,12,.66),rgba(4,8,12,.48));border:1px solid rgba(201,164,92,.55);border-radius:12px;padding:12px 14px;pointer-events:none}
+.wHead{display:flex;align-items:center;gap:10px}
+#wIcon{font-size:30px;line-height:1}
+#wTemp{font-size:30px;font-weight:800;line-height:1}
+#wCond{font-size:12px;color:rgba(255,255,255,.94);line-height:1.4;border-bottom:1px solid rgba(201,164,92,.35);padding-bottom:7px}
+.wItem{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap;color:rgba(255,255,255,.96)}
 .wItem b{color:#c9a45c;font-weight:700}
-#wMeta{font-size:10.5px;color:rgba(255,255,255,.72);line-height:1.4}
+#wMeta{font-size:10px;color:rgba(255,255,255,.72);line-height:1.45;border-top:1px solid rgba(201,164,92,.35);padding-top:6px}
+#weatherInfo button{pointer-events:auto}
 #weatherRetry{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;cursor:pointer}
 #notice{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:8;width:max-content;max-width:92vw;background:rgba(0,0,0,.72);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;text-align:center}
 #startScreen{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 22px 120px;background:radial-gradient(ellipse at 50% 42%,rgba(5,10,16,.25),rgba(5,10,16,.72) 78%)}
@@ -75,15 +78,15 @@ header{position:absolute;right:0;top:0;z-index:5;padding:14px 18px;text-align:ri
 .camItem .nm span{display:block;font-size:11px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .camItem .tp{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 #listFooter{padding:11px 14px;font-size:10px;line-height:1.6;color:rgba(255,255,255,.52)}
-.no-gfx header,.no-gfx #weatherBar,.no-gfx #infoCard,.no-gfx .shade{display:none}
+.no-gfx header,.no-gfx #weatherBar,.no-gfx #weatherInfo,.no-gfx #infoCard,.no-gfx .shade{display:none}
 [hidden]{display:none!important}
 @media (max-width:640px){
   .logoText{font-size:12px}.tagline,#volume{display:none}
   #placeName{font-size:17px}#placeSub{font-size:10.5px}#placeTime{font-size:11.5px}
-  #wTemp{font-size:21px}#wIcon{font-size:20px}#wCond{font-size:10px}.wItem{font-size:10.5px}#wMeta{display:none}
   header{padding:11px 13px}
-  #weatherBar{flex-wrap:wrap;gap:4px 10px;padding:9px 13px calc(9px + env(safe-area-inset-bottom))}
-  #weatherInfo{margin-left:0;gap:5px 9px;flex-wrap:wrap;flex:1 1 100%;min-width:0}
+  #weatherBar{padding:9px 13px calc(9px + env(safe-area-inset-bottom))}
+  #weatherInfo{right:8px;top:74px;transform:none;width:136px;gap:5px;padding:9px 11px;border-radius:10px}
+  #wTemp{font-size:23px}#wIcon{font-size:23px}#wCond{font-size:10.5px;padding-bottom:5px}.wItem{font-size:11px}#wMeta{font-size:9px;padding-top:4px}
   #startScreen h1{font-size:34px}#startScreen{padding-bottom:104px}
   #controls{top:118px}#listPanel{top:170px;right:10px}
   #controlBar button{min-width:33px;height:35px;font-size:14px;padding:0 4px}
@@ -100,11 +103,11 @@ header .elo{opacity:.92}header .elo i{width:6px;height:6px}
 #pageInfo{font-size:12px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 body.weak *,body.weak *::before,body.weak *::after{animation:none!important;filter:none!important;text-shadow:none!important;box-shadow:none!important}
 body.weak .shade{display:none}
-body.weak .layer{transition:opacity .18s linear}
+body.weak .layer{transition:opacity .15s linear}
 body.weak #controls{transition:none}
 body.weak header{opacity:.95}
-@media (max-height:620px){#infoCard{bottom:76px;padding:9px 12px}#infoFact{font-size:13px;-webkit-line-clamp:2}#infoMeta{display:none}}
-@media (max-width:640px){#infoCard{left:10px;bottom:132px;width:calc(100vw - 20px);padding:7px 10px}#infoFact{font-size:12.5px;-webkit-line-clamp:2}#infoMeta{display:none}}
+@media (max-height:620px){#infoCard{bottom:76px;padding:9px 12px}#infoFact{font-size:13px;-webkit-line-clamp:2}#infoMeta{display:none}#weatherInfo{top:64px;transform:none;gap:4px;padding:8px 11px}#wTemp{font-size:22px}#wIcon{font-size:22px}.wItem{font-size:11px}}
+@media (max-width:640px){#infoCard{left:10px;bottom:92px;width:calc(100vw - 164px);padding:7px 10px}#infoFact{font-size:12.5px;-webkit-line-clamp:2}#infoMeta{display:none}}
 @media (prefers-reduced-motion:reduce){.elo i,.camItem.active .dot{animation:none}.layer{transition:none}}
 </style>
 </head>
@@ -125,8 +128,8 @@ body.weak header{opacity:.95}
 
   <div id="weatherBar">
     <div id="placeBox"><span id="placeName">Budapest</span><span id="placeSub"></span><span id="placeTime">--:--:--</span></div>
-    <div id="weatherInfo"><span id="wText">Időjárás betöltése…</span></div>
   </div>
+  <aside id="weatherInfo" aria-label="Időjárás"><span id="wText">Időjárás betöltése…</span></aside>
 
   <section id="infoCard" aria-live="polite"><div id="infoTitle">A helyszínről</div><div id="infoFact"></div><div id="infoMeta"></div></section>
   <div id="notice" role="status" hidden></div>
@@ -225,8 +228,8 @@ function startLayer(layer, camIdx, playNow){
     video.src = cam.stream;
   } else if (window.Hls && Hls.isSupported()){
     var hls = new Hls({
-      enableWorker: true, lowLatencyMode: false, capLevelToPlayerSize: true, startLevel: 0,
-      maxBufferLength: WEAK ? 18 : 30, maxMaxBufferLength: WEAK ? 24 : 45, maxBufferSize: WEAK ? 12 * 1000 * 1000 : 60 * 1000 * 1000, backBufferLength: 0,
+      enableWorker: true, lowLatencyMode: false, capLevelToPlayerSize: true, startLevel: 0, startFragPrefetch: true,
+      maxBufferLength: WEAK ? 14 : 30, maxMaxBufferLength: WEAK ? 20 : 45, maxBufferSize: WEAK ? 12 * 1000 * 1000 : 60 * 1000 * 1000, backBufferLength: 0,
       liveSyncDurationCount: 2, liveMaxLatencyDurationCount: 8,
       manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, fragLoadingMaxRetry: 6,
       fragLoadingRetryDelay: 500, manifestLoadingRetryDelay: 500
@@ -258,7 +261,7 @@ function startLayer(layer, camIdx, playNow){
     layer.ready = true; failStreak = 0;
     if (layer === back){ backProgTime = layer.video.currentTime; backProgAt = Date.now(); }
     if (layer === front){ progTime = layer.video.currentTime; progAt = Date.now(); freezeStage = 0; }
-    if (layer === back && pendingSwitch) maybeSwap();
+    if (layer === back && pendingSwitch){ watchBackProgress(); maybeSwap(); }
   });
   layer.video.addEventListener("canplay", function(){
     if (layer.camIdx < 0) return;
@@ -285,6 +288,92 @@ function startLayer(layer, camIdx, playNow){
   });
 });
 
+/* Hálózati előmelegítés decode nélkül: korai DNS/TLS preconnect, majd
+   manifest + legalacsonyabb variant első élő szegmensének eleje HTTP-cache-be,
+   csak egészséges front-puffer és nem takarékos kapcsolat esetén. A dekódolás
+   továbbra is csak az utolsó ~2 mp-ben indul, gyengén egy dekódolóval. */
+var warmedIdx = -1, warmAbort = null, warmLinks = [];
+function frontBufferAhead(){
+  try {
+    var v = front.video, b = v.buffered;
+    if (!b || !b.length) return 0;
+    return b.end(b.length - 1) - v.currentTime;
+  } catch (e) { return 0; }
+}
+function warmNext(camIdx, force){
+  if (camIdx < 0 || camIdx === currentIdx || warmedIdx === camIdx) return;
+  var conn = navigator.connection || {};
+  if (conn.saveData || /2g/.test(conn.effectiveType || "")) return;
+  if (!force && (!front.ready || frontBufferAhead() < 4)) return; /* ne zavarja az adást */
+  warmedIdx = camIdx;
+  var cam = CAMS[camIdx], origin = "";
+  try { origin = new URL(cam.stream).origin; } catch (e) {}
+  if (origin){
+    warmLinks.forEach(function(l){ l.remove(); }); warmLinks = [];
+    ["preconnect", "dns-prefetch"].forEach(function(rel){
+      var l = document.createElement("link");
+      l.rel = rel; l.href = origin; if (rel === "preconnect") l.crossOrigin = "anonymous";
+      document.head.appendChild(l); warmLinks.push(l);
+    });
+  }
+  if (!window.fetch || !window.AbortController) return;
+  if (warmAbort) warmAbort.abort();
+  var ac = new AbortController(); warmAbort = ac;
+  var killer = setTimeout(function(){ ac.abort(); }, 7000);
+  var opts = { signal: ac.signal, credentials: "omit", priority: "low" };
+  function abs(u, base){ try { return new URL(u, base).href; } catch (e) { return u; } }
+  function lines(t){ return t.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean); }
+  fetch(cam.stream, Object.assign({ cache: "no-store" }, opts)).then(function(r){
+    if (!r.ok) throw 0; return r.text();
+  }).then(function(master){
+    var ls = lines(master), variant = null, bestBw = Infinity;
+    for (var i = 0; i < ls.length; i++){
+      if (ls[i].indexOf("#EXT-X-STREAM-INF") === 0){
+        var m = ls[i].match(/BANDWIDTH=(\d+)/), bw = m ? Number(m[1]) : 0;
+        var uri = ls.slice(i + 1).filter(function(x){ return x[0] !== "#"; })[0];
+        if (uri && bw < bestBw){ bestBw = bw; variant = abs(uri, cam.stream); }
+      }
+    }
+    if (!variant) return { text: master, url: cam.stream };
+    return fetch(variant, Object.assign({ cache: "no-store" }, opts)).then(function(r){
+      if (!r.ok) throw 0; return r.text();
+    }).then(function(t){ return { text: t, url: variant }; });
+  }).then(function(pl){
+    var segs = lines(pl.text).filter(function(x){ return x[0] !== "#"; });
+    if (!segs.length) return;
+    /* élő él közeli szegmens eleje cache-be; a többi a lejátszóé */
+    var seg = abs(segs[Math.max(0, segs.length - 2)], pl.url);
+    return fetch(seg, Object.assign({ cache: "force-cache", headers: { Range: "bytes=0-524287" } }, opts)).then(function(r){
+      if (r.body && r.body.getReader){
+        var reader = r.body.getReader(), got = 0;
+        (function pump(){
+          reader.read().then(function(x){
+            if (x.done) return;
+            got += x.value.length;
+            if (got > 524288){ reader.cancel(); return; }
+            pump();
+          }).catch(function(){});
+        })();
+      }
+    });
+  }).catch(function(){}).then(function(){ clearTimeout(killer); });
+}
+/* Bizonyított mozgás eseményvezérelten: képkocka-figyelő csak váltáskor,
+   nem 500 ms-os polling; tartalék 80 ms-os ellenőrzés rövid ideig. */
+var swapWatchToken = 0;
+function watchBackProgress(){
+  var token = ++swapWatchToken, v = back.video, base = -1, t0 = Date.now();
+  function step(){
+    if (token !== swapWatchToken || !pendingSwitch || back.video !== v) return;
+    if (base < 0 && v.readyState >= 2 && !v.paused) base = v.currentTime;
+    if (base >= 0 && v.currentTime >= base + 0.04){ maybeSwap(); return; }
+    if (Date.now() - t0 > 6000) return;
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(step);
+    else setTimeout(step, 80);
+  }
+  step();
+}
+
 /* Váltás csak akkor, ha a következő kép már ténylegesen fut:
    az új réteg átúszik a régi fölött, nincs bevillanás, nincs fekete kép. */
 /* Promote only on proven progress: next picture's clock actually advances,
@@ -292,7 +381,7 @@ function startLayer(layer, camIdx, playNow){
 function maybeSwap(){
   if (back.camIdx < 0 || !back.ready || back.video.readyState < 2) return;
   var ct = back.video.currentTime, now = Date.now();
-  if (backProgTime < 0 || ct > backProgTime + 0.12){ swapToNext(); return; }
+  if (backProgTime < 0 || ct > backProgTime + 0.04){ swapToNext(); return; }
   if (now - backProgAt > 3500){ backProgTime = ct; backProgAt = now; }
 }
 function swapToNext(){
@@ -301,6 +390,7 @@ function swapToNext(){
     pendingSwitch = true; back.wantPlay = true;
     if (back.hls){ try { back.hls.startLoad(-1); } catch (e) {} }
     var sp = back.video.play(); if (sp && sp.catch) sp.catch(function(){});
+    watchBackProgress();
     return;
   }
   back.wantPlay = true;
@@ -319,7 +409,7 @@ function swapToNext(){
   setTimeout(function(){
     if (back !== leaving || back.camIdx !== leavingCam) return;
     leavingLayer = null;
-    nextIdx = idxAfter(currentIdx);
+    nextIdx = idxAfter(currentIdx); warmedIdx = -1;
     leaving.el.style.opacity = 0; leaving.el.style.zIndex = 0;
     stopLayer(leaving); leaving.camIdx = nextIdx;
     if (!WEAK) startLayer(leaving, nextIdx); else { leaving.camIdx = nextIdx; leaving.loaded = false; }
@@ -327,14 +417,15 @@ function swapToNext(){
 }
 function requestAdvance(){
   if (leavingLayer === back){ pendingSwitch = true; return; }
-  if (!back.loaded && back.camIdx >= 0) startLayer(back, back.camIdx, true);
-  if (back.ready) swapToNext(); else pendingSwitch = true;
+  if (!back.loaded && back.camIdx >= 0){ warmNext(back.camIdx, true); startLayer(back, back.camIdx, true); }
+  if (back.ready) swapToNext(); else { pendingSwitch = true; watchBackProgress(); }
 }
 function goTo(camIdx){
   if (camIdx === currentIdx) return;
   if (back.camIdx === camIdx){ requestAdvance(); return; }
   failStreak = 0;
-  nextIdx = camIdx;
+  nextIdx = camIdx; warmedIdx = -1;
+  warmNext(camIdx, true);
   leavingLayer = null;
   back.el.style.opacity = 0; back.el.style.zIndex = 0;
   startLayer(back, camIdx);
@@ -402,9 +493,10 @@ setInterval(function(){
   if (!front.ready) return;
   if (hold){ switchAt = now - Math.min(DWELL_SEC, (now - switchAt) / 1000) * 1000; return; }
   var elapsedSec = (now - switchAt) / 1000;
-  /* következő kamera előkészítése 3 mp-pel a váltás előtt: gyenge eszközön
-     csak az első képkockáig tölt, megáll és nem dekódol párhuzamosan */
-  if (!back.loaded && back.camIdx >= 0 && elapsedSec >= DWELL_SEC - 3) startLayer(back, back.camIdx, !WEAK);
+  /* hálózati előmelegítés decode nélkül már 12 mp-pel váltás előtt,
+     egészséges puffer esetén; dekódolás csak az utolsó 2 (gyenge) / 5 mp-ben */
+  if (back.camIdx >= 0 && elapsedSec >= DWELL_SEC - 12) warmNext(back.camIdx, false);
+  if (!back.loaded && back.camIdx >= 0 && elapsedSec >= DWELL_SEC - (WEAK ? 2 : 5)) startLayer(back, back.camIdx, !WEAK);
   if (elapsedSec >= DWELL_SEC) requestAdvance();
 }, 500);
 
@@ -477,12 +569,13 @@ function renderWeather(){
   var dayNow = isDayAt(cam, w); lastDayKey = cam.id + ':' + (dayNow ? 'd' : 'n');
   var c = wmo(w.weatherCode, dayNow);
   box.innerHTML =
-    '<span id="wIcon">' + c[0] + '</span><span id="wTemp">' + fmt(w.temperature, 1) + '°</span>' +
+    '<span class="wHead"><span id="wIcon">' + c[0] + '</span><span id="wTemp">' + fmt(w.temperature, 1) + '°</span></span>' +
     '<span id="wCond">' + c[1] + '<br>hőérzet ' + fmt(w.apparent, 1) + '°</span>' +
-    '<span class="wItem"><b>Szél</b> ' + fmt(w.windSpeed) + ' km/h ' + (w.windDirection === null ? "" : DIRS[Math.round(w.windDirection / 45) % 8]) + '</span>' +
-    '<span class="wItem"><b>Pára</b> ' + fmt(w.humidity) + '%</span>' +
-    '<span class="wItem"><b>Nyomás</b> ' + fmt(w.pressure) + ' hPa</span>' +
-    '<span class="wItem"><b>☀↑</b> ' + hhmm(w.sunrise) + '&nbsp; <b>☀↓</b> ' + hhmm(w.sunset) + '</span>' +
+    '<span class="wItem"><b>Szél</b><span>' + fmt(w.windSpeed) + ' km/h ' + (w.windDirection === null ? "" : DIRS[Math.round(w.windDirection / 45) % 8]) + '</span></span>' +
+    '<span class="wItem"><b>Pára</b><span>' + fmt(w.humidity) + '%</span></span>' +
+    '<span class="wItem"><b>Nyomás</b><span>' + fmt(w.pressure) + ' hPa</span></span>' +
+    '<span class="wItem"><b>☀↑ Napkelte</b><span>' + hhmm(w.sunrise) + '</span></span>' +
+    '<span class="wItem"><b>☀↓ Napnyugta</b><span>' + hhmm(w.sunset) + '</span></span>' +
     '<span id="wMeta">Open-Meteo ' + hhmm(w.observedAt) + '<br>' + esc(cam.source) + '</span>';
 }
 function fetchWeather(force, cams){
@@ -718,7 +811,7 @@ $("btnShuffle").addEventListener("click", function(){
   shuffleOn = !shuffleOn;
   this.classList.toggle("on", shuffleOn);
   buildOrder(currentIdx);
-  nextIdx = idxAfter(currentIdx);
+  nextIdx = idxAfter(currentIdx); warmedIdx = -1;
   if (!pendingSwitch){ leavingLayer = null; back.el.style.opacity = 0; back.el.style.zIndex = 0; if (!WEAK) startLayer(back, nextIdx); else { stopLayer(back); back.camIdx = nextIdx; back.loaded = false; } }
   showNotice(shuffleOn ? "Kevert kamerasorrend bekapcsolva." : "Egymás utáni kamerasorrend.");
   pokeControls();
@@ -794,7 +887,7 @@ function startBroadcast(){
   renderPlace(); markActiveCam();
   ensureHls(function(){
     startLayer(front, 0);
-    back.camIdx = nextIdx;
+    back.camIdx = nextIdx; warmedIdx = -1;
     if (!WEAK) startLayer(back, nextIdx);
     switchAt = Date.now();
   });
