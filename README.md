@@ -51,3 +51,43 @@ Commit 2026-12-21: broadcast overlay (profi lower-third + ÉLŐ badge, töltők�
 - Teszt: test-tv-arculat-1000.js layout/kártya/logó/vezérlő/bag PASS 1920x1080, 1280x720, 390x844; headless fps-próba CPU-korlátozott környezetben 32-43 fps FAIL (korábbi változat is hasonló), nem Android TV mérés.
 - Backup: backup-2026-12-21-apk-1000-elott/
 - Őszinte határ: Android TV verdict Róberttől szükséges (APK telepítés + váltás simasága).
+
+## 2026-12-21 diszkrét grafika + időjárás-átmenet + APK 0.1.3 stabilitás
+- Web+APK grafika jelentősen kisebb: logó 12px (mobil 10px), helyszínkártya 252px (mobil 196px), időjárás-kártya 138px (mobil 114px), vezérlő gomb 30px; olvasható, videót alig takar. Commit a7b917d4, plain cím SHA egyezik.
+- Időjárás váltáskor: előző adat marad kint amíg új megérkezik, következő előtöltve (aktuális+következő fetch), 'nem elérhető' felirat eltávolítva, hiba esetén csendes újrapróbálkozás.
+- APK 0.1.3 (versionCode 4): crash-hardening logcat nélkül kód audit alapján — kisebb videópuffer (4-12mp, 8MB) + 720p cap, kisebb zene-puffer, insets listener csak egyszer (hurok ellen), életciklus null-guardok, shuffle-bag memóriában (nem parse-ol 1000 elemet váltásonként), időjárás cache+prefetch+inflight guard, animáció-ütközés védelem, fadeVolume destroyed-guard.
+- Teszt: test-tv-arculat-1000.js ALL PASS 1920/1280/390 (fps 55/61/61 headless), screenshot shot-1920/1280/390. APK badging 0.1.3, apksigner OK, 1000 kamera + 200 zene assetsben.
+- Patch: patch-diszkret-idojaras.py, patch-apk-stabil-diszkret.py · Backup: backup-2026-12-21-diszkret-javitas-elott/
+- Őszinte határ: crash valódi oka logcat nélkül nem bizonyított; Róbert telefonos/TV próbája dönt (v0.1.3 felirat bal alsó sarokban).
+
+## 2026-12-21 APK 0.1.5: tévés safe area + távoli lista (bővítés új APK nélkül)
+- LETÖLTÉSI MÓDSZER (Róbert igazolta tévén, jegyezzük meg): weboldal „APK letöltése" gombja közvetlen R2 címre mutat: https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk (HEAD 200, application/vnd.android.package-archive, range 206). Muse-fájllink tévéböngészőben „Unable to download" hibát adott, GitHub Pages bináris APK-t connectorral nem fogad — R2 a bevált út. Új APK verziónál ugyanezt a kulcsot kell felülírni (force upload), a gomb linkjére ?v=<verzió> cache-bust kerül.
+- APK logó/kártyák TV safe area: margók képernyő-százalékban (TV: 4,5% vízszintes, 5% függőleges; telefon: 10dp), nem fix dp — így sűrűségtől függetlenül nem tapad a sarokba, mint a nagy csatornáknál. Logó webbel azonos: PANORÁMA TV, arany vonal, piros ÉLŐ badge alatta jobbra, diszkrét alpha.
+- BŐVÍTÉS ÚJ APK NÉLKÜL: APK induláskor háttérben letölti a kamera/zenelistát R2-ről (panorama/stations.json, panorama/tracks-turizmus.json), cache-be menti (filesDir), validál (kamera >=50, zene >=10, méretkorlát), és csak a következő választásokra cseréli — szóló kamera/zene nem szakad meg. Hiba/offline esetén cache, annak hiányában beágyazott assets lista (1000 kamera + 200 zene) a tartalék. Bővítéskor tehát csak a két JSON-t kell R2-re frissíteni (rolling.upload_file force), APK nem kell; új APK csak kód/grafika változáskor.
+- APK 0.1.5 (versionCode 6), badging+apksigner OK, R2 kulcs felülírva, web gomb ?v=0.1.5 commit b882c49f, plain cím SHA egyezik. Patch: patch-apk015-tavoli-lista.py · Backup: backup-2026-12-21-apk015-elott/
+- Őszinte határ: valódi Android TV próba Róbertnél (logó pozíció, távoli lista frissülés logban).
+
+## 2026-12-21 este — szövegtördelés + bal alsó sarok üres + éjszakai mód + APK 0.1.7
+- Szövegtördelés web+APK: időjárás-kártya szélesebb (web 142px/mobil 122px, APK 150dp/130dp), címe csak „IDŐJÁRÁS” (hosszú helynév nem töri szét), sorok olvasható méretben, rendes sortávolsággal; „A helyszínről” leírás jobb alsó, teljes szöveg ellipszis/line-clamp nélkül, szóhatáron tördelve (web 304px/mobil 262px, APK 322dp/252dp, 10,5px/sp), meta időzóna/koordináta nélkül; helyszínkártya szélesebb, alcím tördelhető, APK cím auto-méret. Mobil időjárás-kártya széthúzódása (top+bottom egyszerre) javítva.
+- Bal alsó sarokba semmi: APK „Utolsó hiba” felirat és last_error mentés törölve (crash csak crash.log fájlba, régi last_error némán törlődik), web notice elem/függvény/hívások törölve — hiba/verzió felirat adásképen nincs.
+- ÉJSZAKAI MÓD web+APK: 22:00–06:00 Europe/Budapest idő szerint automatikusan csak olyan kamera választható, ahol helyi idő szerint 07:00–21:00 van (kamera tz mezője; nappal/kora este, élet van). Ha a részhalmaz 30-nál kisebb lenne, sáv fokozatosan tágul (06–22, majd 05–23), végül minden kamera. 06:00 után újra minden kamera. Shuffle-bag/LRU a részhalmazon is működik (nem választható elemek a zsákban maradnak, ismétlés csak a részhalmaz elfogyása után, LRU pótlással); átállás a következő választástól, szóló kamera nem szakad meg (weben a már előkészített következő is cserélődik, ha 22:00 után nem választható; listából kézi választás felülírhatja). 2026-12-21-i listán éjszakai részhalmaz óránként 94–151 kamera (22:30-kor 110: Észak-/Dél-Amerika, Óceánia).
+- APK 0.1.7 (versionCode 8), assetsben jelenlegi 1000 kamera + 200 zene; bővítés továbbra is távoli R2 JSON-ból, új APK nélkül.
+- Teszt: test-ejszakai-szoveg-017.js ALL PASS (layout 1920/1280/390 leghosszabb leírással, bal alsó sarok üres, éjszakai logika szimulált idővel 22:30/12:00/21:59/05:59/06:00, tágítás, bag), test-ejszakai-apk.sh (APK Kotlin éjszakai logika JVM-en), screenshot shot-017-*.png.
+- Patch: patch-ejszakai-szoveg-017.py · Backup: backup-2026-12-21-ejszakai-szoveg-017-elott/
+- Őszinte határ: valódi Android TV/telefon próba Róbertnél szükséges (szöveg olvashatósága, éjszakai kamerák).
+- Élesítés 0.1.7: APK R2 panorama/panorama-tv.apk force upload, HEAD 200 application/vnd.android.package-archive, range 206, letöltött fájl md5 egyezik a helyivel (5f41aa69fd57f31985e8a3ea11751cc4, 3 546 325 bájt); web commit ba35f55b5d96d1b53e5593da9906f28e8ee3b268, plain cím SHA-256 egyezik a helyivel (e6bda0f9…), APK gomb ?v=0.1.7.
+
+## 2026-12-21 este: 0.1.7 szöveg+éjszakai mód, 2000 kamera, 400 zene
+- APK 0.1.7 R2-n, web gomb ?v=0.1.7, commit ba35f55b; szövegtördelés javítva, bal alsó sarok üres (hiba/verzió felirat törölve).
+- Éjszakai mód web+APK: 22:00-06:00 Europe/Budapest csak helyi 07:00-21:00 kamerák, <30 esetén sávtágítás; 06:00 után minden kamera.
+- Kamera 1000+1000=2000, új mind tengerentúli (É-Amerika 961, D-Amerika 20, Ázsia 15, Óceánia 4); őszintén: 69 scenic/turista, 931 DOT forgalmi kamera. R2 stations.json frissítve (2000 ellenőrizve), web commit f854c202.
+- Zene 200+200=400 (új: Kevin MacLeod 115 + Scott Buckley 85, CC BY 4.0, szerzőmegjelölés: Kevin MacLeod / Incompetech és Scott Buckley). R2 tracks-turizmus.json frissítve (400 ellenőrizve).
+- Régi APK távoli JSON-ból megkapja a bővítést; új APK szöveg/éjszakai logika miatt kellett.
+
+## 2026-12-22 éjjel: +1000 extrém kamera = 3000
+- Róbert kérése: Kína, Alaszka, Északi-sark, Japán és bármilyen extrém ország/város/táj, ~1000 kamera a meglévő 2000 mellé.
+- Eredmény: 1000 új ellenőrzött (HLS manifest+szegmens+CORS, élő, tokenmentes), végső újraellenőrzés 953 + retry 41 + csere 6 = 1000/1000 átment. Összesen 3000 kamera.
+- Országonként új: Oroszország 316 (Szibéria, Léna, Kamcsatka, Jakutföld), Dél-Korea 310, Indonézia 238, Norvégia 45 (Troms/Finnmark/Nordland, Nordkapp környéke), Kína 29 (Makaó), Kazahsztán 14, Kirgizisztán 14, Ausztrália 14, Izland 8, Thaiföld 4, Egyesült Királyság 3 (Skócia), Spanyolország 2 (Kanári), Peru 1, Argentína 1 (Andok), USA-Hawaii 1.
+- Őszinte határ: Japán, szárazföldi Kína, Alaszka, északi Kanada, Grönland, Svalbard, Antarktisz, Afrika, Közel-Kelet, Új-Zéland 0 új — tokenmentes CORS HLS nincs (YouTube/állókép/token/API-kulcs/CORS-hiány). A készlet zöme városi ITS/közlekedési kamera extrém tájakon; scenic kisebbség.
+- Magyar leírás mind az 1000-en (Wikipedia 806, helyspecifikus tartalék 194). R2 panorama/stations.json frissítve, visszaellenőrizve 3000 kamera, SHA egyezik — régi APK távoli listából megkapja, új APK nem kell. Web index.html CAMS 3000, teszt ALL PASS (3000-re frissítve), éjszakai részhalmaz 22:30-kor 1121 kamera.
+- Fájlok: stations-new1000-extreme.json, camwork3/report-asia.md, report-arctic.md, report-extreme.md, backup-stations-2000.json.
