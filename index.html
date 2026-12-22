@@ -83,6 +83,12 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 .camItem .tp{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 #listFooter{padding:11px 14px;font-size:10px;line-height:1.6;color:rgba(255,255,255,.52)}
 .no-gfx header,.no-gfx #placeCard,.no-gfx #weatherInfo,.no-gfx .shade{display:none}
+#updateNotice{position:absolute;left:50%;top:3.4vh;z-index:9;width:min(430px,92vw);transform:translate(-50%,-140%);opacity:0;transition:transform .6s ease,opacity .6s ease;pointer-events:none;text-align:center;background:linear-gradient(160deg,rgba(20,28,36,.78),rgba(20,28,36,.62));border:1px solid rgba(201,164,92,.65);border-radius:14px;padding:12px 18px 11px;box-shadow:0 10px 34px rgba(0,0,0,.45);contain:layout paint}
+#updateNotice.show{transform:translate(-50%,0);opacity:1}
+#updateNotice .uTitle{font-size:10px;font-weight:800;letter-spacing:.22em;color:#e8c37a;text-transform:uppercase}
+#updateNotice .uMain{margin-top:4px;font-size:21px;font-weight:800;line-height:1.25;color:#fff}
+#updateNotice .uSub{margin-top:3px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.88)}
+body.weak #updateNotice{transition:transform .35s linear,opacity .35s linear;box-shadow:none}
 [hidden]{display:none!important}
 @media (max-width:640px){
   .logoText{font-size:9px}.tagline,#volume{display:none}
@@ -131,6 +137,7 @@ body.weak header{opacity:.95}
     </div>
   </header>
 
+  <div id="updateNotice" aria-live="polite"><div class="uTitle">Panoráma TV · Frissítés</div><div class="uMain"></div><div class="uSub"></div></div>
   <section id="placeCard" aria-live="polite"><span id="placeName">Budapest</span><span id="placeSub"></span><span id="placeTime">--:--:--</span></section>
   <div id="infoCard"><div id="infoTitle">A helyszínről</div><div id="infoFact"></div><div id="infoMeta"></div></div>
   <aside id="weatherInfo" aria-label="Időjárás"><span id="wText">Időjárás betöltése…</span></aside>
@@ -139,7 +146,7 @@ body.weak header{opacity:.95}
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Ezer élő kamera a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — turisztikai, szöveg nélküli zenékkel.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.0" download="panorama-tv-0.2.0.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.1" download="panorama-tv-0.2.1.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · 3047 kamera · 400 turisztikai zene</div>
   </div>
 
@@ -163,7 +170,7 @@ body.weak header{opacity:.95}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.0" download="panorama-tv-0.2.0.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.1" download="panorama-tv-0.2.1.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" tabindex="-1" aria-hidden="true">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -323,6 +330,7 @@ function buildFilterRows(focusKey){
   }
 }
 function saveFilters(){
+  var prevElig = eligibleCountNow();
   savedCats=draftCats.slice();savedQuals=draftQuals.slice();savedSuns=draftSuns.slice();
   try{
     localStorage.setItem("panoramaCats",JSON.stringify(savedCats));
@@ -338,6 +346,14 @@ function saveFilters(){
     var elig=eligibleCamsAt(new Date()).filter(function(i){return i!==currentIdx;});
     if(elig.length&&typeof goTo==="function")goTo(elig[0]);
   }
+  var newElig = eligibleCountNow(), dElig = newElig - prevElig, fewerNow = CAMS.length - newElig;
+  showUpdateNotice(
+    dElig > 0 ? "+" + fmtNum(dElig) + " kamera a beállítás miatt"
+    : dElig < 0 ? fmtNum(-dElig) + " kamerával kevesebb a beállítás miatt"
+    : fmtNum(newElig) + " választható kamera",
+    fewerNow > 0
+      ? "Összesen " + fmtNum(newElig) + " választható · beállítás miatt " + fmtNum(fewerNow) + " kamerával kevesebb az összes " + fmtNum(CAMS.length) + " kamerából"
+      : "Beállítás: minden kamera választható · összesen " + fmtNum(CAMS.length) + " kamera");
 }
 (function(){var btn=$("filterSaveBtn");if(btn)btn.addEventListener("click",saveFilters);})();
 /* Nap-szűrő 15 percenkénti frissítése: darabszám és választható készlet */
@@ -366,6 +382,34 @@ function eligibleSetNow(){
   return eligibleCacheSet;
 }
 function isEligibleNow(idx){ return !!eligibleSetNow()[idx]; }
+/* Frissítési panel: belapoz felül középen, ~30 mp-ig kint, kilapoz.
+   Egy elem, transform/opacity, egy időzítő — erőforrás változatlan. */
+var updateNoticeTimer = 0;
+function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+function eligibleCountNow(){ return eligibleCamsAt(new Date()).length; }
+function showUpdateNotice(main, sub){
+  var el = $("updateNotice"); if (!el) return;
+  el.querySelector(".uMain").textContent = main;
+  el.querySelector(".uSub").textContent = sub;
+  el.classList.remove("show");
+  void el.offsetWidth; /* újraindítható belapozás */
+  el.classList.add("show");
+  clearTimeout(updateNoticeTimer);
+  updateNoticeTimer = setTimeout(function(){ el.classList.remove("show"); }, 29400);
+}
+function noticeOnRefresh(){
+  var total = CAMS.length, prev = 0;
+  try { prev = Number(localStorage.getItem("panoramaCamTotal") || 0) || 0; } catch (e) {}
+  try { localStorage.setItem("panoramaCamTotal", String(total)); } catch (e) {}
+  var elig = eligibleCountNow(), fewer = total - elig, delta = prev ? total - prev : 0;
+  var main = delta > 0 ? "+" + fmtNum(delta) + " új kamera"
+           : delta < 0 ? fmtNum(-delta) + " kamerával kevesebb"
+           : fmtNum(total) + " kamera";
+  var sub = fewer > 0
+    ? "Beállítás miatt " + fmtNum(fewer) + " kamerával kevesebb · " + fmtNum(elig) + " választható az összes " + fmtNum(total) + " kamerából"
+    : "Beállítás: minden kamera választható · összesen " + fmtNum(total) + " kamera";
+  showUpdateNotice(main, sub);
+}
 
 /* ---------- állapot ---------- */
 var started = false, hold = false, shuffleOn = true, pendingSwitch = false;
@@ -654,6 +698,7 @@ function swapToNext(){
   back.wantPlay = true;
   if (back.hls){ try { back.hls.startLoad(-1); } catch (e) {} }
   if (back.video.paused){ var sp2 = back.video.play(); if (sp2 && sp2.catch) sp2.catch(function(){}); }
+  clearSwitchTimers(); pendingSince = 0;
   var old = front;
   front = back; back = old;
   currentIdx = front.camIdx; manualBackIdx = -1; markCamPlayed(currentIdx);
@@ -670,12 +715,15 @@ function swapToNext(){
     nextIdx = idxAfter(currentIdx); warmedIdx = -1;
     leaving.el.style.opacity = 0; leaving.el.style.zIndex = 0;
     stopLayer(leaving); leaving.camIdx = nextIdx;
-    if (!WEAK) startLayer(leaving, nextIdx); else { leaving.camIdx = nextIdx; leaving.loaded = false; } scheduleSwitchTimers();
+    if (pendingSwitch){ startLayer(leaving, nextIdx, true); watchBackProgress(); }
+    else if (!WEAK) startLayer(leaving, nextIdx);
+    else { leaving.camIdx = nextIdx; leaving.loaded = false; }
+    scheduleSwitchTimers();
   }, WEAK ? 240 : 480);
 }
 function requestAdvance(){
   fixNextEligibility();
-  if (leavingLayer === back){ pendingSwitch = true; return; }
+  if (leavingLayer === back){ pendingSwitch = true; if (!pendingSince) pendingSince = Date.now(); return; }
   if (!back.loaded && back.camIdx >= 0){ warmNext(back.camIdx, true); startLayer(back, back.camIdx, true); }
   if (back.ready) swapToNext(); else { pendingSwitch = true; watchBackProgress(); }
 }
@@ -704,7 +752,9 @@ function onFail(layer){
     var replacement = idxAfter(layer.camIdx);
     if (replacement === currentIdx) replacement = idxAfter(replacement);
     nextIdx = replacement;
+    if (pendingSwitch) pendingSince = Date.now();
     startLayer(back, replacement, pendingSwitch || !front.ready || !WEAK);
+    if (pendingSwitch) watchBackProgress();
     return;
   }
   if (back.ready || !front.ready) requestAdvance();
@@ -755,19 +805,22 @@ setInterval(function(){
   if (pendingSwitch && back.ready && back.camIdx >= 0 && backProgAt && now - backProgAt > 3000 && back.video.currentTime <= backProgTime + 0.04){ onFail(back); return; }
   if (pendingSwitch){
     fixNextEligibility();
+    if (!back.loaded && back.camIdx >= 0 && leavingLayer !== back){ startLayer(back, back.camIdx, true); watchBackProgress(); }
     maybeSwap();
     if (!pendingSwitch) return;
     if (!pendingSince) pendingSince = now;
-    if (now - pendingSince > 6000 && back.camIdx >= 0){
+    if (now - pendingSince > 4000 && back.camIdx >= 0 && leavingLayer !== back){
       pendingSince = now;
       var repl = idxAfter(back.camIdx); if (repl === currentIdx) repl = idxAfter(repl);
-      nextIdx = repl; startLayer(back, repl);
+      nextIdx = repl; startLayer(back, repl, true); watchBackProgress();
     }
     return;
   }
   pendingSince = 0;
   if (!front.ready) return;
   if (hold){ switchAt = now - Math.min(DWELL_SEC, (now - switchAt) / 1000) * 1000; return; }
+  /* abszolút határ: szóló kamera nem ragadhat be adásban (elveszett időzítő ellen) */
+  if (now - switchAt > (DWELL_SEC + 8) * 1000){ requestAdvance(); return; }
   fixNextEligibility();
   var elapsedSec = (now - switchAt) / 1000;
   /* hálózati előmelegítés decode nélkül már 12 mp-pel váltás előtt,
@@ -1217,6 +1270,7 @@ function startBroadcast(){
   });
   startMusic();
   pokeControls();
+  noticeOnRefresh();
 }
 $("startBtn").addEventListener("click", startBroadcast);
 
