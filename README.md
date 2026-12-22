@@ -91,3 +91,8 @@ Commit 2026-12-21: broadcast overlay (profi lower-third + ÉLŐ badge, töltők�
 - Őszinte határ: Japán, szárazföldi Kína, Alaszka, északi Kanada, Grönland, Svalbard, Antarktisz, Afrika, Közel-Kelet, Új-Zéland 0 új — tokenmentes CORS HLS nincs (YouTube/állókép/token/API-kulcs/CORS-hiány). A készlet zöme városi ITS/közlekedési kamera extrém tájakon; scenic kisebbség.
 - Magyar leírás mind az 1000-en (Wikipedia 806, helyspecifikus tartalék 194). R2 panorama/stations.json frissítve, visszaellenőrizve 3000 kamera, SHA egyezik — régi APK távoli listából megkapja, új APK nem kell. Web index.html CAMS 3000, teszt ALL PASS (3000-re frissítve), éjszakai részhalmaz 22:30-kor 1121 kamera.
 - Fájlok: stations-new1000-extreme.json, camwork3/report-asia.md, report-arctic.md, report-extreme.md, backup-stations-2000.json.
+
+## 2026-12-22 kamera-diagnosztika + kategória/minőség + APK 0.1.8
+- 3000 kamera manifest-ellenőrzés: 2937 élő, 63 bizonyítottan halott eltávolítva. Fő ok a betöltési hibákra a lassú manifest-válasz; web/APK kapcsolódási időkorlát 20 mp.
+- Kategória: forgalmi 1161, panoráma/táj 935, város 440, tengerpart/kikötő 216, hegy/síelés 185. Minőség: HD 890, SD 538, alacsony 548, ismeretlen 961.
+- Web + APK 0.1.8 (versionCode 9): kategória- és minőségválasztó darabszámmal, éjszakai móddal metszetben, választás mentve. R2 stations.json 2937, APK R2-n, web gomb ?v=0.1.8.
