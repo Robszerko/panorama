@@ -66,8 +66,8 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #volume{width:54px;accent-color:#c9a45c}
 #nowPlaying{margin-top:5px;text-align:right;font-size:10.5px;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #nowPlaying b{color:#fff}
-#listPanel{position:absolute;right:3.2vw;bottom:calc(3.4vh + 68px);z-index:7;width:264px;max-width:92vw;max-height:64dvh;display:flex;flex-direction:column;background:rgba(0,0,0,.84);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
-.filterRow{display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px 2px}.filterRow button{background:rgba(255,255,255,.1);color:#f4f1ea;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 9px;font-size:11px;cursor:pointer}.filterRow button.on{background:#c9a45c;color:#171207;font-weight:800}.filterRow button:focus-visible{outline:2px solid #fff;outline-offset:2px}.filterLabel{width:100%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c}
+#listPanel{position:absolute;right:3.2vw;bottom:calc(3.4vh + 68px);z-index:7;width:340px;max-width:92vw;max-height:84dvh;display:flex;flex-direction:column;background:rgba(0,0,0,.84);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
+.filterRow{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px 1px}.filterRow button{background:rgba(255,255,255,.1);color:#f4f1ea;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;font-size:10.5px;cursor:pointer}.filterRow button.on{background:#c9a45c;color:#171207;font-weight:800}.filterRow button:focus-visible{outline:2px solid #fff;outline-offset:2px}.filterLabel{width:100%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c}.filterSave{display:flex;align-items:center;gap:8px;padding:8px 10px 4px}.filterSave span{flex:1;font-size:12px;font-weight:800;color:#fff}.filterSave button{background:#c9a45c;color:#171207;border:0;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer}.filterSave button:focus-visible{outline:2px solid #fff;outline-offset:2px}.filterSave button.dirty{box-shadow:0 0 0 2px #fff inset}
 #listSearch{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;padding:12px 15px;font-size:14px}
 #listSearch::placeholder{color:rgba(255,255,255,.45)}
 #listItems{overflow-y:auto;overflow-x:hidden;padding:7px;flex:1;min-height:120px;scrollbar-width:thin}
@@ -139,14 +139,14 @@ body.weak header{opacity:.95}
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Ezer élő kamera a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — turisztikai, szöveg nélküli zenékkel.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.1.9" download="panorama-tv-0.1.7.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
-    <div id="startNote">Kép és zene együtt indul · 2937 kamera · 400 turisztikai zene</div>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.0" download="panorama-tv-0.2.0.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <div id="startNote">Kép és zene együtt indul · 3047 kamera · 400 turisztikai zene</div>
   </div>
 
   <div id="listPanel" hidden>
-    <div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
+    <div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><div class="filterSave"><span id="filterTotal" aria-live="polite"></span><button type="button" id="filterSaveBtn">💾 Mentés</button></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
     <div id="listItems"></div>
-    <div id="listPager"><button type="button" id="pagePrev" aria-label="Előző oldal">‹</button><span id="pageInfo"></span><button type="button" id="pageNext" aria-label="Következő oldal">›</button></div><div id="listFooter">1000 élő kamera, gyenge eszközön egyszerre egy kamera dekódol, a következő csak váltáskor indul. Zene: Kevin MacLeod (incompetech.com), CC BY 4.0 · Időjárás: Open-Meteo. Kameraforrások a helyszínek tulajdonosai, az alsó sávban feltüntetve.</div>
+    <div id="listPager"><button type="button" id="pagePrev" aria-label="Előző oldal">‹</button><span id="pageInfo"></span><button type="button" id="pageNext" aria-label="Következő oldal">›</button></div><div id="listFooter">3047 élő kamera, gyenge eszközön egyszerre egy kamera dekódol, a következő csak váltáskor indul. Zene: Kevin MacLeod (incompetech.com), CC BY 4.0 · Időjárás: Open-Meteo. Kameraforrások a helyszínek tulajdonosai, az alsó sávban feltüntetve.</div>
   </div>
 
   <div id="controls" hidden>
@@ -163,7 +163,7 @@ body.weak header{opacity:.95}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.1.9" download="panorama-tv-0.1.7.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.0" download="panorama-tv-0.2.0.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" tabindex="-1" aria-hidden="true">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -211,8 +211,24 @@ function isNightModeAt(date){
 var CATS=[["mind","Mind"],["panorama-taj","Panoráma/táj"],["varos","Város"],["forgalmi","Forgalmi"],["tengerpart-kikoto","Tengerpart/kikötő"],["hegy-sieles","Hegy/síelés"]];
 var QUALS=[["mind","Mind"],["hd","HD 720+"],["sd","SD"],["low","Alacsony"],["unknown","Ismeretlen"]];
 var SUNS=[["mind","Mind"],["napkelte","🌅 Napkelte ±30p"],["napnyugta","🌇 Napnyugta ±30p"],["vilagos","☀ Világos helyek"]];
-var camCat="mind", camQual="mind", camSun="mind";
-try{camCat=localStorage.getItem("panoramaCat")||"mind";camQual=localStorage.getItem("panoramaQual")||"mind";camSun=localStorage.getItem("panoramaSun")||"mind";}catch(e){}
+/* Többválasztós szűrők: csoporton belül VAGY (pl. HD+SD, napkelte+napnyugta),
+   csoportok között ÉS (pl. HD + napkelte + panoráma). Üres csoport = Mind.
+   saved* = Mentés gombbal mentett, életbe lépett; draft* = piszkozat előnézet. */
+function loadFilterSet(key,oldKey,valid){
+  try{
+    var raw=localStorage.getItem(key);
+    if(raw){var a=JSON.parse(raw);if(Array.isArray(a))return a.filter(function(v){return valid.indexOf(v)>=0;});}
+    var old=localStorage.getItem(oldKey); /* régi egyválasztós mentés átvétele */
+    if(old&&old!=="mind"&&valid.indexOf(old)>=0)return [old];
+  }catch(e){}
+  return [];
+}
+var savedCats=loadFilterSet("panoramaCats","panoramaCat",CATS.map(function(x){return x[0];}));
+var savedQuals=loadFilterSet("panoramaQuals","panoramaQual",QUALS.map(function(x){return x[0];}));
+var savedSuns=loadFilterSet("panoramaSuns","panoramaSun",SUNS.map(function(x){return x[0];}));
+var draftCats=savedCats.slice(), draftQuals=savedQuals.slice(), draftSuns=savedSuns.slice();
+function sameSet(a,b){return a.length===b.length&&a.every(function(v){return b.indexOf(v)>=0;});}
+function filtersDirty(){return !(sameSet(draftCats,savedCats)&&sameSet(draftQuals,savedQuals)&&sameSet(draftSuns,savedSuns));}
 /* Napkelte/napnyugta helyi számítás lat/lon alapján (NOAA közelítés, API nélkül).
    Szűrő 15 percenként frissül; napkelte/napnyugta: esemény előtt fél órával
    utána fél óráig; világos: napkelte és napnyugta között. */
@@ -245,28 +261,90 @@ function camSunMatch(cam,mode,date){
   if(mode==="vilagos"){var dr=diff(st.rise), ds=diff(st.set); return dr>=0&&ds<=0;}
   return true;
 }
+function camSunMatchAny(cam,modes,date){
+  if(!modes.length)return true;
+  return modes.some(function(m){return camSunMatch(cam,m,date);});
+}
 function sunCount(mode){var d=new Date();return CAMS.filter(function(c){return camSunMatch(c,mode,d);}).length;}
-function camMatchesFilter(i){var c=CAMS[i];return (camCat==="mind"||(c.cat||"panorama-taj")===camCat)&&(camQual==="mind"||(c.qual||"unknown")===camQual);}
+function camMatchesSets(c,cats,quals,suns,date){
+  return (!cats.length||cats.indexOf(c.cat||"panorama-taj")>=0)
+      && (!quals.length||quals.indexOf(c.qual||"unknown")>=0)
+      && camSunMatchAny(c,suns,date);
+}
+function camMatchesFilter(i){var c=CAMS[i];return (!savedCats.length||savedCats.indexOf(c.cat||"panorama-taj")>=0)&&(!savedQuals.length||savedQuals.indexOf(c.qual||"unknown")>=0);}
 function filteredIndices(){return CAMS.map(function(_,i){return i;}).filter(camMatchesFilter);}
-/* Szűrők összevonva: kategória+minőség+nap egyszerre, darabszám a metszetet mutatja */
-function combinedCount(elId,v){
-  var cat=elId==="catRow"?v:camCat, qual=elId==="qualRow"?v:camQual, sun=elId==="sunRow"?v:camSun, d=new Date();
-  return CAMS.filter(function(c){return (cat==="mind"||(c.cat||"panorama-taj")===cat)&&(qual==="mind"||(c.qual||"unknown")===qual)&&camSunMatch(c,sun,d);}).length;
+/* Szűrők összevonva: minden csoport minden csoporttal, darabszámmal.
+   Gomb száma: az adott érték darabszáma a többi csoport piszkozatával;
+   összesen sor: a teljes piszkozat eredménye egy számban. */
+function draftTotal(){
+  var d=new Date();
+  return CAMS.filter(function(c){return camMatchesSets(c,draftCats,draftQuals,draftSuns,d);}).length;
 }
-function buildFilterRows(){
-  function row(elId,items,cur,fn){var el=$(elId);if(!el)return;el.innerHTML='<span class="filterLabel">'+(elId==="catRow"?"Kategória":elId==="qualRow"?"Minőség":"Napkelte / napnyugta")+'</span>'+items.map(function(it){
-    var n=combinedCount(elId,it[0]);
-    return '<button type="button" data-v="'+it[0]+'" class="'+(cur===it[0]?"on":"")+'" aria-pressed="'+(cur===it[0])+'">'+it[1]+" ("+n+")</button>";}).join("");
-    Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){b.addEventListener("click",function(){fn(b.getAttribute("data-v"));});});}
-  row("catRow",CATS,camCat,function(v){camCat=v;try{localStorage.setItem("panoramaCat",v);}catch(e){} eligibleCacheKey=-1; buildFilterRows(); listShown=60; buildList();});
-  row("qualRow",QUALS,camQual,function(v){camQual=v;try{localStorage.setItem("panoramaQual",v);}catch(e){} eligibleCacheKey=-1; buildFilterRows(); listShown=60; buildList();});
-  row("sunRow",SUNS,camSun,function(v){camSun=v;try{localStorage.setItem("panoramaSun",v);}catch(e){} eligibleCacheKey=-1; buildFilterRows(); listShown=60; buildList();});
+function facetCount(group,v){
+  var d=new Date(), cats=draftCats, quals=draftQuals, suns=draftSuns;
+  if(group==="cat")cats=(v==="mind"?[]:[v]);
+  if(group==="qual")quals=(v==="mind"?[]:[v]);
+  if(group==="sun")suns=(v==="mind"?[]:[v]);
+  return CAMS.filter(function(c){return camMatchesSets(c,cats,quals,suns,d);}).length;
 }
+function toggleDraft(set,v){
+  if(v==="mind")return [];
+  var i=set.indexOf(v);
+  if(i>=0)set.splice(i,1);else set.push(v);
+  return set;
+}
+function buildFilterRows(focusKey){
+  function row(elId,group,label,items,set){
+    var el=$(elId);if(!el)return;
+    el.innerHTML='<span class="filterLabel">'+label+' (több is választható)</span>'+items.map(function(it){
+      var on=it[0]==="mind"?!set.length:set.indexOf(it[0])>=0;
+      var n=facetCount(group,it[0]);
+      return '<button type="button" data-g="'+group+'" data-v="'+it[0]+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+(on&&it[0]!=="mind"?"✓ ":"")+it[1]+" ("+n+")</button>";
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){
+        var v=b.getAttribute("data-v");
+        if(group==="cat")draftCats=toggleDraft(draftCats,v);
+        else if(group==="qual")draftQuals=toggleDraft(draftQuals,v);
+        else draftSuns=toggleDraft(draftSuns,v);
+        listShown=60;buildFilterRows(group+":"+v);buildList();
+      });
+    });
+  }
+  row("catRow","cat","Kategória",CATS,draftCats);
+  row("qualRow","qual","Minőség",QUALS,draftQuals);
+  row("sunRow","sun","Napkelte / napnyugta",SUNS,draftSuns);
+  var total=$("filterTotal"), btn=$("filterSaveBtn");
+  if(total)total.textContent="Összesen: "+draftTotal()+" kamera"+(filtersDirty()?" (még nincs mentve)":"");
+  if(btn){btn.textContent=filtersDirty()?"💾 Mentés":"✓ Mentve";btn.className=filtersDirty()?"dirty":"";}
+  if(focusKey){
+    var parts=focusKey.split(":"), sel='#listPanel button[data-g="'+parts[0]+'"][data-v="'+parts[1]+'"]';
+    var f=document.querySelector(sel);if(f)f.focus();
+  }
+}
+function saveFilters(){
+  savedCats=draftCats.slice();savedQuals=draftQuals.slice();savedSuns=draftSuns.slice();
+  try{
+    localStorage.setItem("panoramaCats",JSON.stringify(savedCats));
+    localStorage.setItem("panoramaQuals",JSON.stringify(savedQuals));
+    localStorage.setItem("panoramaSuns",JSON.stringify(savedSuns));
+    localStorage.removeItem("panoramaCat");localStorage.removeItem("panoramaQual");localStorage.removeItem("panoramaSun");
+  }catch(e){}
+  eligibleCacheKey=-1;buildFilterRows();listShown=60;buildList();
+  var btn=$("filterSaveBtn");if(btn)btn.focus();
+  /* ha a szóló kamera nem felel meg az új mentett szűrőnek, ugorjunk megfelelőre */
+  if(typeof fixNextEligibility==="function")fixNextEligibility();
+  if(typeof currentIdx==="number"&&CAMS[currentIdx]&&!camMatchesSets(CAMS[currentIdx],savedCats,savedQuals,savedSuns,new Date())){
+    var elig=eligibleCamsAt(new Date()).filter(function(i){return i!==currentIdx;});
+    if(elig.length&&typeof goTo==="function")goTo(elig[0]);
+  }
+}
+(function(){var btn=$("filterSaveBtn");if(btn)btn.addEventListener("click",saveFilters);})();
 /* Nap-szűrő 15 percenkénti frissítése: darabszám és választható készlet */
 setInterval(function(){eligibleCacheKey=-1; if(!$("listPanel").hidden){buildFilterRows(); buildList();}},900000);
 function eligibleCamsAt(date){
   var all = filteredIndices(); if (!all.length) all = CAMS.map(function(_, i){ return i; });
-  if (camSun!=="mind"){var sunList=all.filter(function(i){return camSunMatch(CAMS[i],camSun,date);}); if(sunList.length) all=sunList;}
+  if (savedSuns.length){var sunList=all.filter(function(i){return camSunMatchAny(CAMS[i],savedSuns,date);}); if(sunList.length) all=sunList;}
   if (!isNightModeAt(date)) return all;
   var hours = {};
   CAMS.forEach(function(cam){ if (!(cam.tz in hours)) hours[cam.tz] = hourInTz(cam.tz, date); });
@@ -280,7 +358,7 @@ function eligibleCamsAt(date){
 }
 var eligibleCacheKey = -1, eligibleCacheSet = null;
 function eligibleSetNow(){
-  var now = Date.now(), key = Math.floor(now / 900000) + "|" + camSun + "|" + camCat + "|" + camQual;
+  var now = Date.now(), key = Math.floor(now / 900000) + "|" + savedSuns.join(",") + "|" + savedCats.join(",") + "|" + savedQuals.join(",");
   if (key !== eligibleCacheKey){
     eligibleCacheKey = key; eligibleCacheSet = {};
     eligibleCamsAt(new Date(now)).forEach(function(i){ eligibleCacheSet[i] = 1; });
@@ -642,7 +720,7 @@ function scheduleSwitchTimers(){
   var remain = DWELL_SEC * 1000 - (Date.now() - switchAt);
   function at(ms, fn){ if (ms <= 0) fn(); else switchTimers.push(setTimeout(fn, ms)); }
   at(remain - 12000, function(){ fixNextEligibility(); if (!hold && back.camIdx >= 0) warmNext(back.camIdx, false); });
-  at(remain - (WEAK ? 2000 : 5000), function(){ fixNextEligibility(); if (!hold && !back.loaded && back.camIdx >= 0) startLayer(back, back.camIdx, !WEAK); });
+  at(remain - (WEAK ? 6000 : 8000), function(){ fixNextEligibility(); if (!hold && !back.loaded && back.camIdx >= 0) startLayer(back, back.camIdx, !WEAK); });
   at(remain, function(){ if (!hold) requestAdvance(); });
 }
 /* belső időzítő: kapcsolódási/fagyás watchdog (a néző nem látja) */
@@ -654,31 +732,33 @@ setInterval(function(){
   if (front.ready && front.camIdx >= 0){
     var ct = front.video.currentTime;
     if (ct > progTime + 0.05){ progTime = ct; progAt = now; freezeStage = 0; }
-    else if (now - progAt > 4000){
+    else if (now - progAt > 2500){
       if (freezeStage === 0){
         freezeStage = 1; progAt = now;
         try {
           if (front.hls){ front.hls.startLoad(-1); if (front.hls.liveSyncPosition) front.video.currentTime = front.hls.liveSyncPosition; }
           var pp = front.video.play(); if (pp && pp.catch) pp.catch(function(){});
         } catch (e) {}
-      } else if (freezeStage === 1 && now - progAt > 5000){
+      } else if (freezeStage === 1 && now - progAt > 2500){
         freezeStage = 2; progAt = now;
         if (hold){ var hc = front.camIdx; front.ready = false; front.since = now; startLayer(front, hc); }
         else requestAdvance();
-      } else if (freezeStage === 2 && now - progAt > 9000){
+      } else if (freezeStage === 2 && now - progAt > 4000){
         freezeStage = 0; progAt = now; progTime = -1;
         if (!pendingSwitch) onFail(front);
       }
     }
   }
   if (!front.ready && now - front.since > CONNECT_TIMEOUT_MS){ onFail(front); return; }
-  if (back.loaded && back.camIdx >= 0 && !back.ready && now - back.since > CONNECT_TIMEOUT_MS && now - switchAt > 1400){ onFail(back); return; }
+  if (back.loaded && back.camIdx >= 0 && !back.ready && now - back.since > (pendingSwitch ? 8000 : CONNECT_TIMEOUT_MS) && now - switchAt > 1400){ onFail(back); return; }
+  /* kész, de nem mozgó következő kép sem tarthatja vissza a váltást */
+  if (pendingSwitch && back.ready && back.camIdx >= 0 && backProgAt && now - backProgAt > 3000 && back.video.currentTime <= backProgTime + 0.04){ onFail(back); return; }
   if (pendingSwitch){
     fixNextEligibility();
     maybeSwap();
     if (!pendingSwitch) return;
     if (!pendingSince) pendingSince = now;
-    if (now - pendingSince > 20000 && back.camIdx >= 0){
+    if (now - pendingSince > 6000 && back.camIdx >= 0){
       pendingSince = now;
       var repl = idxAfter(back.camIdx); if (repl === currentIdx) repl = idxAfter(repl);
       nextIdx = repl; startLayer(back, repl);
@@ -691,9 +771,9 @@ setInterval(function(){
   fixNextEligibility();
   var elapsedSec = (now - switchAt) / 1000;
   /* hálózati előmelegítés decode nélkül már 12 mp-pel váltás előtt,
-     egészséges puffer esetén; dekódolás csak az utolsó 2 (gyenge) / 5 mp-ben */
+     egészséges puffer esetén; dekódolás az utolsó 6 (gyenge) / 8 mp-ben, hogy lassú kamera is kész legyen */
   if (back.camIdx >= 0 && elapsedSec >= DWELL_SEC - 12) warmNext(back.camIdx, false);
-  if (!back.loaded && back.camIdx >= 0 && elapsedSec >= DWELL_SEC - (WEAK ? 2 : 5)) startLayer(back, back.camIdx, !WEAK);
+  if (!back.loaded && back.camIdx >= 0 && elapsedSec >= DWELL_SEC - (WEAK ? 6 : 8)) startLayer(back, back.camIdx, !WEAK);
   if (elapsedSec >= DWELL_SEC) requestAdvance();
 }, WEAK ? 1000 : 500);
 
@@ -837,7 +917,7 @@ setInterval(tickClock, 1000);
 var listQuery = "", listPage = 0;
 function filteredCams(){
   var d=new Date();
-  return CAMS.map(function(cam, idx){ return { cam: cam, idx: idx }; }).filter(function(x){ return camMatchesFilter(x.idx)&&camSunMatch(x.cam,camSun,d); }).filter(function(x){
+  return CAMS.map(function(cam, idx){ return { cam: cam, idx: idx }; }).filter(function(x){ return camMatchesSets(x.cam,draftCats,draftQuals,draftSuns,d); }).filter(function(x){
     return !listQuery || (x.cam.name + " " + x.cam.sub + " " + x.cam.country + " " + x.cam.region).toLowerCase().indexOf(listQuery) >= 0;
   });
 }
