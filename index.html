@@ -51,7 +51,7 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #startScreen p{margin-top:16px;max-width:540px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.9)}
 #startBtn{margin-top:28px;display:inline-flex;align-items:center;gap:11px;background:#c9a45c;color:#14100a;border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:800;cursor:pointer}
 #startBtn:hover{filter:brightness(1.1)}
-#startBtn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
+#startBtn:focus,button:focus,input:focus,a:focus{outline:3px solid #fff;outline-offset:2px}#controlBar button:focus,#controlBar .apkLink:focus{background:#c9a45c;color:#171207;outline:3px solid #fff;outline-offset:1px}#startApk:focus{background:#c9a45c;color:#171207}#volume:focus{outline:3px solid #fff;outline-offset:3px}
 .apkLink{display:inline-flex;align-items:center;justify-content:center;color:#f4f1ea;text-decoration:none;border-radius:999px;cursor:pointer;line-height:1}
 #startApk{margin-top:14px;padding:9px 18px;border:1px solid rgba(255,255,255,.35);background:rgba(20,28,36,.34);font-size:13px;font-weight:700}
 #startApk:hover{background:rgba(255,255,255,.15)}
@@ -67,13 +67,13 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #nowPlaying{margin-top:5px;text-align:right;font-size:10.5px;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #nowPlaying b{color:#fff}
 #listPanel{position:absolute;right:3.2vw;bottom:calc(3.4vh + 68px);z-index:7;width:340px;max-width:92vw;max-height:84dvh;display:flex;flex-direction:column;background:rgba(0,0,0,.84);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
-.filterRow{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px 1px}.filterRow button{background:rgba(255,255,255,.1);color:#f4f1ea;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;font-size:10.5px;cursor:pointer}.filterRow button.on{background:#c9a45c;color:#171207;font-weight:800}.filterRow button:focus-visible{outline:2px solid #fff;outline-offset:2px}.filterLabel{width:100%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c}.filterSave{display:flex;align-items:center;gap:8px;padding:8px 10px 4px}.filterSave span{flex:1;font-size:12px;font-weight:800;color:#fff}.filterSave button{background:#c9a45c;color:#171207;border:0;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer}.filterSave button:focus-visible{outline:2px solid #fff;outline-offset:2px}.filterSave button.dirty{box-shadow:0 0 0 2px #fff inset}
+.filterRow{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px 1px}.filterRow button{background:rgba(255,255,255,.1);color:#f4f1ea;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;font-size:10.5px;cursor:pointer}.filterRow button.on{background:#c9a45c;color:#171207;font-weight:800}.filterRow button:focus{background:#fff;color:#171207;font-weight:800;outline:3px solid #c9a45c;outline-offset:1px}.filterRow button.on:focus{background:#e8c37a;color:#171207;outline:3px solid #fff}.filterLabel{width:100%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c}.filterSave{display:flex;align-items:center;gap:8px;padding:8px 10px 4px}.filterSave span{flex:1;font-size:12px;font-weight:800;color:#fff}.filterSave button{background:#c9a45c;color:#171207;border:0;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer}.filterSave button:focus{background:#fff;color:#171207;outline:3px solid #c9a45c;outline-offset:2px}#listSearch:focus{background:rgba(255,255,255,.12);outline:3px solid #c9a45c;outline-offset:-3px}#listPager button:focus{background:#c9a45c;color:#171207;outline:3px solid #fff;outline-offset:1px}#remoteHint{padding:6px 12px 0;font-size:11px;color:rgba(232,195,122,.95);font-weight:700}.filterSave button.dirty{box-shadow:0 0 0 2px #fff inset}
 #listSearch{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;padding:12px 15px;font-size:14px}
 #listSearch::placeholder{color:rgba(255,255,255,.45)}
 #listItems{overflow-y:auto;overflow-x:hidden;padding:7px;flex:1;min-height:120px;scrollbar-width:thin}
 .region{padding:11px 11px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c}
 .camItem{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;color:#f4f1ea;text-align:left;border-radius:11px;padding:8px 11px;cursor:pointer}
-.camItem:hover{background:rgba(255,255,255,.1)}.camItem:focus-visible{outline:2px solid #c9a45c;outline-offset:-2px;background:rgba(255,255,255,.12)}
+.camItem:hover{background:rgba(255,255,255,.1)}.camItem:focus{outline:3px solid #fff;outline-offset:-3px;background:rgba(201,164,92,.42);color:#fff}.camItem:focus .nm span{color:rgba(255,255,255,.9)}
 .camItem.active{background:rgba(255,255,255,.1)}
 .camItem .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);flex:none}
 .camItem.active .dot{background:#ef4444;animation:pulse 1.6s ease-in-out infinite}
@@ -146,12 +146,12 @@ body.weak header{opacity:.95}
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Ezer élő kamera a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — turisztikai, szöveg nélküli zenékkel.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.2" download="panorama-tv-0.2.2.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
-    <div id="startNote">Kép és zene együtt indul · 4000 kamera · 400 turisztikai zene</div>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.3" download="panorama-tv-0.2.3.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <div id="startNote">Kép és zene együtt indul · 4000 kamera · 400 turisztikai zene + Dance/Pop/Soul/Lo-Fi/K-pop csatorna</div>
   </div>
 
-  <div id="listPanel" hidden>
-    <div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><div class="filterRow" id="wxRow" aria-label="Időjárás szűrő"></div><div class="filterSave"><span id="filterTotal" aria-live="polite"></span><button type="button" id="filterSaveBtn">💾 Mentés</button></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
+  <div id="listPanel" hidden><div id="remoteHint">Távirányító: nyilak · OK választ · Vissza zár</div>
+    <div class="filterRow" id="musicRow" aria-label="Zenecsatorna"></div><div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><div class="filterRow" id="wxRow" aria-label="Időjárás szűrő"></div><div class="filterSave"><span id="filterTotal" aria-live="polite"></span><button type="button" id="filterSaveBtn">💾 Mentés</button></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
     <div id="listItems"></div>
     <div id="listPager"><button type="button" id="pagePrev" aria-label="Előző oldal">‹</button><span id="pageInfo"></span><button type="button" id="pageNext" aria-label="Következő oldal">›</button></div><div id="listFooter">4000 élő kamera, gyenge eszközön egyszerre egy kamera dekódol, a következő csak váltáskor indul. Zene: Kevin MacLeod (incompetech.com), CC BY 4.0 · Időjárás: Open-Meteo. Kameraforrások a helyszínek tulajdonosai, az alsó sávban feltüntetve.</div>
   </div>
@@ -170,8 +170,8 @@ body.weak header{opacity:.95}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.2" download="panorama-tv-0.2.2.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
-      <button type="button" id="btnFs" tabindex="-1" aria-hidden="true">⛶</button>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.3" download="panorama-tv-0.2.3.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <button type="button" id="btnFs" aria-label="Teljes képernyő">⛶</button>
     </div>
     <div id="nowPlaying"></div>
   </div>
@@ -353,6 +353,9 @@ function toggleDraft(set,v){
   return set;
 }
 function buildFilterRows(focusKey){
+  if(!focusKey){var ae=document.activeElement;
+    if(ae&&$("listPanel").contains(ae)&&ae.getAttribute&&ae.getAttribute("data-g"))focusKey=ae.getAttribute("data-g")+":"+ae.getAttribute("data-v");
+    else if(ae&&ae.id==="filterSaveBtn")focusKey="save:save";}
   function row(elId,group,label,items,set){
     var el=$(elId);if(!el)return;
     el.innerHTML='<span class="filterLabel">'+label+' (több is választható)</span>'+items.map(function(it){
@@ -378,9 +381,10 @@ function buildFilterRows(focusKey){
   var total=$("filterTotal"), btn=$("filterSaveBtn");
   if(total)total.textContent="Összesen: "+draftTotal()+" kamera"+(filtersDirty()?" (még nincs mentve)":"");
   if(btn){btn.textContent=filtersDirty()?"💾 Mentés":"✓ Mentve";btn.className=filtersDirty()?"dirty":"";}
-  if(focusKey){
-    var parts=focusKey.split(":"), sel='#listPanel button[data-g="'+parts[0]+'"][data-v="'+parts[1]+'"]';
-    var f=document.querySelector(sel);if(f)f.focus();
+  if(focusKey&&!$("listPanel").hidden){
+    var f=focusKey==="save:save"?$("filterSaveBtn"):
+      document.querySelector('#listPanel button[data-g="'+focusKey.split(":")[0]+'"][data-v="'+focusKey.split(":")[1]+'"]');
+    if(f){f.focus({preventScroll:true});if(f.scrollIntoView)f.scrollIntoView({block:"nearest"});}
   }
 }
 function saveFilters(){
@@ -1034,6 +1038,7 @@ function pageSize(){ return window.innerHeight < 620 || window.innerWidth < 640 
 var listShown=60;
 function buildList(){
   var items=filteredCams(), box=$("listItems"), scroll=box.scrollTop;
+  var ae=document.activeElement, keepIdx=(ae&&box.contains(ae))?ae.getAttribute("data-idx"):null;
   var shown=items.slice(0,listShown), html="", lastRegion="";
   shown.forEach(function(x){
     if(x.cam.region!==lastRegion){lastRegion=x.cam.region;html+='<div class="region">'+esc(lastRegion)+'</div>';}
@@ -1044,10 +1049,12 @@ function buildList(){
   });
   if(!shown.length)html='<div class="region">Nincs találat a szűrőkkel</div>';
   box.innerHTML=html; box.scrollTop=scroll;
+  if(keepIdx!==null&&!$("listPanel").hidden){var kf=box.querySelector('.camItem[data-idx="'+keepIdx+'"]');
+    if(kf){kf.focus({preventScroll:true});kf.scrollIntoView({block:"nearest"});}}
   $("pageInfo").textContent=shown.length+" / "+items.length+" kamera (görgethető)";
   $("pagePrev").disabled=false; $("pageNext").disabled=shown.length>=items.length;
   Array.prototype.forEach.call(box.querySelectorAll(".camItem"),function(btn){
-    btn.addEventListener("click",function(){goTo(Number(btn.getAttribute("data-idx")));$("listPanel").hidden=true;});
+    btn.addEventListener("click",function(){goTo(Number(btn.getAttribute("data-idx")));closeListPanel();});
     btn.addEventListener("focus",function(){btn.scrollIntoView({block:"nearest"});});
   });
   var need=shown.map(function(x){return x.cam;}).filter(function(c){return !weatherById[c.id];}).slice(0,60);
@@ -1069,12 +1076,57 @@ var activeAudio = audioA, idleAudio = audioB;
 var musicOn = false, muted = false, volume = 0.7, fading = false, fadeTimer = 0;
 var currentTrackIdx = -1, musicBag = [], musicPlayed = {}, musicLast = -1;
 var MUSIC_KEY = "panoramaMusicBagV1";
-function targetVol(){ return muted ? 0 : volume; }
+
+/* ---------- zenecsatornák ----------
+   Turisztikai: meglévő 400 szöveg nélküli track. Dance/Lo-Fi főleg szöveg
+   nélküli, Pop/Soul/K-pop énekes, visszafogott hangerővel (gain).
+   Csatornánkénti LRU shuffle-bag, választás mentve, váltás crossfade-del. */
+var MUSIC_CHANNELS=[["turisztikai","🌿 Turisztikai",1],["dance","🪩 Dance",0.75],
+ ["pop","🎤 Pop",0.55],["soul","🎷 Soul",0.55],["lofi","☕ Lo-Fi",0.7],["kpop","✨ K-pop",0.55]];
+var CHANNEL_TRACKS={"dance": [{"title": "Caught In The Beat", "artist": "Broke For Free", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Broke_For_Free_-_04_-_Caught_In_The_Beat.ogg/Broke_For_Free_-_04_-_Caught_In_The_Beat.ogg.mp3", "license": "CC BY 3.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Broke_For_Free_-_04_-_Caught_In_The_Beat.ogg"}, {"title": "Hella", "artist": "Broke For Free", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5b/Broke_For_Free_-_05_-_Hella.ogg/Broke_For_Free_-_05_-_Hella.ogg.mp3", "license": "CC BY 3.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Broke_For_Free_-_05_-_Hella.ogg"}, {"title": "Euro Knallers", "artist": "Little Glass Men", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Little_Glass_Men_-_04_-_Euro_Knallers.ogg/Little_Glass_Men_-_04_-_Euro_Knallers.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Little_Glass_Men_-_04_-_Euro_Knallers.ogg"}, {"title": "Rewind", "artist": "Little Glass Men", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/Little_Glass_Men_-_05_-_Rewind.ogg/Little_Glass_Men_-_05_-_Rewind.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Little_Glass_Men_-_05_-_Rewind.ogg"}, {"title": "Cactus", "artist": "Nctrnm", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/80/Nctrnm_-_01_-_Cactus.ogg/Nctrnm_-_01_-_Cactus.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Nctrnm_-_01_-_Cactus.ogg"}, {"title": "Golden", "artist": "Nctrnm", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Nctrnm_-_Golden.ogg/Nctrnm_-_Golden.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Nctrnm_-_Golden.ogg"}, {"title": "Roller Fever", "artist": "Loyalty Freak Music", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/Loyalty_Freak_Music_-_01_-_Roller_Fever.ogg/Loyalty_Freak_Music_-_01_-_Roller_Fever.ogg.mp3", "license": "CC0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_01_-_Roller_Fever.ogg"}, {"title": "Grab A Partner", "artist": "Loyalty Freak Music", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8c/Loyalty_Freak_Music_-_05_-_Grab_A_Partner.ogg/Loyalty_Freak_Music_-_05_-_Grab_A_Partner.ogg.mp3", "license": "CC0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_05_-_Grab_A_Partner.ogg"}, {"title": "Too Much Caffeine", "artist": "Computer Music All-stars", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/56/Computer_Music_All-stars_-_Too_Much_Caffeine.ogg/Computer_Music_All-stars_-_Too_Much_Caffeine.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Computer_Music_All-stars_-_Too_Much_Caffeine.ogg"}, {"title": "Crash", "artist": "Computer Music All-stars", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/Computer_Music_All-stars_-_Crash.ogg/Computer_Music_All-stars_-_Crash.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Computer_Music_All-stars_-_Crash.ogg"}, {"title": "Gamma Burst", "artist": "Nathaniel Wyvern", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ad/Nathaniel_Wyvern_-_01_-_Gamma_Burst.ogg/Nathaniel_Wyvern_-_01_-_Gamma_Burst.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Nathaniel_Wyvern_-_01_-_Gamma_Burst.ogg"}, {"title": "Nightrise", "artist": "Jens East", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f4/Jens_East_-_01_-_Nightrise.ogg/Jens_East_-_01_-_Nightrise.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Jens_East_-_01_-_Nightrise.ogg"}], "pop": [{"title": "Show and Tell", "artist": "Mark Castle", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/52/Mark_Castle_-_01_-_Show_and_Tell.ogg/Mark_Castle_-_01_-_Show_and_Tell.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Mark_Castle_-_01_-_Show_and_Tell.ogg"}, {"title": "Someone", "artist": "Mark Castle", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/Mark_Castle_-_03_-_Someone.ogg/Mark_Castle_-_03_-_Someone.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Mark_Castle_-_03_-_Someone.ogg"}, {"title": "Alive Doing It Right", "artist": "Mise Darling", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/Mise_-_01_-_Alive_Doing_It_Right.ogg/Mise_-_01_-_Alive_Doing_It_Right.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Mise_-_01_-_Alive_Doing_It_Right.ogg"}, {"title": "Astral Sky", "artist": "Mise Darling", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/Mise_-_03_-_Astral_Sky.ogg/Mise_-_03_-_Astral_Sky.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Mise_-_03_-_Astral_Sky.ogg"}, {"title": "Come Home", "artist": "Elysian Bailey", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Elysian_Bailey_-_01_-_Come_Home.ogg/Elysian_Bailey_-_01_-_Come_Home.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Elysian_Bailey_-_01_-_Come_Home.ogg"}, {"title": "Every Time", "artist": "Elysian Bailey", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/Elysian_Bailey_-_02_-_Every_Time.ogg/Elysian_Bailey_-_02_-_Every_Time.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Elysian_Bailey_-_02_-_Every_Time.ogg"}, {"title": "Little Tomcat", "artist": "Josh Woodward", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Josh_Woodward_-_17_-_Little_Tomcat.ogg/Josh_Woodward_-_17_-_Little_Tomcat.ogg.mp3", "license": "CC BY 3.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Josh_Woodward_-_17_-_Little_Tomcat.ogg"}, {"title": "Online Love feat Sabrina Braswell", "artist": "Quiet Music for Tiny Robots", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Quiet_Music_for_Tiny_Robots_-_02_-_Online_Love_feat_Sabrina_Braswell.ogg/Quiet_Music_for_Tiny_Robots_-_02_-_Online_Love_feat_Sabrina_Braswell.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Quiet_Music_for_Tiny_Robots_-_02_-_Online_Love_feat_Sabrina_Braswell.ogg"}, {"title": "Watching You Watching Me feat Andrew Purcell", "artist": "Quiet Music for Tiny Robots", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/Quiet_Music_for_Tiny_Robots_-_04_-_Watching_You_Watching_Me_feat_Andrew_Purcell.ogg/Quiet_Music_for_Tiny_Robots_-_04_-_Watching_You_Watching_Me_feat_Andrew_Purcell.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Quiet_Music_for_Tiny_Robots_-_04_-_Watching_You_Watching_Me_feat_Andrew_Purcell.ogg"}, {"title": "This Is Love", "artist": "Telepathic Teddy Bear", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/Telepathic_Teddy_Bear_-_08_-_This_Is_Love.ogg/Telepathic_Teddy_Bear_-_08_-_This_Is_Love.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Telepathic_Teddy_Bear_-_08_-_This_Is_Love.ogg"}, {"title": "Leave It All", "artist": "Telepathic Teddy Bear", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/23/Telepathic_Teddy_Bear_-_01_-_Leave_It_All.ogg/Telepathic_Teddy_Bear_-_01_-_Leave_It_All.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Telepathic_Teddy_Bear_-_01_-_Leave_It_All.ogg"}, {"title": "Vuelve a la Luz", "artist": "Silva de Alegria", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Silva_de_Alegria_-_06_-_Vuelve_a_la_Luz.ogg/Silva_de_Alegria_-_06_-_Vuelve_a_la_Luz.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Silva_de_Alegria_-_06_-_Vuelve_a_la_Luz.ogg"}], "soul": [{"title": "If You Wont Choose Me", "artist": "Pierce Murphy", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/Pierce_Murphy_-_01_-_If_You_Wont_Choose_Me.ogg/Pierce_Murphy_-_01_-_If_You_Wont_Choose_Me.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Pierce_Murphy_-_01_-_If_You_Wont_Choose_Me.ogg"}, {"title": "Just Give It Time", "artist": "Pierce Murphy", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Pierce_Murphy_-_02_-_Just_Give_It_Time.ogg/Pierce_Murphy_-_02_-_Just_Give_It_Time.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Pierce_Murphy_-_02_-_Just_Give_It_Time.ogg"}, {"title": "Tonight", "artist": "Mercury and the Architects", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/Mercury_and_the_Architects_-_01_-_Tonight.ogg/Mercury_and_the_Architects_-_01_-_Tonight.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Mercury_and_the_Architects_-_01_-_Tonight.ogg"}, {"title": "Life We Found", "artist": "Mercury and the Architects", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/Mercury_and_the_Architects_-_03_-_Life_We_Found.ogg/Mercury_and_the_Architects_-_03_-_Life_We_Found.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Mercury_and_the_Architects_-_03_-_Life_We_Found.ogg"}, {"title": "That Soul", "artist": "Luce Lutu", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/Luce_Lutu_-_03_-_That_Soul.ogg/Luce_Lutu_-_03_-_That_Soul.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Luce_Lutu_-_03_-_That_Soul.ogg"}, {"title": "The Wave", "artist": "Luce Lutu", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/Luce_Lutu_-_05_-_The_Wave.ogg/Luce_Lutu_-_05_-_The_Wave.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Luce_Lutu_-_05_-_The_Wave.ogg"}, {"title": "Kick Back", "artist": "Mahogany Marie", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/Mahogany_Marie_-_Kick_Back.ogg/Mahogany_Marie_-_Kick_Back.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Mahogany_Marie_-_Kick_Back.ogg"}, {"title": "Safe Haven", "artist": "Paris Solemn", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Paris_Solemn_-_06_-_Safe_Haven.ogg/Paris_Solemn_-_06_-_Safe_Haven.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Paris_Solemn_-_06_-_Safe_Haven.ogg"}, {"title": "Explosion Soul", "artist": "Nangdo", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/Nangdo_-_Explosion_Soul_.ogg/Nangdo_-_Explosion_Soul_.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Nangdo_-_Explosion_Soul_.ogg"}, {"title": "The Look", "artist": "Nangdo", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Nangdo_-_The_Look.ogg/Nangdo_-_The_Look.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Nangdo_-_The_Look.ogg"}, {"title": "AcidJazz", "artist": "Kevin MacLeod", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/26/Kevin_MacLeod_-_AcidJazz.ogg/Kevin_MacLeod_-_AcidJazz.ogg.mp3", "license": "CC BY 3.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_AcidJazz.ogg"}, {"title": "Profi 70s", "artist": "Pierlo", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Pierlo_-_02_-_Profi_70s.ogg/Pierlo_-_02_-_Profi_70s.ogg.mp3", "license": "CC BY 3.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Pierlo_-_02_-_Profi_70s.ogg"}], "lofi": [{"title": "Sweet You", "artist": "Loyalty Freak Music", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Loyalty_Freak_Music_-_01_-_Sweet_You.ogg/Loyalty_Freak_Music_-_01_-_Sweet_You.ogg.mp3", "license": "CC0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_01_-_Sweet_You.ogg"}, {"title": "Softly", "artist": "Loyalty Freak Music", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0b/Loyalty_Freak_Music_-_06_-_Softly.ogg/Loyalty_Freak_Music_-_06_-_Softly.ogg.mp3", "license": "CC0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_06_-_Softly.ogg"}, {"title": "Rider", "artist": "Nctrnm", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/Nctrnm_-_03_-_Rider.ogg/Nctrnm_-_03_-_Rider.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Nctrnm_-_03_-_Rider.ogg"}, {"title": "H", "artist": "Nctrnm", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/Nctrnm_-_02_-_H.ogg/Nctrnm_-_02_-_H.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Nctrnm_-_02_-_H.ogg"}, {"title": "Kelp Grooves", "artist": "Little Glass Men", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Little_Glass_Men_-_02_-_Kelp_Grooves.ogg/Little_Glass_Men_-_02_-_Kelp_Grooves.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Little_Glass_Men_-_02_-_Kelp_Grooves.ogg"}, {"title": "Orca", "artist": "Little Glass Men", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/Little_Glass_Men_-_03_-_Orca.ogg/Little_Glass_Men_-_03_-_Orca.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Little_Glass_Men_-_03_-_Orca.ogg"}, {"title": "Happy for a While", "artist": "Gumbel", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Gumbel_-_08_-_Happy_for_a_While.ogg/Gumbel_-_08_-_Happy_for_a_While.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Gumbel_-_08_-_Happy_for_a_While.ogg"}, {"title": "Close Your Eyes and Dream", "artist": "Gumbel", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Gumbel_-_09_-_Close_Your_Eyes_and_Dream.ogg/Gumbel_-_09_-_Close_Your_Eyes_and_Dream.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Gumbel_-_09_-_Close_Your_Eyes_and_Dream.ogg"}, {"title": "In the restaurant", "artist": "Komiku", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/Komiku_-_03_-_In_the_restaurant.ogg/Komiku_-_03_-_In_the_restaurant.ogg.mp3", "license": "CC0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Komiku_-_03_-_In_the_restaurant.ogg"}, {"title": "Drill Bits", "artist": "Tardiss", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Tardiss_-_04_-_Drill_Bits.ogg/Tardiss_-_04_-_Drill_Bits.ogg.mp3", "license": "CC BY 3.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Tardiss_-_04_-_Drill_Bits.ogg"}, {"title": "shmoove", "artist": "epsilon not", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Epsilon_not_-_02_-_shmoove.ogg/Epsilon_not_-_02_-_shmoove.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Epsilon_not_-_02_-_shmoove.ogg"}, {"title": "Kirigami", "artist": "Graham Bole", "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8f/Graham_Bole_-_Kirigami.ogg/Graham_Bole_-_Kirigami.ogg.mp3", "license": "CC BY 4.0", "source": "Wikimedia Commons / Free Music Archive import: https://commons.wikimedia.org/wiki/File:Graham_Bole_-_Kirigami.ogg"}], "kpop": [{"title": "Prism Step", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%83%97%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%BB%E3%82%B9%E3%83%86%E3%83%83%E3%83%97.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%83%97%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%BB%E3%82%B9%E3%83%86%E3%83%83%E3%83%97/"}, {"title": "Mirrorball Heartbeat", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%83%9F%E3%83%A9%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%8F%E3%83%BC%E3%83%88%E3%83%93%E3%83%BC%E3%83%88.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%83%9F%E3%83%A9%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%8F%E3%83%BC%E3%83%88%E3%83%93%E3%83%BC%E3%83%88/"}, {"title": "Neon Shuffle", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%83%8D%E3%82%AA%E3%83%B3%E3%81%AE%E3%82%B7%E3%83%A3%E3%83%83%E3%83%95%E3%83%AB.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%83%8D%E3%82%AA%E3%83%B3%E3%81%AE%E3%82%B7%E3%83%A3%E3%83%83%E3%83%95%E3%83%AB/"}, {"title": "Count Up at the Mirror", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E9%8F%A1%E3%81%AE%E5%89%8D%E3%81%AE%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%82%A2%E3%83%83%E3%83%97.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E9%8F%A1%E3%81%AE%E5%89%8D%E3%81%AE%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%82%A2%E3%83%83%E3%83%97/"}, {"title": "Sparkling Stage Lights", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%81%8D%E3%82%89%E3%82%81%E3%81%8D%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%A9%E3%82%A4%E3%83%88.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%81%8D%E3%82%89%E3%82%81%E3%81%8D%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%A9%E3%82%A4%E3%83%88/"}, {"title": "High-Fives Before the Stage", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E5%89%8D%E3%81%AE%E3%83%8F%E3%82%A4%E3%82%BF%E3%83%83%E3%83%81.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E5%89%8D%E3%81%AE%E3%83%8F%E3%82%A4%E3%82%BF%E3%83%83%E3%83%81/"}, {"title": "Neon Lip Sync", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%83%8D%E3%82%AA%E3%83%B3%E3%81%AE%E3%83%AA%E3%83%83%E3%83%97%E3%82%B7%E3%83%B3%E3%82%AF.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%83%8D%E3%82%AA%E3%83%B3%E3%81%AE%E3%83%AA%E3%83%83%E3%83%97%E3%82%B7%E3%83%B3%E3%82%AF/"}, {"title": "Sparkle Fan Meeting", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%82%AD%E3%83%A9%E3%82%AD%E3%83%A9%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%9F%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%82%AD%E3%83%A9%E3%82%AD%E3%83%A9%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%9F%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/"}, {"title": "K-Pop Number at Center Stage", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E4%B8%AD%E5%A4%AE%E3%81%AEK-POP%E3%83%8A%E3%83%B3%E3%83%90%E3%83%BC.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E4%B8%AD%E5%A4%AE%E3%81%AEK-POP%E3%83%8A%E3%83%B3%E3%83%90%E3%83%BC/"}, {"title": "Dancing in the Dazzling Classroom", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%81%BE%E3%81%B0%E3%82%86%E3%81%84%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E6%95%99%E5%AE%A4%E3%83%80%E3%83%B3%E3%82%B9.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%81%BE%E3%81%B0%E3%82%86%E3%81%84%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E6%95%99%E5%AE%A4%E3%83%80%E3%83%B3%E3%82%B9/"}, {"title": "The Neon Practice Room", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%83%8D%E3%82%AA%E3%83%B3%E3%81%AE%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%83%AB%E3%83%BC%E3%83%A0.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%83%8D%E3%82%AA%E3%83%B3%E3%81%AE%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%83%AB%E3%83%BC%E3%83%A0/"}, {"title": "Peach Soda Heart", "artist": "Otomusu (jeid)", "url": "https://otomusu.com/audio/%E3%83%94%E3%83%BC%E3%83%81%E3%82%BD%E3%83%BC%E3%83%80%E3%83%BB%E3%83%8F%E3%83%BC%E3%83%88.mp3", "license": "Otomusu Terms (free, commercial use OK, credit optional; not CC)", "source": "Otomusu https://otomusu.com/en/music/%E3%83%94%E3%83%BC%E3%83%81%E3%82%BD%E3%83%BC%E3%83%80%E3%83%BB%E3%83%8F%E3%83%BC%E3%83%88/"}]};
+var musicChannel="turisztikai";
+try{var mc=localStorage.getItem("panoramaMusicChannel");
+ if(mc&&MUSIC_CHANNELS.some(function(c){return c[0]===mc;}))musicChannel=mc;}catch(e){}
+function channelTracks(ch){ch=ch||musicChannel;
+ return ch==="turisztikai"?TRACKS:(CHANNEL_TRACKS[ch]&&CHANNEL_TRACKS[ch].length?CHANNEL_TRACKS[ch]:TRACKS);}
+function channelGain(){for(var i=0;i<MUSIC_CHANNELS.length;i++)
+ if(MUSIC_CHANNELS[i][0]===musicChannel)return MUSIC_CHANNELS[i][2];return 1;}
+function channelName(){for(var i=0;i<MUSIC_CHANNELS.length;i++)
+ if(MUSIC_CHANNELS[i][0]===musicChannel)return MUSIC_CHANNELS[i][1];return musicChannel;}
+function trackLabel(t){return "Most szól: <b>"+esc(t.title)+"</b> · "+esc(t.artist||t.source||(musicChannel==="turisztikai"?"Kevin MacLeod / Scott Buckley":channelName()));}
+function buildMusicRow(focusKey){
+ var el=$("musicRow");if(!el)return;
+ el.innerHTML='<span class="filterLabel">Zenecsatorna (azonnal vált, mentve)</span>'+
+  MUSIC_CHANNELS.map(function(c){var on=c[0]===musicChannel;
+   return '<button type="button" data-g="music" data-v="'+c[0]+'" class="'+(on?"on":"")+
+    '" aria-pressed="'+on+'">'+(on?"✓ ":"")+c[1]+" ("+channelTracks(c[0]).length+")</button>";}).join("");
+ Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){
+  b.addEventListener("click",function(){setMusicChannel(b.getAttribute("data-v"));});});
+ if(focusKey&&!$("listPanel").hidden){
+  var f=el.querySelector('button[data-v="'+focusKey+'"]');
+  if(f){f.focus({preventScroll:true});f.scrollIntoView({block:"nearest"});}}
+}
+function setMusicChannel(ch){
+ if(ch===musicChannel){buildMusicRow(ch);return;}
+ saveMusicBag();
+ musicChannel=ch;
+ try{localStorage.setItem("panoramaMusicChannel",ch);}catch(e){}
+ musicBag=[];musicPlayed={};musicLast=-1;loadMusicBag();
+ delete idleAudio.dataset.trackIdx;idleAudio.removeAttribute("src");idleAudio.load();
+ buildMusicRow(ch);
+ if(musicOn&&started){if(fading){var retry=setInterval(function(){
+   if(!fading){clearInterval(retry);crossfadeNextTrack(2500);}},300);}
+  else crossfadeNextTrack(2500);}
+ else $("nowPlaying").innerHTML="Zenecsatorna: <b>"+esc(channelName())+"</b>";
+}
+
+function targetVol(){ return muted ? 0 : volume * channelGain(); }
+function musicBagKey(){ return musicChannel==="turisztikai"?MUSIC_KEY:MUSIC_KEY+"_"+musicChannel; }
 function saveMusicBag(){
-  try { localStorage.setItem(MUSIC_KEY, JSON.stringify({ bag: musicBag, played: musicPlayed, last: musicLast })); } catch (e) {}
+  try { localStorage.setItem(musicBagKey(), JSON.stringify({ bag: musicBag, played: musicPlayed, last: musicLast })); } catch (e) {}
 }
 function refillMusicBag(){
-  var idx = TRACKS.map(function(_, i){ return i; });
+  var idx = channelTracks().map(function(_, i){ return i; });
   /* legrégebben játszott elöl; sosem játszott (0) legelöl, csoporton belül keverve */
   idx = shuffle(idx).sort(function(a, b){ return (musicPlayed[a] || 0) - (musicPlayed[b] || 0); });
   if (idx.length > 1 && idx[0] === musicLast) idx.push(idx.shift());
@@ -1082,10 +1134,10 @@ function refillMusicBag(){
 }
 function loadMusicBag(){
   try {
-    var raw = JSON.parse(localStorage.getItem(MUSIC_KEY) || "null");
+    var raw = JSON.parse(localStorage.getItem(musicBagKey()) || "null");
     if (raw && Array.isArray(raw.bag)){
       var seen = {};
-      musicBag = raw.bag.filter(function(i){ return i >= 0 && i < TRACKS.length && !seen[i] && (seen[i] = 1); });
+      musicBag = raw.bag.filter(function(i){ return i >= 0 && i < channelTracks().length && !seen[i] && (seen[i] = 1); });
       musicPlayed = raw.played || {}; musicLast = (typeof raw.last === "number") ? raw.last : -1;
     }
   } catch (e) {}
@@ -1107,7 +1159,7 @@ function preloadNextTrack(){
   if (idleAudio.dataset.trackIdx === String(idx) && idleAudio.src) return;
   idleAudio.dataset.trackIdx = String(idx);
   idleAudio.preload = "auto";
-  idleAudio.src = TRACKS[idx].url;
+  idleAudio.src = channelTracks()[idx].url;
   idleAudio.load();
 }
 function crossfadeNextTrack(durationMs){
@@ -1115,7 +1167,7 @@ function crossfadeNextTrack(durationMs){
   var nextIdx2 = takeNextTrack();
   if (idleAudio.dataset.trackIdx !== String(nextIdx2) || !idleAudio.src){
     idleAudio.dataset.trackIdx = String(nextIdx2);
-    idleAudio.src = TRACKS[nextIdx2].url;
+    idleAudio.src = channelTracks()[nextIdx2].url;
     idleAudio.load();
   }
   fading = true;
@@ -1124,7 +1176,7 @@ function crossfadeNextTrack(durationMs){
   function beginFade(){
     if (began) return; began = true;
     currentTrackIdx = nextIdx2;
-    $("nowPlaying").innerHTML = "Most szól: <b>" + esc(TRACKS[nextIdx2].title) + "</b> · Kevin MacLeod";
+    $("nowPlaying").innerHTML = trackLabel(channelTracks()[nextIdx2]);
     var t0 = performance.now();
     clearInterval(fadeTimer);
     fadeTimer = setInterval(function(){
@@ -1180,14 +1232,14 @@ function startMusic(){
   var first = takeNextTrack();
   currentTrackIdx = first;
   audioA.dataset.trackIdx = String(first);
-  audioA.src = TRACKS[first].url;
+  audioA.src = channelTracks()[first].url;
   audioA.volume = 0;
   var p = audioA.play(); if (p && p.catch) p.catch(function(){});
   var fadeIn = setInterval(function(){
     audioA.volume = Math.min(targetVol(), audioA.volume + 0.04);
     if (audioA.volume >= targetVol()) clearInterval(fadeIn);
   }, 100);
-  $("nowPlaying").innerHTML = "Most szól: <b>" + esc(TRACKS[first].title) + "</b> · Kevin MacLeod";
+  $("nowPlaying").innerHTML = trackLabel(channelTracks()[first]);
   musicOn = true;
 }
 
@@ -1207,10 +1259,9 @@ function pokeControls(){
   c.style.display = ""; c.style.opacity = 1; c.style.pointerEvents = "auto";
   clearTimeout(hideTimer);
   hideTimer = setTimeout(function(){
-    if (!$("listPanel").hidden) return;
-    if ($("controls").contains(document.activeElement)){ lastPoke = 0; pokeControls(); return; }
+    if (!$("listPanel").hidden){ lastPoke = 0; pokeControls(); return; }
     hideControls();
-  }, document.fullscreenElement ? 1800 : 4500);
+  }, 6000);
 }
 $("stage").addEventListener("mousemove", pokeControls);
 $("stage").addEventListener("touchstart", pokeControls, { passive: true });
@@ -1271,10 +1322,33 @@ $("volume").addEventListener("input", function(){
   $("btnMute").textContent = volume === 0 ? "🔇" : "🔊";
   if (!fading) activeAudio.volume = targetVol();
 });
+function focusEl(el){ if(!el) return false; el.focus({preventScroll:true});
+  if(el.scrollIntoView) el.scrollIntoView({block:"nearest",inline:"nearest"}); pokeControls(); return true; }
+function focusablesIn(root){ return Array.prototype.filter.call(
+  root.querySelectorAll("button:not([disabled]),a[href],input:not([disabled])"),
+  function(el){ return el.getClientRects().length>0; }); }
+function spatialMove(root,dir){
+  var items=focusablesIn(root); if(!items.length) return false;
+  var cur=document.activeElement;
+  if(items.indexOf(cur)<0) return focusEl(items[0]);
+  var r=cur.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, best=null, bestScore=1e18;
+  items.forEach(function(el){ if(el===cur) return; var q=el.getBoundingClientRect();
+    var dx=(q.left+q.width/2)-cx, dy=(q.top+q.height/2)-cy, prim, perp;
+    if(dir==="left"){prim=-dx;perp=Math.abs(dy);} else if(dir==="right"){prim=dx;perp=Math.abs(dy);}
+    else if(dir==="up"){prim=-dy;perp=Math.abs(dx);} else {prim=dy;perp=Math.abs(dx);}
+    if(prim<4) return; var score=prim+perp*2.5;
+    if(score<bestScore){bestScore=score;best=el;} });
+  return best?focusEl(best):false;
+}
+function openListPanel(){ var p=$("listPanel"); p.hidden=false; fetchWx(); buildMusicRow(); buildFilterRows(); buildList();
+  var first=p.querySelector(".filterRow button.on")||p.querySelector(".filterRow button");
+  focusEl(first); }
+function closeListPanel(){ $("listPanel").hidden=true; focusEl($("btnList")); }
+function controlsVisible(){ var c=$("controls");
+  return started&&!c.hidden&&c.style.display!=="none"; }
+function showControlsFocused(){ pokeControls(); focusEl($("btnList")); }
 $("btnList").addEventListener("click", function(){
-  $("listPanel").hidden = !$("listPanel").hidden;
-  if (!$("listPanel").hidden){ fetchWx(); buildFilterRows(); buildList(); }
-  pokeControls();
+  if ($("listPanel").hidden) openListPanel(); else closeListPanel();
 });
 $("btnGfx").addEventListener("click", function(){
   $("stage").classList.toggle("no-gfx");
@@ -1283,18 +1357,48 @@ $("btnGfx").addEventListener("click", function(){
 $("btnFs").addEventListener("click", function(){ toggleFullscreen(); if (document.activeElement) document.activeElement.blur(); });
 
 document.addEventListener("keydown", function(e){
-  if (!started){ if (e.key === "Enter" && !(e.target && e.target.classList && e.target.classList.contains("apkLink"))) startBroadcast(); return; }
-  var t = e.target;
-  if (t && t.tagName === "INPUT" && t.type !== "range") return;
-  if (t && $("controls").contains(t) && e.key.indexOf("Arrow") === 0){ pokeControls(); return; }
-  if (e.key === "ArrowRight") requestAdvance();
-  else if (e.key === "ArrowLeft") $("btnPrev").click();
-  else if (e.key === "ArrowUp"){ volume = Math.min(1, volume + 0.1); muted = false; $("volume").value = volume; if (!fading) activeAudio.volume = targetVol(); }
-  else if (e.key === "ArrowDown"){ volume = Math.max(0, volume - 0.1); $("volume").value = volume; if (!fading) activeAudio.volume = targetVol(); }
-  else if (e.key === "f" || e.key === "F") toggleFullscreen();
-  else if (e.key === "m" || e.key === "M") $("btnMute").click();
-  else if (e.key === " "){ e.preventDefault(); $("btnHold").click(); }
-  pokeControls();
+  var k=e.key, back=(k==="Escape"||k==="BrowserBack"||k==="GoBack");
+  var dir=k==="ArrowLeft"?"left":k==="ArrowRight"?"right":k==="ArrowUp"?"up":k==="ArrowDown"?"down":null;
+  if (!started){
+    if (dir){ e.preventDefault(); spatialMove($("startScreen"),dir); }
+    else if (k==="Enter" && !(e.target && e.target.classList && e.target.classList.contains("apkLink"))) startBroadcast();
+    return;
+  }
+  var t=e.target, panelOpen=!$("listPanel").hidden;
+  if (t && t.id==="listSearch"){
+    if (back){ e.preventDefault(); closeListPanel(); }
+    else if (k==="ArrowDown"){ e.preventDefault(); focusEl($("listItems").querySelector(".camItem")||$("pageNext")); }
+    else if (k==="ArrowUp"){ e.preventDefault(); focusEl($("filterSaveBtn")); }
+    else if (k==="Enter"){ e.preventDefault(); focusEl($("listItems").querySelector(".camItem")); }
+    pokeControls(); return;
+  }
+  if (panelOpen){
+    if (back){ e.preventDefault(); closeListPanel(); return; }
+    if (dir){ e.preventDefault(); spatialMove($("listPanel"),dir); return; }
+    if ((k==="Enter"||k===" ")&&t&&(t.tagName==="BUTTON"||t.tagName==="A")){e.preventDefault();t.click();return;}
+    pokeControls(); return;
+  }
+  if (controlsVisible()){
+    if (back){ e.preventDefault(); hideControls(); return; }
+    if (dir){
+      if (t && t.id==="volume" && (dir==="up"||dir==="down")){
+        volume=Math.max(0,Math.min(1,volume+(dir==="up"?0.1:-0.1))); muted=false;
+        $("volume").value=volume; if(!fading)activeAudio.volume=targetVol(); pokeControls(); return; }
+      e.preventDefault(); spatialMove($("controls"),dir); return;
+    }
+    if ((k==="Enter"||k===" ")&&t&&(t.tagName==="BUTTON"||t.tagName==="A")){e.preventDefault();t.click();return;}
+    if (k===" "){ e.preventDefault(); $("btnHold").click(); return; }
+    pokeControls(); return;
+  }
+  /* vezérlő rejtve: bal/jobb kamera, fel/le hangerő, OK előhozza fókusszal */
+  if (k==="Enter"){ e.preventDefault(); showControlsFocused(); return; }
+  if (k==="ArrowRight") requestAdvance();
+  else if (k==="ArrowLeft") $("btnPrev").click();
+  else if (k==="ArrowUp"){ volume = Math.min(1, volume + 0.1); muted = false; $("volume").value = volume; if (!fading) activeAudio.volume = targetVol(); }
+  else if (k==="ArrowDown"){ volume = Math.max(0, volume - 0.1); $("volume").value = volume; if (!fading) activeAudio.volume = targetVol(); }
+  else if (k==="f" || k==="F") toggleFullscreen();
+  else if (k==="m" || k==="M") $("btnMute").click();
+  else if (k===" "){ e.preventDefault(); $("btnHold").click(); }
 });
 
 /* ---------- indítás ---------- */
