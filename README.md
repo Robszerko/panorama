@@ -96,3 +96,16 @@ Commit 2026-12-21: broadcast overlay (profi lower-third + ÉLŐ badge, töltők�
 - 3000 kamera manifest-ellenőrzés: 2937 élő, 63 bizonyítottan halott eltávolítva. Fő ok a betöltési hibákra a lassú manifest-válasz; web/APK kapcsolódási időkorlát 20 mp.
 - Kategória: forgalmi 1161, panoráma/táj 935, város 440, tengerpart/kikötő 216, hegy/síelés 185. Minőség: HD 890, SD 538, alacsony 548, ismeretlen 961.
 - Web + APK 0.1.8 (versionCode 9): kategória- és minőségválasztó darabszámmal, éjszakai móddal metszetben, választás mentve. R2 stations.json 2937, APK R2-n, web gomb ?v=0.1.8.
+
+## 2026-12-22 +110 HD kamera = 3047, mentett beállítás
+- Róbert kérése: vagy 100 új HD kamera, ami nincs jelenleg; beállítás mentése, oldal/APK jegyezze meg a választást.
+- 368 ellenőrzött HD jelöltből (manifest+szegmens+CORS, maxh>=720) kiválasztva és újraellenőrizve 110 új HD kamera: Egyesült Államok 71, Lengyelország 22, Indonézia 8, Olaszország 7, Dél-Korea 1, Egyesült Királyság 1. Kategória: forgalmi 68, panoráma/táj 22, tengerpart/kikötő 8, város 7, hegy/síelés 5.
+- Összesen 3047 kamera; minőség: HD pontosan 1000, SD 538, alacsony 548, ismeretlen 961. Kategória összesen: forgalmi 1229, panoráma/táj 957, város 447, tengerpart/kikötő 224, hegy/síelés 190.
+- Beállítás mentése: web localStorage (panoramaCat/panoramaQual), APK SharedPreferences (camCat/camQual) — kategória/minőség választás újraindítás után is megmarad. Új APK nem kell, távoli R2 lista frissül.
+- Fájlok: stations-new110-hd.json, camwork4/probe_hd.py, camwork4/build_hd100.py, backup-stations-2937.json.
+
+## 2026-12-22 napkelte/napnyugta szűrő + összevont szűrők + görgethető lista (APK 0.1.9)
+- Nap-szűrő web+APK: Mind / 🌅 Napkelte ±30p (esemény előtt fél órával, utána fél óráig) / 🌇 Napnyugta ±30p / ☀ Világos helyek (napkelte–napnyugta között). Helyi NOAA napállás-számítás lat/lon alapján, API nélkül; 15 percenként frissül (darabszám + választható készlet); választás mentve (web localStorage panoramaSun, APK SharedPreferences camSun).
+- Szűrők összevonhatóak egyszerre: kategória + minőség (pl. HD) + napkelte/napnyugta/világos + éjszakai mód metszetben; darabszámok a metszetet mutatják; minden választás mentve.
+- Lista web+APK: szűrt állomások görgethető listában (web chunkos betöltés görgetésre, APK 200-as adagok), hely neve + ország, aktuális fok és égkép/időjárás ikon (Open-Meteo), távirányító-fókusz, kattintásra/OK-ra ugrás.
+- Patch: patch-napkelte-szuro.py, patch-napkelte-apk.py, patch-lista-gorgetes.py, patch-lista-apk.py.
