@@ -157,3 +157,10 @@ Commit 2026-12-21: broadcast overlay (profi lower-third + ÉLŐ badge, töltők�
 - Stream: SRG SSR hivatalos AAC 192 kbps (rsp/rsj/rsc_de), 2026-12-23 ellenőrizve mindhárom 200 audio/aac, adat folyik. Őszintén: élő Swiss max 192 kbps AAC, ez alatt van a track-csatornák 256/320 kbps szintjének, cserébe élő rádióműsor.
 - Erőforrás: élő csatornán egy stream szól, nincs következő-szám előtöltés, nincs duration-crossfade; hiba/vége esetén újracsatlakozás az élő élre (web throttle 5 mp, APK 2 mp késleltetés). Csatornaváltás crossfade-del, választás mentve (pop/jazz azonosító megmaradt, mentett választás nem vész el).
 - Patch: patch-swiss-radio.py · Backup: backup-2026-12-23-swiss-radio-elott/ · Teszt: test-swiss-radio.js (statikus + headless 1920/1280/390).
+
+## 2026-12-23 kamera adásidő 20 -> 15 mp (APK 0.2.6)
+- Róbert jelezte: kamerák lassabban váltanak, tovább vannak adásban; legyen kevesebb, mint régebben.
+- Történet: névleges dwell végig 20 mp volt web+APK, de a tényleges adásidő a következő kamera bizonyított mozgására várással / lassú manifest-türelemmel 20 mp fölé nyúlt.
+- DWELL_SEC 20->15 web, DWELL 20000->15000 APK; előmelegítés 12->8 mp-pel váltás előtt, dekódolás utolsó 5 (gyenge)/6 mp.
+- APK 0.2.6 (versionCode 17) R2-n a web APK-letöltése gomb mögött (?v=0.2.6), aláíró tanúsítvány azonos a 0.2.5-tel.
+- Backup: backup-2026-12-23-dwell15-elott/
