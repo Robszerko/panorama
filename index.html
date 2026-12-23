@@ -146,7 +146,7 @@ body.weak header{opacity:.95}
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Élő kamerák a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — turisztikai, szöveg nélküli zenékkel.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.6" download="panorama-tv-0.2.6.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.7" download="panorama-tv-0.2.6.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · 5000 kamera · 400 turisztikai zene + zenecsatornák + 🇨🇭 Radio Swiss Pop/Jazz/Classic élő</div>
   </div>
 
@@ -170,7 +170,7 @@ body.weak header{opacity:.95}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.6" download="panorama-tv-0.2.6.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.7" download="panorama-tv-0.2.6.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" aria-label="Teljes képernyő">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -567,7 +567,7 @@ function fixNextEligibility(){
   } else { back.camIdx = repl; back.loaded = false; }
   return true;
 }
-var leavingLayer = null;
+var leavingLayer = null, leavingSince = 0;
 var progTime = -1, progAt = 0, freezeStage = 0, pendingSince = 0;
 var backProgTime = -1, backProgAt = 0;
 
@@ -744,12 +744,11 @@ function maybeSwap(){
   if (back.camIdx < 0 || !back.ready || back.video.readyState < 2) return;
   var ct = back.video.currentTime, now = Date.now();
   if (backProgTime < 0 || ct > backProgTime + 0.04){ swapToNext(); return; }
-  if (now - backProgAt > 3500){ backProgTime = ct; backProgAt = now; }
 }
-function swapToNext(){
+function swapToNext(force){
   if (back.camIdx < 0) return;
-  if (!back.ready || back.video.readyState < 2){
-    pendingSwitch = true; back.wantPlay = true;
+  if (!force && (!back.ready || back.video.readyState < 2)){
+    pendingSwitch = true; if (!pendingSince) pendingSince = Date.now(); back.wantPlay = true;
     if (back.hls){ try { back.hls.startLoad(-1); } catch (e) {} }
     var sp = back.video.play(); if (sp && sp.catch) sp.catch(function(){});
     watchBackProgress();
@@ -764,14 +763,14 @@ function swapToNext(){
   currentIdx = front.camIdx; manualBackIdx = -1; markCamPlayed(currentIdx);
   front.el.style.zIndex = 2; front.el.style.opacity = 1;
   back.el.style.zIndex = 1; /* a távozó kép alul marad az átúszás alatt */
-  pendingSwitch = false;
+  pendingSwitch = false; pendingSince = 0;
   switchAt = Date.now();
   renderPlace(); markActiveCam();
   var leaving = back, leavingCam = leaving.camIdx;
-  leavingLayer = leaving;
+  leavingLayer = leaving; leavingSince = Date.now();
   setTimeout(function(){
     if (back !== leaving || back.camIdx !== leavingCam) return;
-    leavingLayer = null;
+    leavingLayer = null; leavingSince = 0;
     nextIdx = idxAfter(currentIdx); warmedIdx = -1;
     leaving.el.style.opacity = 0; leaving.el.style.zIndex = 0;
     stopLayer(leaving); leaving.camIdx = nextIdx;
@@ -784,8 +783,9 @@ function swapToNext(){
 function requestAdvance(){
   fixNextEligibility();
   if (leavingLayer === back){ pendingSwitch = true; if (!pendingSince) pendingSince = Date.now(); return; }
+  if (back.camIdx < 0 || back.camIdx === currentIdx){ nextIdx = idxAfter(currentIdx); back.camIdx = nextIdx; back.loaded = false; }
   if (!back.loaded && back.camIdx >= 0){ warmNext(back.camIdx, true); startLayer(back, back.camIdx, true); }
-  if (back.ready) swapToNext(); else { pendingSwitch = true; watchBackProgress(); }
+  if (back.ready) swapToNext(); else { pendingSwitch = true; if (!pendingSince) pendingSince = Date.now(); watchBackProgress(); }
 }
 function goTo(camIdx){
   if (camIdx === currentIdx) return;
@@ -797,7 +797,7 @@ function goTo(camIdx){
   leavingLayer = null;
   back.el.style.opacity = 0; back.el.style.zIndex = 0;
   startLayer(back, camIdx);
-  pendingSwitch = true;
+  pendingSwitch = true; pendingSince = Date.now(); watchBackProgress();
   pokeControls();
 }
 function onFail(layer){
@@ -818,7 +818,7 @@ function onFail(layer){
     return;
   }
   if (back.ready || !front.ready) requestAdvance();
-  else { pendingSwitch = true; front.since = Date.now(); }
+  else { pendingSwitch = true; if (!pendingSince) pendingSince = Date.now(); }
 }
 /* Pontos váltás-időzítők: nincs 500 ms-os polling a váltás útjában;
    warm/decode/advance külön setTimeout, watchdog ritkábban fut. */
@@ -829,14 +829,25 @@ function scheduleSwitchTimers(){
   if (!started || hold || pendingSwitch) return;
   var remain = DWELL_SEC * 1000 - (Date.now() - switchAt);
   function at(ms, fn){ if (ms <= 0) fn(); else switchTimers.push(setTimeout(fn, ms)); }
-  at(remain - 8000, function(){ fixNextEligibility(); if (!hold && back.camIdx >= 0) warmNext(back.camIdx, false); });
-  at(remain - (WEAK ? 5000 : 6000), function(){ fixNextEligibility(); if (!hold && !back.loaded && back.camIdx >= 0) startLayer(back, back.camIdx, !WEAK); });
+  at(remain - 13000, function(){ fixNextEligibility(); if (!hold && back.camIdx >= 0) warmNext(back.camIdx, false); });
+  at(remain - (WEAK ? 12000 : 6000), function(){ fixNextEligibility(); if (!hold && !back.loaded && back.camIdx >= 0 && !(WEAK && front.ready && frontBufferAhead() < 2)) startLayer(back, back.camIdx, !WEAK); });
   at(remain, function(){ if (!hold) requestAdvance(); });
 }
 /* belső időzítő: kapcsolódási/fagyás watchdog (a néző nem látja) */
 setInterval(function(){
   if (!started) return;
   var now = Date.now();
+  /* ABSZOLÚT HATÁR: szóló kamera dwell+6 mp után mindenképp vált, akkor is,
+     ha online/mozog, fagyott, vagy a következő lassan tölt. Előbb rendes
+     advance, 3 mp várakozás után erőltetett csere a következő rétegre akkor
+     is, ha mozgása még nem bizonyított. Kézi tartás (hold) kivétel. */
+  if (!hold && switchAt && now - switchAt > (DWELL_SEC + 6) * 1000){
+    if (leavingLayer === back && now - leavingSince > 2000){ leavingLayer = null; leavingSince = 0; }
+    if (!pendingSwitch) requestAdvance();
+    else if (back.camIdx >= 0 && back.camIdx !== currentIdx && now - pendingSince > 3000) swapToNext(true);
+    else if (back.camIdx < 0 || back.camIdx === currentIdx) requestAdvance();
+    if (!pendingSwitch) return;
+  }
   /* képfagyás-figyelő: ha a kép nem halad, előbb élő élre ugrunk,
      majd újraindítjuk a kamerát, végül továbbhaladunk a következőre */
   if (front.ready && front.camIdx >= 0){
@@ -860,16 +871,17 @@ setInterval(function(){
     }
   }
   if (!front.ready && now - front.since > CONNECT_TIMEOUT_MS){ onFail(front); return; }
-  if (back.loaded && back.camIdx >= 0 && !back.ready && now - back.since > (pendingSwitch ? 8000 : CONNECT_TIMEOUT_MS) && now - switchAt > 1400){ onFail(back); return; }
+  if (back.loaded && back.camIdx >= 0 && !back.ready && now - back.since > (pendingSwitch ? 12000 : CONNECT_TIMEOUT_MS) && now - switchAt > 1400 && now - switchAt < (DWELL_SEC + 3) * 1000){ onFail(back); return; }
   /* kész, de nem mozgó következő kép sem tarthatja vissza a váltást */
   if (pendingSwitch && back.ready && back.camIdx >= 0 && backProgAt && now - backProgAt > 3000 && back.video.currentTime <= backProgTime + 0.04){ onFail(back); return; }
   if (pendingSwitch){
     fixNextEligibility();
+    if (leavingLayer === back && now - leavingSince > 2000){ leavingLayer = null; leavingSince = 0; if (back.camIdx === currentIdx){ nextIdx = idxAfter(currentIdx); back.camIdx = nextIdx; back.loaded = false; } }
     if (!back.loaded && back.camIdx >= 0 && leavingLayer !== back){ startLayer(back, back.camIdx, true); watchBackProgress(); }
     maybeSwap();
     if (!pendingSwitch) return;
     if (!pendingSince) pendingSince = now;
-    if (now - pendingSince > 4000 && back.camIdx >= 0 && leavingLayer !== back){
+    if (now - pendingSince > 9000 && back.camIdx >= 0 && leavingLayer !== back && back.video.readyState < 2 && now - switchAt < (DWELL_SEC + 3) * 1000){
       pendingSince = now;
       var repl = idxAfter(back.camIdx); if (repl === currentIdx) repl = idxAfter(repl);
       nextIdx = repl; startLayer(back, repl, true); watchBackProgress();
@@ -877,17 +889,16 @@ setInterval(function(){
     return;
   }
   pendingSince = 0;
-  if (!front.ready) return;
   if (hold){ switchAt = now - Math.min(DWELL_SEC, (now - switchAt) / 1000) * 1000; return; }
-  /* abszolút határ: szóló kamera nem ragadhat be adásban (elveszett időzítő ellen) */
-  if (now - switchAt > (DWELL_SEC + 8) * 1000){ requestAdvance(); return; }
-  fixNextEligibility();
   var elapsedSec = (now - switchAt) / 1000;
-  /* hálózati előmelegítés decode nélkül már 8 mp-pel váltás előtt,
-     egészséges puffer esetén; dekódolás az utolsó 5 (gyenge) / 6 mp-ben, hogy lassú kamera is kész legyen */
-  if (back.camIdx >= 0 && elapsedSec >= DWELL_SEC - 8) warmNext(back.camIdx, false);
-  if (!back.loaded && back.camIdx >= 0 && elapsedSec >= DWELL_SEC - (WEAK ? 5 : 6)) startLayer(back, back.camIdx, !WEAK);
-  if (elapsedSec >= DWELL_SEC) requestAdvance();
+  /* dwell letelt: váltunk akkor is, ha a front ready jelzése elveszett */
+  if (elapsedSec >= DWELL_SEC){ requestAdvance(); return; }
+  fixNextEligibility();
+  /* előmelegítés 13 mp-pel váltás előtt; következő réteg gyengén már
+     dwell-12 mp-kor indul és első képnél parkol (stopLoad), hogy lassú
+     manifest is kész legyen váltásra; erősen dwell-6 mp */
+  if (back.camIdx >= 0 && elapsedSec >= DWELL_SEC - 13) warmNext(back.camIdx, false);
+  if (!back.loaded && back.camIdx >= 0 && elapsedSec >= DWELL_SEC - (WEAK ? 12 : 6) && !(WEAK && front.ready && frontBufferAhead() < 2 && elapsedSec < DWELL_SEC - 5)) startLayer(back, back.camIdx, !WEAK);
 }, WEAK ? 1000 : 500);
 
 /* ---------- helyszín, óra, időjárás ---------- */

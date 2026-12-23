@@ -164,3 +164,10 @@ Commit 2026-12-21: broadcast overlay (profi lower-third + ÉLŐ badge, töltők�
 - DWELL_SEC 20->15 web, DWELL 20000->15000 APK; előmelegítés 12->8 mp-pel váltás előtt, dekódolás utolsó 5 (gyenge)/6 mp.
 - APK 0.2.6 (versionCode 17) R2-n a web APK-letöltése gomb mögött (?v=0.2.6), aláíró tanúsítvány azonos a 0.2.5-tel.
 - Backup: backup-2026-12-23-dwell15-elott/
+
+## 2026-12-23 beragadó kamera javítás (APK 0.2.7)
+- Róbert jelezte: párszor beragadnak a kamerák, online maradva nem váltanak tovább.
+- Ok (web): következő kamera gyengén csak dwell-5 mp-kor indult, pendingben 4 mp-enként lecserélődött, így lassú manifest soha nem készült el, a front adásban maradt; dwell-váltás front.ready hiányán is elakadhatott.
+- Web: következő réteg gyengén dwell-12 mp-kor indul és első képnél parkol (stopLoad), előmelegítés dwell-13; pending csere-türelem 4->9 mp, back timeout pendingben 8->12 mp; ABSZOLÚT HATÁR dwell+6 mp: rendes advance, 3 mp után erőltetett csere akkor is, ha a következő mozgása nem bizonyított (kézi hold kivétel); elveszett leaving-időzítő pótlása.
+- APK 0.2.7 (versionCode 18): hardWatchdog freezeTimerből és tickből is; beragadt váltás 10 mp után erőltetett következő szünetben is; adásban lévő kamera DWELL+6 mp után mindenképp vált (online/mozgó is); elveszett dwell-időzítő újraütemez; váltás időtúllépés 12->9 mp; pillanatkép 4 mp után mindenképp eltűnik.
+- Patch: patch-beragadas.py · Teszt: test-beragadas.js (statikus + headless fault-injection: pending lassú következő, online front, elveszett ready) · Backup: backup-2026-12-23-beragadas-elott/
