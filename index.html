@@ -244,7 +244,7 @@ header{left:auto;right:4.4vw;top:4.6vh;text-align:right;opacity:.9}
 .eloRow{justify-content:flex-end;border-top:0;margin-top:1px;padding-top:0}
 .elo{background:none;padding:0;font-size:clamp(9px,.95vw,13px);letter-spacing:.22em;color:#ff8f8f;text-shadow:0 1px 4px rgba(0,0,0,.75)}
 .elo i{background:#e8232a;width:.62em;height:.62em}
-#placeCard,#skyPlace,#skyMain,#skyDate,#infoFact{display:none!important}
+#placeCard,#skyPlace,#skyMain,#skyDate{display:none!important}
 #infoCard{left:4.4vw;right:auto;bottom:5.2vh;width:min(620px,56vw);background:none;border:0;border-radius:0;padding:0;text-shadow:0 1px 6px rgba(0,0,0,.8),0 0 22px rgba(0,0,0,.35)}
 #infoCard::before{content:"";display:block;width:54px;height:5px;border-radius:3px;background:#f2b63c;margin-bottom:14px}
 #infoTitle{font-size:clamp(26px,3.1vw,46px);font-weight:800;letter-spacing:0;text-transform:none;color:#fff;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -277,6 +277,14 @@ header{left:auto;right:4.4vw;top:4.6vh;text-align:right;opacity:.9}
  #weatherInfo .wItem{font-size:12.5px}
  #radioChip{bottom:64px}
 }
+/* 0.3.1: logófelirat diszkréten kiírva, leírás kompakt két sorban */
+header{opacity:.94;max-width:46vw}
+.logoLine{font-size:clamp(14px,1.65vw,23px);white-space:nowrap}
+.logoMark{width:2.35em}
+.logoText{white-space:nowrap;opacity:.96}
+#infoCard{width:min(560px,50vw)}
+#infoFact{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(12px,1.12vw,15.5px);line-height:1.38;color:rgba(255,255,255,.92);margin-top:5px;max-width:34em}
+@media (max-width:640px){#infoCard{width:88vw}#infoFact{font-size:12.5px;max-width:30em}.logoLine{font-size:14px}}
 @media (max-height:620px){
  #infoCard{bottom:64px}#skyCluster{bottom:64px}
  #weatherInfo{bottom:calc(64px + 104px)}
@@ -301,7 +309,7 @@ header{left:auto;right:4.4vw;top:4.6vh;text-align:right;opacity:.9}
 
   <div id="updateNotice" aria-live="polite"><div class="uTitle">Panoráma TV · Frissítés</div><div class="uMain"></div><div class="uSub"></div></div>
   <section id="placeCard" aria-live="polite"><span id="placeName">Budapest</span><span id="placeSub"></span><span id="placeTime">--:--:--</span></section>
-  <div id="infoCard"><div id="infoTitle">A helyszínről</div><div id="infoMeta"></div><div id="lowerLine"></div><div id="infoFact"></div></div>
+  <div id="infoCard"><div id="infoTitle">A helyszínről</div><div id="infoMeta"></div><div id="infoFact"></div><div id="lowerLine"></div></div>
   <div id="skyCluster" aria-live="off">
     <div id="skyPlace"></div>
     <div id="skyMain"><div id="skyClock">--:--</div><div id="skyWx"><div id="skyIcon">☁</div><div id="skyTemp">—°</div><div id="skyCond"></div></div></div>
@@ -316,7 +324,7 @@ header{left:auto;right:4.4vw;top:4.6vh;text-align:right;opacity:.9}
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Élő kamerák a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — reklám- és beszédmentes élő rádiókkal.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.0" download="panorama-tv-0.3.0.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.1" download="panorama-tv-0.3.1.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · 5006 kamera · 12 élő rádió, csak zene: 🇨🇭 Radio Swiss + 🇫🇷 FIP tematikus adók</div>
   </div>
 
@@ -341,7 +349,7 @@ header{left:auto;right:4.4vw;top:4.6vh;text-align:right;opacity:.9}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.0" download="panorama-tv-0.3.0.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.1" download="panorama-tv-0.3.1.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" aria-label="Teljes képernyő">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -1014,7 +1022,8 @@ setInterval(function(){
   if (!hold && switchAt && now - switchAt > (DWELL_SEC + 6) * 1000){
     if (leavingLayer === back && now - leavingSince > 2000){ leavingLayer = null; leavingSince = 0; }
     if (!pendingSwitch) requestAdvance();
-    else if (back.camIdx >= 0 && back.camIdx !== currentIdx && now - pendingSince > 3000) swapToNext(true);
+    else if (back.camIdx >= 0 && back.camIdx !== currentIdx && now - pendingSince > 3000 && back.video.readyState >= 2) swapToNext(true);
+    else if (back.camIdx >= 0 && back.camIdx !== currentIdx && now - pendingSince > 3000){ var replA = idxAfter(back.camIdx); if (replA === currentIdx) replA = idxAfter(replA); nextIdx = replA; pendingSince = now; startLayer(back, replA, true); watchBackProgress(); }
     else if (back.camIdx < 0 || back.camIdx === currentIdx) requestAdvance();
     if (!pendingSwitch) return;
   }
@@ -1041,7 +1050,7 @@ setInterval(function(){
     }
   }
   if (!front.ready && now - front.since > CONNECT_TIMEOUT_MS){ onFail(front); return; }
-  if (back.loaded && back.camIdx >= 0 && !back.ready && now - back.since > (pendingSwitch ? 12000 : CONNECT_TIMEOUT_MS) && now - switchAt > 1400 && now - switchAt < (DWELL_SEC + 3) * 1000){ onFail(back); return; }
+  if (back.loaded && back.camIdx >= 0 && !back.ready && now - back.since > (pendingSwitch ? 6000 : CONNECT_TIMEOUT_MS) && now - switchAt > 1400 && now - switchAt < (DWELL_SEC + 3) * 1000){ onFail(back); return; }
   /* kész, de nem mozgó következő kép sem tarthatja vissza a váltást */
   if (pendingSwitch && back.ready && back.camIdx >= 0 && backProgAt && now - backProgAt > 3000 && back.video.currentTime <= backProgTime + 0.04){ onFail(back); return; }
   if (pendingSwitch){
@@ -1051,7 +1060,7 @@ setInterval(function(){
     maybeSwap();
     if (!pendingSwitch) return;
     if (!pendingSince) pendingSince = now;
-    if (now - pendingSince > 9000 && back.camIdx >= 0 && leavingLayer !== back && back.video.readyState < 2 && now - switchAt < (DWELL_SEC + 3) * 1000){
+    if (now - pendingSince > 4000 && back.camIdx >= 0 && leavingLayer !== back && back.video.readyState < 2 && now - switchAt < (DWELL_SEC + 3) * 1000){
       pendingSince = now;
       var repl = idxAfter(back.camIdx); if (repl === currentIdx) repl = idxAfter(repl);
       nextIdx = repl; startLayer(back, repl, true); watchBackProgress();
@@ -1112,6 +1121,16 @@ function wmo(code, isDay){
 }
 var DIRS = ["É","ÉK","K","DK","D","DNy","Ny","ÉNy"];
 var lastPlaceIdx = -1;
+function shortFact(t){
+  t = String(t || "").replace(/\s+/g, " ").trim();
+  if (t.length <= 115) return t;
+  var cut = t.slice(0, 115), m = cut.match(/^.*[.!?](?=\s|$)/);
+  if (m && m[0].length >= 60) return m[0];
+  var i = Math.max(cut.lastIndexOf("; "), cut.lastIndexOf(", "), cut.lastIndexOf(" – "), cut.lastIndexOf(" - "));
+  if (i >= 70) return cut.slice(0, i) + ".";
+  i = cut.lastIndexOf(" ");
+  return cut.slice(0, i > 0 ? i : 115) + "…";
+}
 function renderPlace(){
   var cam = CAMS[currentIdx];
   if (currentIdx === lastPlaceIdx){ tickClock(); return; }
@@ -1120,7 +1139,7 @@ function renderPlace(){
   $("skyPlace").textContent = cam.name + " · " + cam.country;
   $("placeSub").innerHTML = '<span class="sub">' + esc(cam.sub) + " · </span>" + esc(cam.country);
   $("infoTitle").textContent = cam.name;
-  $("infoFact").textContent = cam.fact || (cam.name + " " + cam.country + " egyik panoráma-helyszíne; a kamera " + cam.sub.toLowerCase() + " mutatja.");
+   $("infoFact").textContent = shortFact(cam.fact || (cam.name + " " + cam.country + " egyik panoráma-helyszíne; a kamera " + cam.sub.toLowerCase() + " mutatja."));
   $("infoMeta").textContent = [cam.sub, cam.country].filter(Boolean).join(" · ");
   renderWeather(); tickClock(); fetchWeather(false, [CAMS[currentIdx], CAMS[nextIdx]]);
 }
