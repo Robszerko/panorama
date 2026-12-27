@@ -204,6 +204,33 @@ header{text-shadow:0 1px 6px rgba(0,0,0,.85)}
 
 /* napszak-csík: színátmenet a hely napkeltéje/napnyugtája szerint, tűpontos jelölő */
 #sunMark{top:-4px;width:2px;height:13px;border-radius:1px;background:#fff;border:0;box-shadow:0 0 6px rgba(255,255,255,.95);transform:translateX(-1px)}
+/* Róbert 2026-12-27: grafika jóval kisebb, napszak-jelölő fehér és jól látható */
+#skyCluster{width:min(232px,34vw);padding:9px 13px 8px;border-radius:13px}
+#skyClock{font-size:clamp(26px,3.4vw,38px)}
+#skyTemp{font-size:clamp(17px,2vw,24px)}
+#skyIcon{font-size:clamp(15px,1.6vw,20px)}
+#skyPlace{font-size:9.5px}#skyDate{font-size:10.5px}#skyCond{font-size:10px}
+#sunBar{height:5px;margin-top:8px}
+#sunMark{top:-6px;width:3px;height:17px;border-radius:2px;background:#fff;border:0;box-shadow:0 0 0 1px rgba(10,18,28,.85),0 0 8px rgba(255,255,255,1);transform:translateX(-1.5px)}
+#sunMark::after{content:"";position:absolute;left:50%;top:-7px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(10,18,28,.85),0 0 8px rgba(255,255,255,1);transform:translateX(-50%)}
+#sunLabels{font-size:9px}#sunLeft{font-size:10px}
+#infoCard{width:min(372px,44vw);padding:9px 13px 6px;border-radius:13px 13px 0 0}
+#infoTitle{font-size:clamp(15px,1.7vw,20px)}
+#infoMeta{font-size:11px}#infoFact{font-size:11.5px;margin-top:5px}
+#weatherInfo{width:min(372px,44vw);padding:6px 13px 8px;border-radius:0 0 13px 13px;gap:4px 16px}
+#weatherInfo .wItem{font-size:9.5px}
+#weatherInfo .wItem span{font-size:12.5px}
+#radioChip{padding:6px 11px;border-radius:11px;max-width:min(240px,40vw)}
+#radioChip .rcName{font-size:13.5px}#radioChip .rcSub{font-size:10px}
+.logoText{font-size:11px}
+@media (max-width:640px){
+ #skyCluster{width:min(196px,54vw);padding:7px 10px 6px}
+ #skyClock{font-size:26px}#skyTemp{font-size:18px}#skyIcon{font-size:15px}
+ #infoCard{width:min(300px,78vw);padding:7px 10px 5px}
+ #infoTitle{font-size:15px}#infoFact{font-size:10.5px}
+ #weatherInfo{width:min(300px,78vw);padding:5px 10px 6px}
+ #radioChip .rcName{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -238,7 +265,7 @@ header{text-shadow:0 1px 6px rgba(0,0,0,.85)}
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Élő kamerák a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — reklám- és beszédmentes élő rádiókkal.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.8" download="panorama-tv-0.2.8.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.9" download="panorama-tv-0.2.9.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · 5006 kamera · 12 élő rádió, csak zene: 🇨🇭 Radio Swiss + 🇫🇷 FIP tematikus adók</div>
   </div>
 
@@ -263,7 +290,7 @@ header{text-shadow:0 1px 6px rgba(0,0,0,.85)}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.8" download="panorama-tv-0.2.8.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.2.9" download="panorama-tv-0.2.9.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" aria-label="Teljes képernyő">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -1170,10 +1197,13 @@ function updateSky(force){
        legvilágosabb, napnyugta felé egyre sötétebb, éjjel ismét sötét */
     var pc=function(m){return Math.max(0,Math.min(100,m/1440*100)).toFixed(2)+"%";};
     var mid=(rise+set)/2;
-    $("sunBar").style.background="linear-gradient(to right,#101c2c 0%,#101c2c "+pc(rise-75)+
-      ",#3a4a63 "+pc(rise-30)+",#c98a4b "+pc(rise)+",#f2d492 "+pc(rise+90)+
-      ",#fdf3d0 "+pc(mid)+",#f2d492 "+pc(set-90)+",#c97a4b "+pc(set)+
-      ",#3a4a63 "+pc(set+30)+",#101c2c "+pc(set+75)+",#101c2c 100%)";
+    /* realisztikus napszak: éjjel sötétkék/fekete, hajnal narancs,
+       dél világos, napnyugta narancs/vörös, utána fokozatosan sötét */
+    $("sunBar").style.background="linear-gradient(to right,#070f1a 0%,#0a1420 "+pc(rise-90)+
+      ",#2c3e5e "+pc(rise-45)+",#8a5a6e "+pc(rise-15)+",#e07b39 "+pc(rise)+
+      ",#f6c177 "+pc(rise+45)+",#f6d98b "+pc(rise+120)+",#fff6d8 "+pc(mid)+
+      ",#f2c979 "+pc(set-120)+",#eda15c "+pc(set-45)+",#d95f33 "+pc(set)+
+      ",#7a4460 "+pc(set+20)+",#2c3350 "+pc(set+50)+",#0a1420 "+pc(set+90)+",#070f1a 100%)";
   }
   if (rise !== null && set !== null && rise !== set){
     $("sunRise").textContent = "☀↑ " + hhmm(w.sunrise);
