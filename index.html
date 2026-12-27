@@ -290,6 +290,50 @@ header{opacity:.94;max-width:46vw}
  #weatherInfo{bottom:calc(64px + 104px)}
  #infoTitle{font-size:clamp(22px,2.6vw,34px)}
 }
+
+/* --- 2. koncepció: Mozi-sáv (0.3.2) --- */
+:root{--barH:96px}
+header{left:3.2vw;right:auto;top:3.2vh;text-align:left;opacity:.92;max-width:60vw}
+.logoRow{align-items:flex-start}
+.logoLine{font-size:clamp(13px,1.35vw,19px);gap:.5em}
+.logoMark{width:2.2em}
+.elo{font-size:.72em;margin-left:.35em}
+.shade.bottom{height:26vh}
+#bottomStack{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none}
+#infoCard{position:static;left:auto;bottom:auto;width:min(620px,58vw);margin:0 0 10px 3.2vw;background:none;border:0;padding:0}
+#infoCard::before{display:none}
+#infoTitle{font-size:clamp(21px,2.3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+#infoMeta{font-size:clamp(12px,1.15vw,16px);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+#cinemaBar{display:flex;gap:3vw;align-items:flex-start;background:rgba(5,12,22,.78);border-top:2px solid #f2b63c;padding:12px 3.2vw calc(12px + env(safe-area-inset-bottom));text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#descWrap{flex:1 1 auto;min-width:0}
+#infoFact{display:block;-webkit-line-clamp:none;overflow:visible;font-size:15px;line-height:1.42;color:rgba(255,255,255,.95);margin:0;max-width:none;overflow-wrap:break-word}
+#barRight{flex:0 0 min(430px,38vw);text-align:right;font-variant-numeric:tabular-nums}
+#barWx{font-size:clamp(11.5px,1.12vw,15.5px);line-height:1.45;color:#fff;white-space:normal}
+#lowerLine{display:inline;font-size:1em;margin:0;white-space:normal}
+#weatherInfo{position:static;display:inline;width:auto;background:none;border:0;padding:0;text-align:right}
+#weatherInfo .wItem{display:inline;font-size:1em;color:rgba(255,255,255,.94);white-space:nowrap}
+#weatherInfo .wItem::before{content:" · "}
+#weatherInfo .wItem b{font-weight:400;color:rgba(255,255,255,.94)}
+#weatherInfo .wItem span{font-size:1em;font-weight:400}
+#skyCluster{position:static;width:auto;background:none;border:0;padding:0;text-align:right}
+#sunBar{height:6px;margin-top:20px}
+#sunLabels{height:16px;font-size:clamp(10px,.95vw,13px);margin-top:6px}
+#sunLeft{font-size:clamp(10.5px,1vw,13.5px);margin-top:1px}
+#radioChip{bottom:calc(var(--barH) + 12px)}
+#controls{bottom:calc(var(--barH) + 10px)}
+#listPanel{bottom:calc(var(--barH) + 64px)}
+.no-gfx #bottomStack{display:none}
+@media (max-width:640px){
+ header{left:4vw;top:2.6vh}
+ #infoCard{margin-left:4vw;width:92vw}
+ #infoTitle{font-size:21px}#infoMeta{font-size:12.5px}
+ #cinemaBar{flex-direction:column;gap:8px;padding:10px 4vw calc(10px + env(safe-area-inset-bottom))}
+ #barRight{flex:none;width:100%}
+ #barWx{font-size:11.5px}
+ #sunBar{margin-top:17px}
+ #radioChip{bottom:calc(var(--barH) + 10px)}
+}
+@media (max-height:620px){#infoTitle{font-size:clamp(19px,2vw,27px)}#cinemaBar{padding-top:9px;padding-bottom:9px}}
 </style>
 </head>
 <body>
@@ -301,30 +345,36 @@ header{opacity:.94;max-width:46vw}
 
   <header>
     <div class="logoRow"><div>
-        <div class="logoLine"><svg class="logoMark" viewBox="0 0 104 42" aria-hidden="true"><path d="M8 38 A44 44 0 0 1 96 38" fill="none" stroke="#f2b63c" stroke-width="6" stroke-linecap="round"/><circle cx="52" cy="18" r="8" fill="#f2b63c"/><line x1="0" y1="40" x2="104" y2="40" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><div class="logoText">PANORÁMA <b>TV</b></div></div>
-        <div class="eloRow"><span class="elo"><i></i>ÉLŐ</span></div>
+        <div class="logoLine"><svg class="logoMark" viewBox="0 0 104 42" aria-hidden="true"><path d="M8 38 A44 44 0 0 1 96 38" fill="none" stroke="#f2b63c" stroke-width="6" stroke-linecap="round"/><circle cx="52" cy="18" r="8" fill="#f2b63c"/><line x1="0" y1="40" x2="104" y2="40" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><div class="logoText">PANORÁMA <b>TV</b></div><span class="elo"><i></i>ÉLŐ</span></div>
       </div>
     </div>
   </header>
 
   <div id="updateNotice" aria-live="polite"><div class="uTitle">Panoráma TV · Frissítés</div><div class="uMain"></div><div class="uSub"></div></div>
   <section id="placeCard" aria-live="polite"><span id="placeName">Budapest</span><span id="placeSub"></span><span id="placeTime">--:--:--</span></section>
-  <div id="infoCard"><div id="infoTitle">A helyszínről</div><div id="infoMeta"></div><div id="infoFact"></div><div id="lowerLine"></div></div>
-  <div id="skyCluster" aria-live="off">
-    <div id="skyPlace"></div>
-    <div id="skyMain"><div id="skyClock">--:--</div><div id="skyWx"><div id="skyIcon">☁</div><div id="skyTemp">—°</div><div id="skyCond"></div></div></div>
-    <div id="skyDate"></div>
-    <div id="sunBar"><div id="sunMark"></div></div>
-    <div id="sunLabels"><span id="sunRise">☀↑ —</span><span id="sunSet">☀↓ —</span></div>
-    <div id="sunLeft"></div>
+  <div id="bottomStack">
+    <div id="infoCard"><div id="infoTitle">A helyszínről</div><div id="infoMeta"></div></div>
+    <div id="cinemaBar">
+      <div id="descWrap"><div id="infoFact"></div></div>
+      <div id="barRight">
+        <div id="barWx"><span id="lowerLine"></span><aside id="weatherInfo" aria-label="Időjárás részletei"><span id="wText">Időjárás betöltése…</span></aside></div>
+        <div id="skyCluster" aria-live="off">
+          <div id="skyPlace"></div>
+          <div id="skyMain"><div id="skyClock">--:--</div><div id="skyWx"><div id="skyIcon">☁</div><div id="skyTemp">—°</div><div id="skyCond"></div></div></div>
+          <div id="skyDate"></div>
+          <div id="sunBar"><div id="sunMark"></div></div>
+          <div id="sunLabels"><span id="sunRise">☀↑ —</span><span id="sunSet">☀↓ —</span></div>
+          <div id="sunLeft"></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <aside id="weatherInfo" aria-label="Időjárás részletei"><span id="wText">Időjárás betöltése…</span></aside>
 
   <div id="startScreen"><h1>PANORÁMA <b>TV</b></h1>
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Élő kamerák a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — reklám- és beszédmentes élő rádiókkal.</p>
     <button id="startBtn" type="button" autofocus>▶&nbsp; Adás indítása</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.1" download="panorama-tv-0.3.1.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.2" download="panorama-tv-0.3.2.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · 5006 kamera · 12 élő rádió, csak zene: 🇨🇭 Radio Swiss + 🇫🇷 FIP tematikus adók</div>
   </div>
 
@@ -349,7 +399,7 @@ header{opacity:.94;max-width:46vw}
       <span class="sep"></span>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.1" download="panorama-tv-0.3.1.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.2" download="panorama-tv-0.3.2.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" aria-label="Teljes képernyő">⛶</button>
     </div>
     <div id="nowPlaying"></div>
@@ -1131,6 +1181,15 @@ function shortFact(t){
   i = cut.lastIndexOf(" ");
   return cut.slice(0, i > 0 ? i : 115) + "…";
 }
+function fitFact(){
+  var el=$("infoFact"), len=(el.textContent||"").length, w=window.innerWidth;
+  var base=w<640?12:(w<1100?13:15);
+  var size=len>280?base-2.5:len>220?base-2:len>170?base-1.2:len>120?base-.5:base;
+  el.style.fontSize=Math.max(10.5,size)+"px";
+  requestAnimationFrame(function(){ var b=$("cinemaBar");
+    if(b)document.documentElement.style.setProperty("--barH",b.offsetHeight+"px"); });
+}
+window.addEventListener("resize",fitFact);
 function renderPlace(){
   var cam = CAMS[currentIdx];
   if (currentIdx === lastPlaceIdx){ tickClock(); return; }
@@ -1139,7 +1198,7 @@ function renderPlace(){
   $("skyPlace").textContent = cam.name + " · " + cam.country;
   $("placeSub").innerHTML = '<span class="sub">' + esc(cam.sub) + " · </span>" + esc(cam.country);
   $("infoTitle").textContent = cam.name;
-   $("infoFact").textContent = shortFact(cam.fact || (cam.name + " " + cam.country + " egyik panoráma-helyszíne; a kamera " + cam.sub.toLowerCase() + " mutatja."));
+   $("infoFact").textContent = (cam.fact || (cam.name + " " + cam.country + " egyik panoráma-helyszíne; a kamera " + cam.sub.toLowerCase() + " mutatja.")); fitFact();
   $("infoMeta").textContent = [cam.sub, cam.country].filter(Boolean).join(" · ");
   renderWeather(); tickClock(); fetchWeather(false, [CAMS[currentIdx], CAMS[nextIdx]]);
 }
@@ -1258,10 +1317,6 @@ function updateSky(force){
   if (lw && lw.temperature !== null && lw.temperature !== undefined){
     var lc = wmo(lw.weatherCode, isDayAt(cam, lw));
     lparts.push(lc[0] + " " + fmt(lw.temperature, 0) + "° " + lc[1].toLowerCase());
-  }
-  if (rise !== null && set !== null && rise !== set){
-    var isDayNow = set > rise ? (nowMin >= rise && nowMin < set) : (nowMin >= rise || nowMin < set);
-    lparts.push(isDayNow ? "napnyugta " + hhmm(w.sunset) : "napkelte " + hhmm(w.sunrise));
   }
   $("lowerLine").textContent = lparts.join("  ·  ");
   $("skyDate").textContent = fmtDate(cam.tz);
