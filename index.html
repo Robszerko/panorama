@@ -47,11 +47,11 @@ header{position:absolute;right:3.2vw;top:3.4vh;z-index:5;padding:0;text-align:ri
 #controlBar button.on{color:#c9a45c}
 .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
 #volume{width:54px;accent-color:#c9a45c}
-#listPanel{position:absolute;right:3.2vw;bottom:calc(3.4vh + 68px);z-index:7;width:340px;max-width:92vw;max-height:84dvh;display:flex;flex-direction:column;background:rgba(0,0,0,.84);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
+#listPanel{position:absolute;right:3.2vw;top:3.4vh;bottom:calc(3.4vh + 68px);z-index:7;width:340px;max-width:92vw;max-height:calc(100dvh - 6.8vh - 68px);display:flex;flex-direction:column;background:rgba(0,0,0,.84);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
 .filterRow{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px 1px}.filterRow button{background:rgba(255,255,255,.1);color:#f4f1ea;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;font-size:10.5px;cursor:pointer}.filterRow button.on{background:#c9a45c;color:#171207;font-weight:800}.filterRow button:focus{background:#fff;color:#171207;font-weight:800;outline:3px solid #c9a45c;outline-offset:1px}.filterRow button.on:focus{background:#e8c37a;color:#171207;outline:3px solid #fff}.filterLabel{width:100%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c}.filterSave{display:flex;align-items:center;gap:8px;padding:8px 10px 4px}.filterSave span{flex:1;font-size:12px;font-weight:800;color:#fff}.filterSave button{background:#c9a45c;color:#171207;border:0;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer}.filterSave button:focus{background:#fff;color:#171207;outline:3px solid #c9a45c;outline-offset:2px}#listSearch:focus{background:rgba(255,255,255,.12);outline:3px solid #c9a45c;outline-offset:-3px}#listPager button:focus{background:#c9a45c;color:#171207;outline:3px solid #fff;outline-offset:1px}#remoteHint{padding:6px 12px 0;font-size:11px;color:rgba(232,195,122,.95);font-weight:700}.filterSave button.dirty{box-shadow:0 0 0 2px #fff inset}
 #listSearch{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;padding:12px 15px;font-size:14px}
 #listSearch::placeholder{color:rgba(255,255,255,.45)}
-#listItems{overflow-y:auto;overflow-x:hidden;padding:7px;flex:1;min-height:120px;scrollbar-width:thin}
+#listItems{overflow-y:auto;overflow-x:hidden;padding:7px;flex:1;min-height:0;scrollbar-width:thin}
 .region{padding:11px 11px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c}
 .camItem{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;color:#f4f1ea;text-align:left;border-radius:11px;padding:8px 11px;cursor:pointer}
 .camItem:hover{background:rgba(255,255,255,.1)}.camItem:focus{outline:3px solid #fff;outline-offset:-3px;background:rgba(201,164,92,.42);color:#fff}.camItem:focus .nm span{color:rgba(255,255,255,.9)}
@@ -74,7 +74,7 @@ body.weak #updateNotice{transition:transform .35s linear,opacity .35s linear;box
   .logoText{font-size:9px}.tagline,#volume{display:none}
   header{right:5vw;top:3.6vh}
   #startScreen h1{font-size:34px}#startScreen{padding-bottom:104px}
-  #controls{right:10px;bottom:10px}#listPanel{bottom:64px;right:10px}
+  #controls{right:10px;bottom:10px}#listPanel{top:10px;bottom:64px;right:10px;max-height:calc(100dvh - 74px)}
   #controlBar button{min-width:28px;height:28px;font-size:12px;padding:0 3px}
   #controlBar .apkLink{min-width:28px;height:28px;padding:0 5px;font-size:10px}
 }
@@ -119,7 +119,7 @@ header{left:auto;right:var(--safeX);top:4.2vh;text-align:right;opacity:.93;max-w
 #descCard.show{opacity:1}
 #infoFact{font-size:15px;line-height:1.45;color:#fff;overflow-wrap:break-word;hyphens:auto}
 #clockBlock{position:absolute;right:var(--safeX);bottom:var(--safeB);z-index:5;width:clamp(300px,21.5vw,412px);text-align:left;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.85);contain:layout paint;overflow:visible}
-#clockLine{display:flex;align-items:baseline;justify-content:flex-start;gap:.36em;font-size:clamp(18px,1.45vw,28px);font-weight:800;line-height:1.1;color:#fff;white-space:nowrap}
+#clockLine{display:flex;align-items:baseline;justify-content:center;text-align:center;gap:.36em;font-size:clamp(18px,1.45vw,28px);font-weight:800;line-height:1.1;color:#fff;white-space:nowrap}
 #clockLine>*{flex:none}
 #skyDesc{font-size:.80em;font-weight:700;color:rgba(255,255,255,.96)}
 #clockLine .clockSep{font-weight:400;opacity:.85}
