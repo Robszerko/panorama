@@ -158,6 +158,21 @@ body.weak #descCard{transition:opacity .3s linear}
  #listPanel{bottom:calc(var(--safeB) + 156px)}
 }
 @media (prefers-reduced-motion:reduce){#descCard{transition:none}}
+
+/* --- Választó kártya görgetés + rögzített Mentés (2026-12-28, Róbert) ---
+   A teljes választó (rádió, kategória, minőség, szűrők, kereső, lista)
+   görgethető egérkerékkel és érintéssel; a Mentés sáv a kártya alján
+   rögzítve mindig látható és elérhető, görgetés után is. */
+#listPanel{overflow:hidden}
+#panelScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(201,164,92,.75) rgba(255,255,255,.08)}
+#panelScroll::-webkit-scrollbar{width:10px}
+#panelScroll::-webkit-scrollbar-thumb{background:rgba(201,164,92,.75);border-radius:999px}
+#panelScroll::-webkit-scrollbar-track{background:rgba(255,255,255,.08)}
+#panelScroll .filterRow,#panelScroll #remoteHint{flex:none}
+#listItems{flex:none;max-height:46dvh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:auto;scrollbar-width:thin}
+#panelSaveBar{flex:none;display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid rgba(201,164,92,.55);background:rgba(8,12,18,.97);border-radius:0 0 16px 16px;z-index:2}
+#panelSaveBar span{flex:1;min-width:0}
+#panelSaveBar button{flex:none;min-height:40px;padding:9px 22px;font-size:14px}
 </style>
 </head>
 <body>
@@ -191,10 +206,13 @@ body.weak #descCard{transition:opacity .3s linear}
     <div id="startNote">Kép és zene együtt indul · <span id="camCountStart">5006</span> kamera · 12 élő rádió, csak zene: 🇨🇭 Radio Swiss + 🇫🇷 FIP tematikus adók</div>
   </div>
 
-  <div id="listPanel" hidden><div id="remoteHint">Távirányító: nyilak · OK választ · Vissza zár</div>
-    <div class="filterRow" id="musicRow" aria-label="Zenecsatorna"></div><div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><div class="filterRow" id="wxRow" aria-label="Időjárás szűrő"></div><div class="filterSave"><span id="filterTotal" aria-live="polite"></span><button type="button" id="filterSaveBtn">💾 Mentés</button></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
+  <div id="listPanel" hidden>
+    <div id="panelScroll" tabindex="-1" aria-label="Választó görgethető része"><div id="remoteHint">Távirányító: nyilak · OK választ · Vissza zár · görgetés: egérkerék / érintés</div>
+    <div class="filterRow" id="musicRow" aria-label="Zenecsatorna"></div><div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><div class="filterRow" id="wxRow" aria-label="Időjárás szűrő"></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
     <div id="listItems"></div>
     <div id="listPager"><button type="button" id="pagePrev" aria-label="Előző oldal">‹</button><span id="pageInfo"></span><button type="button" id="pageNext" aria-label="Következő oldal">›</button></div><div id="listFooter"><span id="camCountFooter">5006</span> élő kamera, gyenge eszközön egyszerre egy kamera dekódol, a következő csak váltáskor indul. Zene: Kevin MacLeod (incompetech.com), CC BY 4.0 · Időjárás: Open-Meteo. Kameraforrások a helyszínek tulajdonosai, a leírásban feltüntetve.</div>
+    </div>
+    <div class="filterSave" id="panelSaveBar"><span id="filterTotal" aria-live="polite"></span><button type="button" id="filterSaveBtn">💾 Mentés</button></div>
   </div>
 
   <div id="radioChip" hidden><div class="rcName">♪ —</div><div class="rcSub">csak zene · reklám és szpot nélkül</div></div>
@@ -1644,7 +1662,7 @@ function spatialMove(root,dir){
     if(score<bestScore){bestScore=score;best=el;} });
   return best?focusEl(best):false;
 }
-function openListPanel(){ var p=$("listPanel"); p.hidden=false; fetchWx(); buildMusicRow(); buildFilterRows(); buildList();
+function openListPanel(){ var p=$("listPanel"); p.hidden=false; var ps=$("panelScroll"); if(ps)ps.scrollTop=0; fetchWx(); buildMusicRow(); buildFilterRows(); buildList();
   setTimeout(ensureSearchIndex, 60); /* kereső-index üresjáratban, első gépelés előtt */
   var first=p.querySelector(".filterRow button.on")||p.querySelector(".filterRow button");
   focusEl(first); }
