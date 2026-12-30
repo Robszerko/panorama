@@ -182,35 +182,21 @@ body.weak #descCard{transition:opacity .3s linear}
 @media (max-width:640px){#descCard{width:92vw;bottom:calc(var(--safeB) + 196px);padding:10px 14px}}
 @media (max-height:620px) and (min-width:641px){#descCard{width:min(1200px,92vw);bottom:calc(var(--safeB) + 88px)}}
 
-/* ===== MEGÚJÍTOTT ARCULAT (2026-12-30) ===== */
-.logoText b{color:#e8c37a}
-.eloRow{justify-content:flex-end}
-#logoClock{margin-top:4px;font-size:clamp(10px,.8vw,13px);font-weight:700;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.7)}
-#placeCard{position:absolute;right:var(--safeX);bottom:var(--safeB);z-index:5;width:min(470px,90vw);max-height:calc(100dvh - 120px);overflow:hidden;background:rgba(8,14,22,.62);border:1px solid rgba(255,255,255,.16);border-top:2px solid #c9a45c;border-radius:14px;padding:14px 18px 12px;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
-#placeCard.show{opacity:1;transform:none}
-#placeBlock{position:static;max-width:none;text-shadow:none}
-#infoTitle{white-space:normal;overflow:visible;font-size:clamp(20px,1.7vw,30px)}
-#infoMeta{white-space:normal;overflow:visible;color:#e8c37a;font-weight:700}
-#descCard{position:static;transform:none;width:auto;background:none;border:0;box-shadow:none;padding:8px 0 0;text-align:left;opacity:1}
-#infoFact{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.96);display:block;overflow:visible;white-space:normal;overflow-wrap:break-word}
-#clockBlock{position:static;width:auto;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.16);text-shadow:none}
-#clockLine{justify-content:flex-start;font-size:clamp(15px,1.15vw,20px)}
-/* régi időjárás: napszak-sáv napkelte/napnyugta értékekkel visszaállítva */
-.no-gfx #placeCard,.no-gfx #nyeBar{display:none!important}
-#controls{bottom:calc(var(--safeB) + 8px)}
-#listPanel{bottom:calc(var(--safeB) + 64px)}
+/* ===== EREDETI ARCULAT VISSZAÁLLÍTVA (2026-12-30, Róbert kérése) =====
+   Bal lent helység + ország állandóan, jobb lent régi időjárás
+   napszak-sávval, leírás alul középen teljes szöveggel váltáskor. */
+#placeCard{display:contents}
+#logoClock{display:none}
+.no-gfx #nyeBar{display:none!important}
 #controlBar{flex-wrap:wrap;justify-content:flex-end;border-radius:16px}
 #controlBar .grp{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c9a45c;padding:0 2px 0 8px}
 #controlBar button .lbl{font-size:10px;font-weight:700;margin-left:3px}
-body.weak #placeCard{transition:opacity .25s linear}
-@media (max-width:640px){#placeCard{width:min(330px,88vw);bottom:calc(var(--safeB) + 54px)}#controls{bottom:10px}}
 /* ===== SZILVESZTERI ARCULAT ===== */
 #nyeBar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;align-items:center;justify-content:center;gap:10px;padding:7px 16px;background:linear-gradient(to right,transparent,rgba(20,10,4,.72) 18%,rgba(20,10,4,.72) 82%,transparent);border-top:1px solid rgba(232,195,122,.75);color:#f6e3b8;font-size:clamp(12px,1vw,16px);font-weight:700;letter-spacing:.02em;text-align:center;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 body.nye #nyeBar{display:flex}
 body.nye .logoText{color:#f6e3b8}
 body.nye .logoText b{color:#f2b63c}
 body.nye .elo{background:linear-gradient(100deg,#c4002e,#e2001a)}
-body.nye #placeCard{border-top-color:#e2001a;background:rgba(22,10,8,.66)}
 body.nye #startScreen h1 b{color:#f2b63c}
 #btnNye.on{color:#f2b63c}
 </style>
@@ -1212,7 +1198,7 @@ function fitOverlayText(){
   fitDesc();
 }
 var descTimer = 0, descHideTimer = 0;
-function showDesc(){ fitDesc(); }
+function showDesc(){ fitDesc(); var c=$("descCard"); if(!c)return; c.classList.add("show"); clearTimeout(descTimer); descTimer=setTimeout(function(){ c.classList.remove("show"); },14000); }
 var placeCardTimer=0;
 function showPlaceCard(){
   var card=$("placeCard"); if(!card||!started)return;
