@@ -1780,19 +1780,19 @@ if(nyeTest){
   nyeOffset=(Date.parse(testEntry.midnight)-90000)-Date.now();
 }
 function nyeNow(){ return Date.now()+nyeOffset; }
-/* Éles próba 2026-12-30 13:22-13:25 Róbert kérésére: Waikīkī kapcsolás
-   pontosan úgy, ahogy szilveszterkor történne (előpuffer 13:21:20-tól,
-   kapcsolás 13:22:00-kor, helyszíni hanggal, visszaállás 13:25:00-kor). */
-var NYE_LIVE_TEST_END=Date.parse("2026-12-30T13:25:00+01:00");
+/* Éles próba 2026-12-30 13:32-13:35 Róbert kérésére: Waikīkī kapcsolás
+   pontosan úgy, ahogy szilveszterkor történne (előpuffer 13:31:20-tól,
+   kapcsolás 13:32:00-kor, helyszíni hanggal, visszaállás 13:35:00-kor). */
+var NYE_LIVE_TEST_END=Date.parse("2026-12-30T13:35:00+01:00");
 if(Date.now()<NYE_LIVE_TEST_END){
-  NYE_SCHEDULE.unshift({"midnight":"2026-12-30T13:23:00+01:00","liveUntil":"2026-12-30T13:25:00+01:00","place":"Waikīkī, Honolulu, Hawaii, USA (éles próba)","primary":"https://cams.portofcams.com/east-lewers-st/index.m3u8","backup":null,"primaryAudio":true,"backupAudio":true,"hangulat":false});
+  NYE_SCHEDULE.unshift({"midnight":"2026-12-30T13:33:00+01:00","liveUntil":"2026-12-30T13:35:00+01:00","place":"Waikīkī, Honolulu, Hawaii, USA (éles próba)","primary":"https://cams.portofcams.com/east-lewers-st/index.m3u8","backup":null,"primaryAudio":true,"backupAudio":true,"hangulat":false});
 }
 var nyeOverride=null; /* null=automatikus, true/false=kézi */
 function nyeActive(){
   if(nyeTest) return nyeOverride!==false;
   if(nyeOverride!==null) return nyeOverride;
   var n=nyeNow();
-  if(n>=Date.parse("2026-12-30T13:17:00+01:00")&&n<NYE_LIVE_TEST_END) return true;
+  if(n>=Date.parse("2026-12-30T13:27:00+01:00")&&n<NYE_LIVE_TEST_END) return true;
   return n>=NYE_START && n<NYE_END;
 }
 var nyeState="idle"; /* idle|prebuffer|live|failed */
