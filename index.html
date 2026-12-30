@@ -186,16 +186,16 @@ body.weak #descCard{transition:opacity .3s linear}
 .logoText b{color:#e8c37a}
 .eloRow{justify-content:flex-end}
 #logoClock{margin-top:4px;font-size:clamp(10px,.8vw,13px);font-weight:700;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.7)}
-#placeCard{position:absolute;right:var(--safeX);bottom:var(--safeB);z-index:5;width:min(380px,86vw);background:rgba(8,14,22,.62);border:1px solid rgba(255,255,255,.16);border-top:2px solid #c9a45c;border-radius:14px;padding:14px 18px 12px;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+#placeCard{position:absolute;right:var(--safeX);bottom:var(--safeB);z-index:5;width:min(470px,90vw);max-height:calc(100dvh - 120px);overflow:hidden;background:rgba(8,14,22,.62);border:1px solid rgba(255,255,255,.16);border-top:2px solid #c9a45c;border-radius:14px;padding:14px 18px 12px;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
 #placeCard.show{opacity:1;transform:none}
 #placeBlock{position:static;max-width:none;text-shadow:none}
 #infoTitle{white-space:normal;overflow:visible;font-size:clamp(20px,1.7vw,30px)}
 #infoMeta{white-space:normal;overflow:visible;color:#e8c37a;font-weight:700}
 #descCard{position:static;transform:none;width:auto;background:none;border:0;box-shadow:none;padding:8px 0 0;text-align:left;opacity:1}
-#infoFact{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.94);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#infoFact{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.96);display:block;overflow:visible;white-space:normal;overflow-wrap:break-word}
 #clockBlock{position:static;width:auto;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.16);text-shadow:none}
 #clockLine{justify-content:flex-start;font-size:clamp(15px,1.15vw,20px)}
-#sunBar,#sunLabels{display:none!important}
+/* régi időjárás: napszak-sáv napkelte/napnyugta értékekkel visszaállítva */
 .no-gfx #placeCard,.no-gfx #nyeBar{display:none!important}
 #controls{bottom:calc(var(--safeB) + 8px)}
 #listPanel{bottom:calc(var(--safeB) + 64px)}
