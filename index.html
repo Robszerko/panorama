@@ -1884,6 +1884,14 @@ function nyeTick(){
   }
   if(nyeState==="prebuffer"&&nyeEntry){
     var sw=Date.parse(nyeEntry.midnight)-60000;
+    /* előpufferelt réteg életben tartása: ha megállt, újraindítjuk;
+       ha már van képkocka, késznek számít akkor is, ha a playing
+       esemény elveszett */
+    if(back.camIdx>=0){
+      if(back.video.readyState>=2) back.ready=true;
+      if(back.video.paused){ var np=back.video.play(); if(np&&np.catch)np.catch(function(){}); }
+      if(back.hls){ try{back.hls.startLoad(-1);}catch(e){} }
+    }
     if(back.ready&&back.camIdx>=0&&n>=sw){
       var entry=nyeEntry,ub=nyeUsingBackup;
       pendingSwitch=false;
@@ -1903,7 +1911,7 @@ function nyeTick(){
   /* idle: előpufferelés kapcsolás előtt 40 mp-cel */
   for(var i=0;i<NYE_SCHEDULE.length;i++){
     var en=NYE_SCHEDULE[i], swt=Date.parse(en.midnight)-60000;
-    if(n>=swt-40000&&n<swt+10000){
+    if(n>=swt-90000&&n<swt+10000){
       var idx=camIdxByStream(en.primary);
       if(idx<0){ nyeFail(en); return; }
       if(idx===currentIdx){ nyeEnterLive(en,false); return; }
