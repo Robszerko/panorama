@@ -1780,11 +1780,20 @@ if(nyeTest){
   nyeOffset=(Date.parse(testEntry.midnight)-90000)-Date.now();
 }
 function nyeNow(){ return Date.now()+nyeOffset; }
+/* Éles próba 2026-12-30 13:15-13:18 Róbert kérésére: Waikīkī kapcsolás
+   pontosan úgy, ahogy szilveszterkor történne (előpuffer 13:14:20-tól,
+   kapcsolás 13:15:00-kor, helyszíni hanggal, visszaállás 13:18:00-kor). */
+var NYE_LIVE_TEST_END=Date.parse("2026-12-30T13:18:00+01:00");
+if(Date.now()<NYE_LIVE_TEST_END){
+  NYE_SCHEDULE.unshift({"midnight":"2026-12-30T13:16:00+01:00","liveUntil":"2026-12-30T13:18:00+01:00","place":"Waikīkī, Honolulu, Hawaii, USA (éles próba)","primary":"https://cams.portofcams.com/east-lewers-st-low/index.m3u8","backup":null,"primaryAudio":true,"backupAudio":true,"hangulat":false});
+}
 var nyeOverride=null; /* null=automatikus, true/false=kézi */
 function nyeActive(){
   if(nyeTest) return nyeOverride!==false;
   if(nyeOverride!==null) return nyeOverride;
-  var n=nyeNow(); return n>=NYE_START && n<NYE_END;
+  var n=nyeNow();
+  if(n>=Date.parse("2026-12-30T13:10:00+01:00")&&n<NYE_LIVE_TEST_END) return true;
+  return n>=NYE_START && n<NYE_END;
 }
 var nyeState="idle"; /* idle|prebuffer|live|failed */
 var nyeEntry=null, nyeUsingBackup=false, nyeLiveUntil=0, nyeFailMsg="", nyeFailUntil=0;
@@ -1831,7 +1840,7 @@ function nyeLine(){
 }
 function nyeEnterLive(entry,usingBackup){
   nyeState="live"; nyeEntry=entry; nyeUsingBackup=usingBackup;
-  nyeLiveUntil=Date.parse(entry.midnight)+11*60000;
+  nyeLiveUntil=entry.liveUntil?Date.parse(entry.liveUntil):Date.parse(entry.midnight)+11*60000;
   hold=true; clearSwitchTimers();
   var hasAudio=usingBackup?entry.backupAudio:entry.primaryAudio;
   if(hasAudio){
