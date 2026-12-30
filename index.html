@@ -1840,7 +1840,7 @@ function setMusicDuck(factor,pauseAfter){
   musicDuck=factor;
   clearInterval(musicDuckTimer);
   if(!musicOn) return;
-  var from=activeAudio.volume, to=targetVol()*factor, t0=performance.now();
+  var from=activeAudio.volume, to=(muted?0:volume*channelGain())*factor, t0=performance.now(); /* targetVol() már tartalmazza a duckot, nem szabad újra szorozni */
   if(activeAudio.paused && factor>0){ var p=activeAudio.play(); if(p&&p.catch)p.catch(function(){}); }
   musicDuckTimer=setInterval(function(){
     var pr=Math.min(1,(performance.now()-t0)/2500);
@@ -1872,15 +1872,79 @@ function nyeLine(){
     } else el.textContent="🎆 Boldog új évet!";
   }
 }
+
+/* Helyszíni hang szintfigyelése: van kamera, amelynek hangsávja létezik,
+   de gyakorlatilag néma (Waikīkī mérve: mean -91 dB, max -90,3 dB).
+   Ilyenkor a zenét nem szabad elnémítani: ha 5 mp alatt nincs érdemi
+   jelszint, a zene negyed hangerőn visszajön, és ha később mégis
+   megszólal a helyszín (pl. tűzijáték), a zene újra leúszik.
+   Halk kameráknál (Mangalia mean -64 dB) erősítés + limiter segít.
+   Csak MSE/hls.js esetén route-olunk WebAudio-n át: natív HLS-nél
+   (iOS Safari) a cross-origin forrás némítaná a kimenetet. */
+var nyeAudioCtx=null, nyeAudioTimer=0, nyeAudioSilent=false, nyeAudioSince=0, nyeAudioPeak=0;
+function nyeAudioRoute(layer){
+  if(!layer.hls) return null; /* natív HLS: nincs WebAudio route */
+  try{
+    if(!nyeAudioCtx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return null;
+      nyeAudioCtx=new AC();
+    }
+    if(nyeAudioCtx.state==="suspended"){ var rp=nyeAudioCtx.resume(); if(rp&&rp.catch)rp.catch(function(){}); }
+    if(!layer.audioNodes){
+      var src=nyeAudioCtx.createMediaElementSource(layer.video);
+      var gain=nyeAudioCtx.createGain(); gain.gain.value=4;
+      var comp=nyeAudioCtx.createDynamicsCompressor();
+      comp.threshold.value=-18; comp.ratio.value=12;
+      var an=nyeAudioCtx.createAnalyser(); an.fftSize=2048;
+      src.connect(an); an.connect(gain); gain.connect(comp); comp.connect(nyeAudioCtx.destination);
+      layer.audioNodes={src:src,gain:gain,an:an};
+    }
+    return layer.audioNodes;
+  }catch(e){ return null; }
+}
+function nyeAudioMonitorStart(){
+  nyeAudioMonitorStop();
+  nyeAudioSilent=false; nyeAudioPeak=0; nyeAudioSince=Date.now();
+  var nodes=nyeAudioRoute(front);
+  if(!nodes) return; /* nem mérhető: marad az eddigi viselkedés */
+  var buf=new Float32Array(nodes.an.fftSize);
+  nyeAudioTimer=setInterval(function(){
+    if(nyeState!=="live"){ nyeAudioMonitorStop(); return; }
+    /* unmute/hangerő újraerősítése, ha bármi visszaállította volna */
+    if(front.video.muted && !muted) front.video.muted=false;
+    front.video.volume=muted?0:Math.max(volume,0.7);
+    nodes.an.getFloatTimeDomainData(buf);
+    var peak=0;
+    for(var i=0;i<buf.length;i++){ var a=Math.abs(buf[i]); if(a>peak)peak=a; }
+    if(peak>nyeAudioPeak)nyeAudioPeak=peak;
+    if(!nyeAudioSilent && Date.now()-nyeAudioSince>5000 && nyeAudioPeak<0.002){
+      /* néma hangsáv: zene vissza negyed hangerőre, nem csend */
+      nyeAudioSilent=true; nyeAudioPeak=0; nyeAudioSince=Date.now();
+      setMusicDuck(0.25,false);
+    } else if(nyeAudioSilent && peak>0.01){
+      /* megszólalt a helyszín: zene leúszik, helyszíni hang marad */
+      nyeAudioSilent=false; nyeAudioPeak=peak; nyeAudioSince=Date.now();
+      setMusicDuck(0,true);
+    } else if(Date.now()-nyeAudioSince>5000){
+      nyeAudioPeak=0; nyeAudioSince=Date.now(); /* ablak újraindítása */
+    }
+  },250);
+}
+function nyeAudioMonitorStop(){
+  if(nyeAudioTimer){ clearInterval(nyeAudioTimer); nyeAudioTimer=0; }
+  nyeAudioSilent=false;
+}
 function nyeEnterLive(entry,usingBackup){
   nyeState="live"; nyeEntry=entry; nyeUsingBackup=usingBackup;
   nyeLiveUntil=entry.liveUntil?Date.parse(entry.liveUntil):Date.parse(entry.midnight)+11*60000;
   hold=true; clearSwitchTimers();
   var hasAudio=usingBackup?entry.backupAudio:entry.primaryAudio;
   if(hasAudio){
-    front.video.muted=false; front.video.volume=muted?0:volume;
+    front.video.muted=false; front.video.volume=muted?0:Math.max(volume,0.7);
     var p=front.video.play(); if(p&&p.catch)p.catch(function(){});
     setMusicDuck(0,true);
+    nyeAudioMonitorStart();
   } else {
     front.video.muted=true;
     setMusicDuck(0.25,false);
@@ -1889,6 +1953,7 @@ function nyeEnterLive(entry,usingBackup){
 }
 function nyeExit(resume){
   if(nyeState==="idle")return;
+  nyeAudioMonitorStop();
   nyeState="idle"; nyeEntry=null;
   front.video.muted=true;
   setMusicDuck(1,false);
@@ -1901,6 +1966,7 @@ function nyeManualOverride(){
   if(nyeState==="live"||nyeState==="prebuffer") nyeExit(false);
 }
 function nyeFail(entry){
+  nyeAudioMonitorStop();
   nyeState="idle"; nyeEntry=null;
   nyeFailMsg=""; nyeFailUntil=0; /* hibaszöveg nem kerül adásba: régi kép marad csendben */
   hold=false; pendingSwitch=false; pendingSince=0; manualBackIdx=-1;
