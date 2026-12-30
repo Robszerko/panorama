@@ -2,6 +2,9 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
+<!-- Sok kameraszerver (pl. portofcams/Waikiki) Referer fejléc esetén 403-at ad;
+     referrer nélkül viszont kiszolgálja a streamet. -->
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Panoráma TV Élő</title>
 <meta name="description" content="Élő panoráma kamerák a világ minden pontjáról, reklám- és beszédmentes élő rádiókkal.">
@@ -203,8 +206,8 @@ body.nye #startScreen h1 b{color:#f2b63c}
 </head>
 <body>
 <div id="stage">
-  <div class="layer" id="layerA"><video muted playsinline autoplay preload="none" controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video></div>
-  <div class="layer" id="layerB"><video muted playsinline autoplay preload="none" controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video></div>
+  <div class="layer" id="layerA"><video muted playsinline preload="none" referrerpolicy="no-referrer" controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video></div>
+  <div class="layer" id="layerB"><video muted playsinline preload="none" referrerpolicy="no-referrer" controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video></div>
   <div class="shade top"></div>
   <div class="shade bottom"></div>
 
@@ -726,6 +729,7 @@ function makeLayer(el){ return { el: el, video: el.querySelector("video"), hls: 
 var front = makeLayer($("layerA")), back = makeLayer($("layerB"));
 var manualBackIdx = -1; /* listából kézzel választott kamera: éjszaka is mehet */
 function fixNextEligibility(){
+  if (nyeBusy()) return false;
   if (leavingLayer === back || back.camIdx < 0 || back.camIdx !== nextIdx) return false;
   if (back.camIdx === currentIdx || back.camIdx === manualBackIdx) return false;
   if (isEligibleNow(back.camIdx)) return false;
@@ -739,6 +743,7 @@ function fixNextEligibility(){
   return true;
 }
 var leavingLayer = null, leavingSince = 0;
+function nyeBusy(){ return typeof nyeState!=="undefined" && (nyeState==="prebuffer"||nyeState==="live"); }
 var progTime = -1, progAt = 0, freezeStage = 0, pendingSince = 0;
 var backProgTime = -1, backProgAt = 0;
 
@@ -755,9 +760,11 @@ function startLayer(layer, camIdx, playNow){
   var cam = CAMS[camIdx], video = layer.video;
   video.muted = true; video.controls = false; video.playsInline = true;
   try { video.disableRemotePlayback = true; } catch (e) {}
-  if (video.canPlayType("application/vnd.apple.mpegurl")){
-    video.src = cam.stream;
-  } else if (window.Hls && Hls.isSupported()){
+  /* hls.js előnyben: a Chrome canPlayType("...mpegurl")="maybe" válasza
+     ellenére a natív demuxer sok élő manifesten elhasal
+     (DEMUXER_ERROR_COULD_NOT_PARSE), miközben hls.js lejátssza.
+     Natív HLS csak ott marad, ahol nincs MSE (pl. iOS Safari). */
+  if (window.Hls && Hls.isSupported()){
     var hls = new Hls({
       enableWorker: true, lowLatencyMode: false, capLevelToPlayerSize: true, startLevel: 0, startFragPrefetch: true,
       maxBufferLength: WEAK ? 10 : 30, maxMaxBufferLength: WEAK ? 16 : 45, maxBufferSize: WEAK ? 8 * 1000 * 1000 : 60 * 1000 * 1000, backBufferLength: 0,
@@ -780,6 +787,18 @@ function startLayer(layer, camIdx, playNow){
     });
     hls.loadSource(cam.stream);
     hls.attachMedia(video);
+  } else if (window.MediaSource){
+    /* hls.js még töltődik (pl. szilveszteri előpuffer indításkor):
+       megvárjuk, nem adjuk fel némán a réteget */
+    ensureHls(function(){
+      if (layer.camIdx !== camIdx) return;
+      if (window.Hls && Hls.isSupported()) startLayer(layer, camIdx, playNow);
+      else if (video.canPlayType("application/vnd.apple.mpegurl")){ video.src = cam.stream; if (layer.wantPlay){ var fp = video.play(); if (fp && fp.catch) fp.catch(function(){}); } }
+      else onFail(layer);
+    });
+    return;
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")){
+    video.src = cam.stream;
   } else {
     setTimeout(function(){ onFail(layer); }, 50);
     return;
@@ -792,19 +811,20 @@ function startLayer(layer, camIdx, playNow){
     layer.ready = true; failStreak = 0;
     if (layer === back){ backProgTime = layer.video.currentTime; backProgAt = Date.now(); }
     if (layer === front){ progTime = layer.video.currentTime; progAt = Date.now(); freezeStage = 0; }
-    if (layer === back && pendingSwitch){ watchBackProgress(); maybeSwap(); }
+    if (layer === back && pendingSwitch && !nyeBusy()){ watchBackProgress(); maybeSwap(); }
   });
   layer.video.addEventListener("canplay", function(){
     if (layer.camIdx < 0) return;
-    if (WEAK && layer === back && !pendingSwitch && !layer.wantPlay){
+    if (WEAK && layer === back && !pendingSwitch && !layer.wantPlay && !nyeBusy()){
       layer.ready = true; layer.video.pause();
       if (layer.hls){ try { layer.hls.stopLoad(); } catch (e) {} }
       return;
     }
+    if (layer === back && nyeBusy() && !layer.wantPlay) return; /* kapcsolás előpuffer: csak pufferel, nem dekódol */
     if (layer.video.paused){ var cp = layer.video.play(); if (cp && cp.catch) cp.catch(function(){}); }
   });
   layer.video.addEventListener("pause", function(){
-    if (started && layer.camIdx >= 0 && (layer === front || pendingSwitch)){
+    if (started && layer.camIdx >= 0 && (layer === front || pendingSwitch || (nyeBusy() && layer === back))){
       var pp2 = layer.video.play(); if (pp2 && pp2.catch) pp2.catch(function(){});
     }
   });
@@ -912,6 +932,7 @@ function watchBackProgress(){
 /* Promote only on proven progress: next picture's clock actually advances,
    previous picture stays in front until then — no spinner/play/black ever. */
 function maybeSwap(){
+  if (nyeBusy()) return;
   if (back.camIdx < 0 || !back.ready || back.video.readyState < 2) return;
   var ct = back.video.currentTime, now = Date.now();
   if (backProgTime < 0 || ct > backProgTime + 0.04){ swapToNext(); return; }
@@ -945,15 +966,16 @@ function swapToNext(force){
     nextIdx = idxAfter(currentIdx); warmedIdx = -1;
     leaving.el.style.opacity = 0; leaving.el.style.zIndex = 0;
     stopLayer(leaving);
-    if (typeof nyeState!=="undefined" && nyeState==="live"){ leaving.camIdx=-1; return; }
+    if (nyeBusy()){ leaving.camIdx=-1; leaving.loaded=false; return; }
     leaving.camIdx = nextIdx;
     if (pendingSwitch){ startLayer(leaving, nextIdx, true); watchBackProgress(); }
     else if (!WEAK) startLayer(leaving, nextIdx);
     else { leaving.camIdx = nextIdx; leaving.loaded = false; }
     scheduleSwitchTimers();
-  }, WEAK ? 240 : 480);
+  }, nyeBusy() ? 120 : (WEAK ? 240 : 480));
 }
 function requestAdvance(){
+  if (nyeBusy()) return;
   fixNextEligibility();
   if (leavingLayer === back){ pendingSwitch = true; if (!pendingSince) pendingSince = Date.now(); return; }
   if (back.camIdx < 0 || back.camIdx === currentIdx){ nextIdx = idxAfter(currentIdx); back.camIdx = nextIdx; back.loaded = false; }
@@ -961,6 +983,7 @@ function requestAdvance(){
   if (back.ready) swapToNext(); else { pendingSwitch = true; if (!pendingSince) pendingSince = Date.now(); watchBackProgress(); }
 }
 function goTo(camIdx){
+  if (nyeBusy()) return;
   if (camIdx === currentIdx) return;
   clearSwitchTimers();
   if (back.camIdx === camIdx){ requestAdvance(); return; }
@@ -976,6 +999,7 @@ function goTo(camIdx){
 function onFail(layer){
   if (!started || layer.camIdx < 0) return;
   if (typeof nyeState!=="undefined" && nyeState==="prebuffer" && layer===back) return; /* tartalékot a szilveszteri ütemező indítja */
+  if (typeof nyeState!=="undefined" && nyeState==="prebuffer" && layer===front) return; /* front hibája nem indíthat normál rotációt; a nyeTick kapcsol korán, ha a back kész */
   if (typeof nyeState!=="undefined" && nyeState==="live" && layer===front){ var hc2=front.camIdx; front.ready=false; front.since=Date.now(); startLayer(front,hc2); return; }
   var cam = CAMS[layer.camIdx];
   failStreak++;
@@ -1001,7 +1025,7 @@ var switchTimers = [];
 function clearSwitchTimers(){ switchTimers.forEach(clearTimeout); switchTimers = []; }
 function scheduleSwitchTimers(){
   clearSwitchTimers();
-  if (!started || hold || pendingSwitch) return;
+  if (!started || hold || pendingSwitch || nyeBusy()) return;
   var remain = DWELL_SEC * 1000 - (Date.now() - switchAt);
   function at(ms, fn){ if (ms <= 0) fn(); else switchTimers.push(setTimeout(fn, ms)); }
   at(remain - 13000, function(){ fixNextEligibility(); if (!hold && back.camIdx >= 0) warmNext(back.camIdx, false); });
@@ -1012,6 +1036,15 @@ function scheduleSwitchTimers(){
 setInterval(function(){
   if (!started) return;
   var now = Date.now();
+  if (nyeBusy()){
+    /* Szilveszteri kapcsolás/élő alatt a normál watchdog nem nyúlhat a
+       rétegekhez: nincs front-újraindítás (fekete kép), nincs back-csere,
+       nincs advance. Csak életben tartjuk a frontot. */
+    if (front.camIdx >= 0 && front.video.paused && front.video.readyState >= 2){
+      var kp = front.video.play(); if (kp && kp.catch) kp.catch(function(){});
+    }
+    return;
+  }
   /* ABSZOLÚT HATÁR: szóló kamera dwell+6 mp után mindenképp vált, akkor is,
      ha online/mozog, fagyott, vagy a következő lassan tölt. Előbb rendes
      advance, 3 mp várakozás után erőltetett csere a következő rétegre akkor
@@ -1797,6 +1830,7 @@ function nyeActive(){
 }
 var nyeState="idle"; /* idle|prebuffer|live|failed */
 var nyeEntry=null, nyeUsingBackup=false, nyeLiveUntil=0, nyeFailMsg="", nyeFailUntil=0;
+var nyeBackCt=-1, nyeBackMoving=false, nyeSwitchTimer=0, nyeFrontCt=-1, nyeFrontCtAt=0;
 var musicDuck=1, musicDuckTimer=0;
 function camIdxByStream(url){
   for(var i=0;i<CAMS.length;i++) if(CAMS[i].stream===url) return i;
@@ -1868,9 +1902,16 @@ function nyeManualOverride(){
 }
 function nyeFail(entry){
   nyeState="idle"; nyeEntry=null;
-  nyeFailMsg="🎆 "+entry.place+" kapcsolása nem sikerült — a rendes adás folytatódik";
-  nyeFailUntil=nyeNow()+5*60000;
-  hold=false; switchAt=Date.now(); scheduleSwitchTimers();
+  nyeFailMsg=""; nyeFailUntil=0; /* hibaszöveg nem kerül adásba: régi kép marad csendben */
+  hold=false; pendingSwitch=false; pendingSince=0; manualBackIdx=-1;
+  /* a sikertelen kapcsolás kamerája ne maradjon a back rétegben,
+     különben a rotáció később mégis ráugrana */
+  stopLayer(back);
+  back.el.style.opacity=0; back.el.style.zIndex=0;
+  nextIdx=idxAfter(currentIdx); back.camIdx=nextIdx; back.loaded=false; warmedIdx=-1;
+  switchAt=Date.now(); scheduleSwitchTimers();
+  /* ha a front is halott (fekete), azonnal lépjünk tovább rendesen */
+  if (started && (!front.ready || front.video.readyState<2)) requestAdvance();
   nyeLine();
 }
 function nyeTick(){
@@ -1888,11 +1929,28 @@ function nyeTick(){
        ha már van képkocka, késznek számít akkor is, ha a playing
        esemény elveszett */
     if(back.camIdx>=0){
-      if(back.video.readyState>=2) back.ready=true;
-      if(back.video.paused){ var np=back.video.play(); if(np&&np.catch)np.catch(function(){}); }
-      if(back.hls){ try{back.hls.startLoad(-1);}catch(e){} }
+      if(n>=sw-12000) back.wantPlay=true;
+      if(back.wantPlay && back.video.paused){ var np=back.video.play(); if(np&&np.catch)np.catch(function(){}); }
+      /* startLoad erőltetés tilos: ugyanazt a fragmentet töltené újra és újra */
+      /* kész = currentTime ténylegesen előrehalad (nem elég a manifest) */
+      var bct=back.video.currentTime;
+      if(back.video.readyState>=2 && !back.video.paused){
+        if(nyeBackCt>=0 && bct>nyeBackCt+0.04){ nyeBackMoving=true; back.ready=true; }
+        if(nyeBackCt<0 || bct!==nyeBackCt) nyeBackCt=bct;
+      }
     }
-    if(back.ready&&back.camIdx>=0&&n>=sw){
+    var wantIdx=camIdxByStream(nyeUsingBackup?nyeEntry.backup:nyeEntry.primary);
+    if(wantIdx>=0&&back.camIdx!==wantIdx){
+      /* valami lecserélte a back réteget: visszaállítjuk a kapcsolás kameráját */
+      nextIdx=wantIdx; manualBackIdx=wantIdx; pendingSwitch=false;
+      back.el.style.opacity=0; back.el.style.zIndex=0;
+      nyeBackCt=-1; nyeBackMoving=false;
+      startLayer(back,wantIdx,n>=sw-12000); nyeLine(); return;
+    }
+    if(front.video.currentTime!==nyeFrontCt){ nyeFrontCt=front.video.currentTime; nyeFrontCtAt=Date.now(); }
+    var frontBroken = front.camIdx<0 || (front.video.readyState<2 && Date.now()-front.since>8000) ||
+      (front.ready && nyeFrontCtAt && Date.now()-nyeFrontCtAt>10000 && front.video.readyState<3);
+    if(back.camIdx>=0&&nyeBackMoving&&(n>=sw||frontBroken)){
       var entry=nyeEntry,ub=nyeUsingBackup;
       pendingSwitch=false;
       swapToNext(true);
@@ -1902,6 +1960,7 @@ function nyeTick(){
     if(!nyeUsingBackup&&n>=sw+20000&&nyeEntry.backup){
       var bIdx=camIdxByStream(nyeEntry.backup);
       if(bIdx>=0){ nyeUsingBackup=true; nextIdx=bIdx; manualBackIdx=bIdx;
+        nyeBackCt=-1; nyeBackMoving=false;
         back.el.style.opacity=0; back.el.style.zIndex=0;
         startLayer(back,bIdx,true); nyeLine(); return; }
     }
@@ -1918,9 +1977,13 @@ function nyeTick(){
       nyeState="prebuffer"; nyeEntry=en; nyeUsingBackup=false; hold=true;
       clearSwitchTimers(); pendingSwitch=false;
       nextIdx=idx; manualBackIdx=idx; warmedIdx=-1;
-      leavingLayer=null;
+      leavingLayer=null; nyeBackCt=-1; nyeBackMoving=false;
       back.el.style.opacity=0; back.el.style.zIndex=0;
-      startLayer(back,idx,true);
+      /* csak pufferelés kapcsolásig: a második dekódoló ne éheztesse az élőt;
+         lejátszás kapcsolás előtt 12 mp-cel indul a mozgás bizonyítására */
+      startLayer(back,idx,false);
+      clearTimeout(nyeSwitchTimer);
+      nyeSwitchTimer=setTimeout(nyeTick, Math.max(0, swt-Date.now()));
       nyeLine(); return;
     }
   }
@@ -1937,13 +2000,18 @@ setInterval(nyeTick,1000);
 })();
 
 /* ---------- indítás ---------- */
+var hlsWaiters=null, hlsLoadFailed=false;
 function ensureHls(cb){
-  var probe = document.createElement("video");
-  if (probe.canPlayType("application/vnd.apple.mpegurl") || (window.Hls && Hls.isSupported())){ cb(); return; }
+  if (window.Hls && Hls.isSupported()){ cb(); return; }
+  if (!window.MediaSource || hlsLoadFailed){ cb(); return; } /* nincs MSE / CDN hiba: natív HLS marad */
+  if (hlsWaiters){ hlsWaiters.push(cb); return; }
+  hlsWaiters=[cb];
+  function done(){ if(!hlsWaiters)return; var w=hlsWaiters; hlsWaiters=null; w.forEach(function(f){f();}); }
+  setTimeout(function(){ if(hlsWaiters && !(window.Hls&&Hls.isSupported())){ hlsLoadFailed=true; done(); } }, 6000);
   var s = document.createElement("script");
   s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
-  s.onload = cb;
-  s.onerror = function(){ var f = document.createElement("script"); f.src = "https://unpkg.com/hls.js@1.5.17/dist/hls.min.js"; f.onload = cb; f.onerror = function(){ cb(); }; document.head.appendChild(f); };
+  s.onload = done;
+  s.onerror = function(){ var f = document.createElement("script"); f.src = "https://unpkg.com/hls.js@1.5.17/dist/hls.min.js"; f.onload = done; f.onerror = function(){ hlsLoadFailed=true; done(); }; document.head.appendChild(f); };
   document.head.appendChild(s);
 }
 function startBroadcast(){
@@ -1977,6 +2045,7 @@ function initWithCams(){
   var note=$("startNote");
   if(note)note.innerHTML="Kép és zene együtt indul · "+fmtNum(CAMS.length)+" kamera · "+RADIO_CHANNELS.length+" élő rádió, csak zene";
   $("startBtn").disabled=false;
+  ensureHls(function(){});
   renderPlace();
   tickClock();
   fetchWeather(false);
