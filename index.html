@@ -1074,6 +1074,7 @@ function onFail(layer){
   if (typeof nyeState!=="undefined" && nyeState==="prebuffer" && layer===back) return;
   if (typeof nyeState!=="undefined" && nyeState==="prebuffer" && layer===front) return;
   if (typeof nyeState!=="undefined" && nyeState==="live" && layer===front){ var hc2=front.camIdx; front.ready=false; front.since=Date.now(); startLayer(front,hc2); return; }
+  if (typeof nyeQueuedEntry!=="undefined" && nyeQueuedEntry && layer===back) return; /* következő éjféli kapcsolás előpuffere: nem cseréljük normál jelöltre */
   var failedIdx = layer.camIdx;
   failStreak++;
   if (failStreak >= CAMS.length){
@@ -1856,10 +1857,11 @@ document.addEventListener("keydown", function(e){
 
 /* ===== SZILVESZTERI MÓD (csak HLS) =====
    Aktív 2026.12.31 00:00 – 2027.01.02 00:00 Europe/Budapest, automatikusan.
-   Egy kapcsolás összesen 20 perc: éjfél előtt 1 perccel kapcsol be,
-   éjfél után 19 percig marad, hogy a tűzijáték ne vágódjon el.
-   A legsűrűbb (félórás) éjféli helyszíneknél is marad 8,5 perc
-   normál adás a következő kapcsolás előpufferelése előtt.
+   Egy kapcsolás összesen 30 perc: éjfél előtt 1 perccel kapcsol be,
+   éjfél után 29 percig marad, hogy a tűzijáték ne vágódjon el.
+   Félórás éjféli helyszíneknél a következő kapcsolás előpufferelése
+   még az élő helyszín alatt elindul a háttérben, és a kapcsolási
+   időpontban elsőbbséggel átveszi az adást, ütközés nélkül.
    Teszt: ?szilveszter=teszt (alap: Budapest-kapcsolás ~90 mp múlva),
    ?szilveszter=teszt&ora=21 az adott éjféli állomáshoz. */
 var NYE_START=Date.parse("2026-12-31T00:00:00+01:00");
@@ -1891,6 +1893,7 @@ function nyeActive(){
 }
 var nyeState="idle"; /* idle|prebuffer|live|failed */
 var nyeEntry=null, nyeUsingBackup=false, nyeLiveUntil=0, nyeFailMsg="", nyeFailUntil=0;
+var nyeQueuedEntry=null, nyeQueuedUsingBackup=false; /* félórás helyszín: következő kapcsolás előpuffere élő adás alatt */
 var nyeBackCt=-1, nyeBackMoving=false, nyeSwitchTimer=0, nyeFrontCt=-1, nyeFrontCtAt=0;
 var musicDuck=1, musicDuckTimer=0;
 function camIdxByStream(url){
@@ -1913,7 +1916,7 @@ function setMusicDuck(factor,pauseAfter){
 function nyeNextEntry(){
   var n=nyeNow();
   for(var i=0;i<NYE_SCHEDULE.length;i++)
-    if(Date.parse(NYE_SCHEDULE[i].midnight)-60000>n-19*60000) return NYE_SCHEDULE[i];
+    if(Date.parse(NYE_SCHEDULE[i].midnight)-60000>n-29*60000) return NYE_SCHEDULE[i];
   return null;
 }
 function nyeLine(){
@@ -1998,7 +2001,8 @@ function nyeAudioMonitorStop(){
 }
 function nyeEnterLive(entry,usingBackup){
   nyeState="live"; nyeEntry=entry; nyeUsingBackup=usingBackup;
-  nyeLiveUntil=entry.liveUntil?Date.parse(entry.liveUntil):Date.parse(entry.midnight)+19*60000;
+  nyeQueuedEntry=null; nyeQueuedUsingBackup=false;
+  nyeLiveUntil=entry.liveUntil?Date.parse(entry.liveUntil):Date.parse(entry.midnight)+29*60000;
   hold=true; clearSwitchTimers();
   var hasAudio=usingBackup?entry.backupAudio:entry.primaryAudio;
   if(hasAudio){
@@ -2015,7 +2019,7 @@ function nyeEnterLive(entry,usingBackup){
 function nyeExit(resume){
   if(nyeState==="idle")return;
   nyeAudioMonitorStop();
-  nyeState="idle"; nyeEntry=null;
+  nyeState="idle"; nyeEntry=null; nyeQueuedEntry=null; nyeQueuedUsingBackup=false;
   front.video.muted=true;
   setMusicDuck(1,false);
   hold=false; switchAt=Date.now();
@@ -2028,7 +2032,7 @@ function nyeManualOverride(){
 }
 function nyeFail(entry){
   nyeAudioMonitorStop();
-  nyeState="idle"; nyeEntry=null;
+  nyeState="idle"; nyeEntry=null; nyeQueuedEntry=null; nyeQueuedUsingBackup=false;
   nyeFailMsg=""; nyeFailUntil=0; /* hibaszöveg nem kerül adásba: régi kép marad csendben */
   hold=false; pendingSwitch=false; pendingSince=0; manualBackIdx=-1;
   /* a sikertelen kapcsolás kamerája ne maradjon a back rétegben,
@@ -2047,6 +2051,63 @@ function nyeTick(){
   if(!started||!nyeActive()){ if(nyeState!=="idle")nyeExit(false); return; }
   var n=nyeNow();
   if(nyeState==="live"){
+    /* Félórás éjféli helyszíneknél a következő kapcsolás előpuffere
+       még az élő adás alatt elindul a háttérben (front végig mozog),
+       és a kapcsolási időpontban elsőbbséggel átveszi az adást. */
+    if(!nyeQueuedEntry){
+      for(var qi=0;qi<NYE_SCHEDULE.length;qi++){
+        var qe=NYE_SCHEDULE[qi], qsw=Date.parse(qe.midnight)-60000;
+        if(qe!==nyeEntry&&n>=qsw-90000&&n<qsw+10000&&qsw<=nyeLiveUntil+60000){
+          var qidx=camIdxByStream(qe.primary);
+          if(qidx>=0){
+            nyeQueuedEntry=qe; nyeQueuedUsingBackup=false;
+            nyeBackCt=-1; nyeBackMoving=false;
+            if(qidx!==currentIdx){
+              nextIdx=qidx; manualBackIdx=qidx; pendingSwitch=false;
+              back.el.style.opacity=0; back.el.style.zIndex=0;
+              startLayer(back,qidx,false);
+            }
+          }
+          break;
+        }
+      }
+    }
+    if(nyeQueuedEntry){
+      var qsw2=Date.parse(nyeQueuedEntry.midnight)-60000;
+      var qWant=camIdxByStream(nyeQueuedUsingBackup?nyeQueuedEntry.backup:nyeQueuedEntry.primary);
+      if(qWant>=0&&qWant===currentIdx&&n>=qsw2){ nyeEnterLive(nyeQueuedEntry,nyeQueuedUsingBackup); return; }
+      if(back.camIdx>=0){
+        if(n>=qsw2-12000) back.wantPlay=true;
+        if(back.wantPlay&&back.video.paused){ var qp=back.video.play(); if(qp&&qp.catch)qp.catch(function(){}); }
+        var qct=back.video.currentTime;
+        if(back.video.readyState>=2&&!back.video.paused){
+          if(nyeBackCt>=0&&qct>nyeBackCt+0.04){ nyeBackMoving=true; back.ready=true; }
+          if(nyeBackCt<0||qct!==nyeBackCt) nyeBackCt=qct;
+        }
+      }
+      if(qWant>=0&&back.camIdx!==qWant){
+        nextIdx=qWant; manualBackIdx=qWant; pendingSwitch=false;
+        back.el.style.opacity=0; back.el.style.zIndex=0;
+        nyeBackCt=-1; nyeBackMoving=false;
+        startLayer(back,qWant,n>=qsw2-12000); nyeLine(); return;
+      }
+      if(back.camIdx>=0&&nyeBackMoving&&n>=qsw2){
+        var qEntry=nyeQueuedEntry, qUb=nyeQueuedUsingBackup;
+        pendingSwitch=false;
+        swapToNext(true);
+        nyeEnterLive(qEntry,qUb);
+        return;
+      }
+      if(!nyeQueuedUsingBackup&&n>=qsw2+20000&&nyeQueuedEntry.backup){
+        var qbIdx=camIdxByStream(nyeQueuedEntry.backup);
+        if(qbIdx>=0){ nyeQueuedUsingBackup=true; nextIdx=qbIdx; manualBackIdx=qbIdx;
+          nyeBackCt=-1; nyeBackMoving=false;
+          back.el.style.opacity=0; back.el.style.zIndex=0;
+          startLayer(back,qbIdx,true); nyeLine(); return; }
+      }
+      if(n>=qsw2+55000){ var qFail=nyeQueuedEntry; nyeFail(qFail); return; }
+      nyeLine(); return; /* átadás folyamatban: front marad, nincs kilépés/ütközés */
+    }
     if(n>=nyeLiveUntil) nyeExit(true);
     nyeLine(); return;
   }
