@@ -180,14 +180,45 @@ body.weak header,body.weak #placeBlock,body.weak #clockBlock,body.weak #radioChi
 #controlBar{flex-wrap:wrap;justify-content:flex-end;border-radius:16px}
 #controlBar .grp{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c9a45c;padding:0 2px 0 8px}
 #controlBar button .lbl{font-size:10px;font-weight:700;margin-left:3px}
-/* ===== SZILVESZTERI ARCULAT ===== */
-#nyeBar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;align-items:center;justify-content:center;gap:10px;padding:7px 16px;background:linear-gradient(to right,transparent,rgba(20,10,4,.72) 18%,rgba(20,10,4,.72) 82%,transparent);border-top:1px solid rgba(232,195,122,.75);color:#f6e3b8;font-size:clamp(12px,1vw,16px);font-weight:700;letter-spacing:.02em;text-align:center;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+/* ===== SZILVESZTERI ARCULAT =====
+   Értesítés alsó csík helyett pici, ízléses kártya jobb fent, a
+   logó + ÉLŐ alatt (Róbert, 2026-12-31): következő kapcsolás
+   helyszíne és ideje, a képből alig takar. */
+#nyeBar{position:absolute;right:var(--safeX);top:calc(4.2vh + 60px);z-index:6;display:none;flex-direction:column;align-items:flex-end;gap:1px;max-width:min(300px,44vw);padding:6px 10px;background:rgba(20,12,4,.55);border:1px solid rgba(232,195,122,.55);border-radius:10px;color:#f6e3b8;text-align:right;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8);contain:layout paint}
 body.nye #nyeBar{display:flex}
+#nyeText{font-size:clamp(10.5px,.78vw,13.5px);font-weight:800;letter-spacing:.02em;line-height:1.35;white-space:nowrap}
+#nyeNext{font-size:clamp(10px,.72vw,12.5px);font-weight:600;line-height:1.35;color:rgba(246,227,184,.92);overflow-wrap:break-word}
+#nyeNext:empty{display:none}
+@media (max-width:640px){#nyeBar{top:calc(3.2vh + 54px);max-width:64vw;padding:5px 8px}}
 body.nye .logoText{color:#f6e3b8}
 body.nye .logoText b{color:#f2b63c}
 body.nye .elo{background:linear-gradient(100deg,#c4002e,#e2001a)}
 body.nye #startScreen h1 b{color:#f2b63c}
 #btnNye.on{color:#f2b63c}
+/* ===== ADÁSMENET (2026-12-31, Róbert kérése) =====
+   Bal fent diszkréten, mi van adásban (blokk neve + ideje), a logó
+   jobb fent változatlan. Műsormenet-kártya bal középre úszik be
+   induláskor, óránként/blokkváltáskor és kézi hívásra, ~12 mp-ig,
+   teljes napi menetrenddel, nem levágott szöveggel. */
+#blockBadge{position:absolute;left:var(--safeX);top:4.2vh;z-index:6;display:none;align-items:baseline;gap:.55em;max-width:min(430px,62vw);padding:6px 12px 6px 10px;background:rgba(8,16,26,.46);border:1px solid rgba(255,255,255,.22);border-left:3px solid #e8c37a;border-radius:10px;color:#fff;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8);contain:layout paint}
+body.started #blockBadge{display:flex}
+#blockBadge .bbNow{font-size:clamp(8px,.60vw,11px);font-weight:800;letter-spacing:.18em;color:#e8c37a;white-space:nowrap}
+#blockBadge .bbName{font-size:clamp(12.5px,.95vw,17px);font-weight:800;line-height:1.2}
+#blockBadge .bbTime{font-size:clamp(11px,.80vw,14.5px);font-weight:600;color:rgba(255,255,255,.88);white-space:nowrap;font-variant-numeric:tabular-nums}
+#guideCard{position:absolute;left:var(--safeX);top:50%;z-index:7;width:min(348px,80vw);padding:14px 16px 11px;background:rgba(8,15,24,.78);border:1px solid rgba(232,195,122,.55);border-radius:16px;color:#fff;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.75);opacity:0;transform:translate(calc(-100% - 7vw),-50%);transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .45s ease;contain:layout paint}
+#guideCard.show{opacity:1;transform:translate(0,-50%)}
+#guideCard .gTitle{font-size:clamp(15px,1.05vw,19px);font-weight:800;letter-spacing:.04em;color:#f6e3b8;margin-bottom:8px}
+#guideCard .gRow{display:flex;align-items:baseline;gap:12px;padding:5px 9px;border-radius:9px;font-size:clamp(13px,.95vw,16.5px);line-height:1.3}
+#guideCard .gRow .gTime{flex:none;min-width:96px;font-weight:700;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
+#guideCard .gRow .gName{font-weight:600}
+#guideCard .gRow.now{background:rgba(201,164,92,.32);outline:1px solid rgba(232,195,122,.75)}
+#guideCard .gRow.now .gName{font-weight:800;color:#ffe9b8}
+#guideCard .gRow.now .gTime{color:#ffe9b8}
+#guideCard .gTag{flex:none;font-size:10px;font-weight:800;letter-spacing:.12em;color:#14100a;background:#e8c37a;border-radius:999px;padding:2px 7px}
+#guideCard .gFoot{margin-top:9px;font-size:clamp(10.5px,.72vw,12.5px);color:rgba(255,255,255,.78);line-height:1.4}
+.no-gfx #blockBadge,.no-gfx #guideCard{display:none!important}
+@media (max-width:640px){#blockBadge{top:3.2vh;padding:5px 9px}#guideCard{width:min(320px,84vw);padding:11px 12px 9px}#guideCard .gRow .gTime{min-width:84px}}
+@media (prefers-reduced-motion:reduce){#guideCard{transition:opacity .2s ease}}
 </style>
 </head>
 <body>
@@ -211,19 +242,21 @@ body.nye #startScreen h1 b{color:#f2b63c}
       <div id="sunLabels"><span id="sunRise">—</span><span id="sunSet">—</span></div>
     </div>
   </div>
-  <div id="nyeBar" aria-live="polite"><span id="nyeText"></span></div>
+  <div id="nyeBar" aria-live="polite"><span id="nyeText"></span><span id="nyeNext"></span></div>
+  <div id="blockBadge" aria-live="polite"><span class="bbNow">MOST</span><span class="bbName">—</span><span class="bbTime"></span></div>
+  <div id="guideCard" aria-live="polite"></div>
 
   <div id="startScreen"><h1>PANORÁMA <b>TV</b></h1>
     <span class="elo"><i></i>ÉLŐ</span>
     <p>Élő kamerák a világ minden pontjáról — Európa, Ázsia, Amerika, Afrika és a Csendes-óceán — reklám- és beszédmentes élő rádiókkal.</p>
     <button id="startBtn" type="button" autofocus disabled>▶&nbsp; ADÁS INDÍTÁSA</button><br>
-    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.4.0" download="panorama-tv-0.4.0.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
+    <a id="startApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.4.2" download="panorama-tv-0.4.2.apk" aria-label="Panoráma TV Android APK letöltése">⬇ APK letöltése</a>
     <div id="startNote">Kép és zene együtt indul · kameralista betöltése… · <span id="camCountStart">…</span> kamera · 12 élő rádió, csak zene: 🇨🇭 Radio Swiss + 🇫🇷 FIP tematikus adók</div>
   </div>
 
   <div id="listPanel" hidden>
     <div id="panelScroll" tabindex="-1" aria-label="Választó görgethető része"><div id="remoteHint">Távirányító: nyilak · OK választ · Vissza zár · görgetés: egérkerék / érintés</div>
-    <div class="filterRow" id="musicRow" aria-label="Zenecsatorna"></div><div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><div class="filterRow" id="wxRow" aria-label="Időjárás szűrő"></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
+    <div class="filterRow" id="musicRow" aria-label="Zenecsatorna"></div><div class="filterRow" id="blockRow" aria-label="Adásmenet műsorblokk"></div><div class="filterRow" id="catRow" aria-label="Kamerakategória"></div><div class="filterRow" id="qualRow" aria-label="Kameraminőség"></div><div class="filterRow" id="sunRow" aria-label="Napkelte napnyugta szűrő"></div><div class="filterRow" id="wxRow" aria-label="Időjárás szűrő"></div><input id="listSearch" type="search" placeholder="Keresés helyszínre, országra…" aria-label="Kamerakereső">
     <div id="listItems"></div>
     <div id="listPager"><button type="button" id="pagePrev" aria-label="Előző oldal">‹</button><span id="pageInfo"></span><button type="button" id="pageNext" aria-label="Következő oldal">›</button></div><div id="listFooter"><span id="camCountFooter">…</span> élő kamera, gyenge eszközön egyszerre egy kamera dekódol, a következő csak váltáskor indul. Zene: Kevin MacLeod (incompetech.com), CC BY 4.0 · Időjárás: Open-Meteo. Kameraforrások a helyszínek tulajdonosai, a leírásban feltüntetve.</div>
     </div>
@@ -245,9 +278,10 @@ body.nye #startScreen h1 b{color:#f2b63c}
       <span class="sep"></span><span class="grp">Egyéb</span>
       <button type="button" id="btnNye" aria-label="Szilveszteri mód ki- és bekapcsolása" title="Szilveszteri mód">🎆<span class="lbl">Szilveszter</span></button>
       <button type="button" id="btnNyeBackup" aria-label="Szilveszteri tartalék helyszínre váltás" title="Tartalék helyszín (T)">🎆<span class="lbl">Tartalék</span></button>
+      <button type="button" id="btnGuide" aria-label="Műsormenet mutatása" title="Műsormenet (G)">📺<span class="lbl">Műsor</span></button>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
-      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.4.0" download="panorama-tv-0.4.0.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
+      <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.4.2" download="panorama-tv-0.4.2.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
       <button type="button" id="btnFs" aria-label="Teljes képernyő">⛶</button>
     </div>
   </div>
@@ -311,8 +345,55 @@ var savedQuals=loadFilterSet("panoramaQuals","panoramaQual",QUALS.map(function(x
 var savedSuns=loadFilterSet("panoramaSuns","panoramaSun",SUNS.map(function(x){return x[0];}));
 var savedWxs=loadFilterSet("panoramaWxs",null,WXS.map(function(x){return x[0];}));
 var draftCats=savedCats.slice(), draftQuals=savedQuals.slice(), draftSuns=savedSuns.slice(), draftWxs=savedWxs.slice();
+/* ---------- adásmenet: műsorblokkok (Europe/Budapest) ----------
+   Automatikus módban az óra szerinti blokk készletéből választ a
+   rotáció; kézi választás (Szűrők/Lista panel, Mentéssel) felülírja.
+   A blokk-készlet a meglévő szűrőkkel ÉS kapcsolatban van; ha a
+   metszet 30 kameránál kisebb, előbb a blokk kategória-készletére,
+   végül a normál eligible készletre esik vissza — üres/fekete soha. */
+var BLOCKS=[
+ {id:"reggeli", name:"Reggeli panoráma", from:6,  to:9,  cats:["panorama-taj","tengerpart-kikoto","hegy-sieles"]},
+ {id:"varosok", name:"Városok élőben",   from:9,  to:12, cats:["varos"]},
+ {id:"ebed",    name:"Ebédhez szól a táj",from:12,to:14, cats:["tengerpart-kikoto","panorama-taj"]},
+ {id:"vilagjaro",name:"Világjáró",       from:14, to:17, cats:null},
+ {id:"aranyora",name:"Aranyóra",         from:17, to:19, cats:["panorama-taj","tengerpart-kikoto","varos"]},
+ {id:"esti",    name:"Esti városok",     from:19, to:22, cats:["varos","tengerpart-kikoto"]},
+ {id:"ejszakai",name:"Éjszakai világ",   from:22, to:6,  cats:null}];
+var BLOCK_BIT={}; BLOCKS.forEach(function(b,i){BLOCK_BIT[b.id]=1<<i;});
+function blockById(id){for(var i=0;i<BLOCKS.length;i++)if(BLOCKS[i].id===id)return BLOCKS[i];return BLOCKS[0];}
+var bpFmt=null;
+function budapestHM(date){
+  try{
+    if(!bpFmt)bpFmt=new Intl.DateTimeFormat("hu-HU",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Europe/Budapest"});
+    var h=null,m=null,parts=bpFmt.formatToParts(date);
+    for(var i=0;i<parts.length;i++){
+      if(parts[i].type==="hour")h=Number(parts[i].value)%24;
+      if(parts[i].type==="minute")m=Number(parts[i].value);
+    }
+    if(h!==null&&m!==null)return{h:h,m:m};
+  }catch(e){}
+  return{h:date.getHours(),m:date.getMinutes()};
+}
+function blockAt(date){
+  var h=budapestHM(date).h;
+  for(var i=0;i<BLOCKS.length;i++){var b=BLOCKS[i];
+    if(b.from<b.to?(h>=b.from&&h<b.to):(h>=b.from||h<b.to))return b;}
+  return BLOCKS[BLOCKS.length-1];
+}
+var savedBlock="auto";
+try{var sb=localStorage.getItem("panoramaBlock");
+  if(sb==="auto"||BLOCK_BIT[sb])savedBlock=sb;}catch(e){}
+var draftBlock=savedBlock;
+function effectiveBlockId(date,mode){
+  mode=mode||savedBlock;
+  return mode==="auto"?blockAt(date).id:mode;
+}
+function blockTimeText(b){
+  function p(n){return (n<10?"0":"")+n+":00";}
+  return p(b.from)+"–"+p(b.to);
+}
 function sameSet(a,b){return a.length===b.length&&a.every(function(v){return b.indexOf(v)>=0;});}
-function filtersDirty(){return !(sameSet(draftCats,savedCats)&&sameSet(draftQuals,savedQuals)&&sameSet(draftSuns,savedSuns)&&sameSet(draftWxs,savedWxs));}
+function filtersDirty(){return !(sameSet(draftCats,savedCats)&&sameSet(draftQuals,savedQuals)&&sameSet(draftSuns,savedSuns)&&sameSet(draftWxs,savedWxs)&&draftBlock===savedBlock);}
 
 /* ---------- teljesítmény-index (~10006 kamerára felkészítve) ----------
    Egyszeri előszámolás: kategória/minőség bitmaszk, wx-kulcs, időzóna.
@@ -325,15 +406,16 @@ CATS.slice(1).forEach(function(x,i){CAT_BIT[x[0]]=1<<i;});
 QUALS.slice(1).forEach(function(x,i){QUAL_BIT[x[0]]=1<<i;});
 WXS.slice(1).forEach(function(x,i){WX_BIT[x[0]]=1<<i;});
 function foldText(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-var camIndex=null, searchIndexReady=false, sunMaskBucket=-1, sunMaskStamp=null, wxMaskStamp=-1;
+var camIndex=null, searchIndexReady=false, sunMaskBucket=-1, sunMaskStamp=null, wxMaskStamp=-1, blockMaskStamp=null;
 function ensureCamIndex(){
   if(camIndex)return camIndex;
   camIndex=CAMS.map(function(c){return{
     cat:CAT_BIT[c.cat||"panorama-taj"]||0,
     qual:QUAL_BIT[c.qual||"unknown"]||0,
     wxKey:(typeof c.lat==="number"&&typeof c.lon==="number")?(Math.round(c.lat*10)/10+","+(Math.round(c.lon*10)/10)):"",
-    tz:c.tz, sun:0, wx:0, search:null};});
+    tz:c.tz, sun:0, wx:0, block:0, search:null};});
   sunMaskStamp=new Int32Array(CAMS.length).fill(-1);
+  blockMaskStamp=new Int32Array(CAMS.length).fill(-1);
   return camIndex;
 }
 function ensureSearchIndex(){
@@ -366,6 +448,54 @@ function ensureSunMask(i,date){
   ensureCamIndex();
   var bucket=Math.floor(date.getTime()/900000);
   if(sunMaskStamp[i]!==bucket){sunMaskStamp[i]=bucket;camIndex[i].sun=sunMaskOf(CAMS[i],date);}
+}
+/* Blokk-tagság kameránként, 15 perces vödörben cache-elve.
+   Helyi idő a kamera tz-jéből, napkelte/napnyugta NOAA lat/lon alapján.
+   Reggeli: táj/tengerpart/hegy, ahol napkelte környéke (-60..+180p)
+   vagy helyi délelőtti világos van. Városok: város. Ebéd: tengerpart/
+   táj. Világjáró: nem forgalmi, helyben világos. Aranyóra: táj/
+   tengerpart/város, napnyugta ±60p vagy helyi kora este (17–21).
+   Esti: város/kikötő, helyi este (17–23). Éjszakai: meglévő éjszakai
+   szabály nyers készlete (helyben 07–21), tágítás az eligible-ben. */
+function blockMaskOf(i,date){
+  var cam=CAMS[i], cat=cam.cat||"panorama-taj";
+  var lh=hourInTz(cam.tz,date);
+  var daylight=false, morning=false, sunsetNear=false;
+  if(typeof cam.lat==="number"&&typeof cam.lon==="number"){
+    var st=sunTimesUTC(cam.lat,cam.lon,date);
+    if(st.rise===-1||st.set===-1){daylight=true;morning=(lh!==null&&lh<12);}
+    else if(st.rise!==null&&st.set!==null){
+      var nowMin=date.getUTCHours()*60+date.getUTCMinutes();
+      function diff(a){var d=nowMin-a;while(d>720)d-=1440;while(d<-720)d+=1440;return d;}
+      var dr=diff(st.rise), ds=diff(st.set);
+      daylight=(dr>=0&&ds<=0);
+      morning=(dr>=-60&&dr<=180)||(daylight&&lh!==null&&lh<12);
+      sunsetNear=Math.abs(ds)<=60;
+    }
+  } else if(lh!==null){ daylight=(lh>=7&&lh<19); morning=(lh>=5&&lh<12); }
+  var earlyEvening=(lh!==null&&lh>=17&&lh<21);
+  var evening=(lh!==null&&lh>=17&&lh<23);
+  var m=0;
+  if((cat==="panorama-taj"||cat==="tengerpart-kikoto"||cat==="hegy-sieles")&&morning)m|=BLOCK_BIT.reggeli;
+  if(cat==="varos")m|=BLOCK_BIT.varosok;
+  if(cat==="tengerpart-kikoto"||cat==="panorama-taj")m|=BLOCK_BIT.ebed;
+  if(cat!=="forgalmi"&&daylight)m|=BLOCK_BIT.vilagjaro;
+  if((cat==="panorama-taj"||cat==="tengerpart-kikoto"||cat==="varos")&&(sunsetNear||earlyEvening))m|=BLOCK_BIT.aranyora;
+  if((cat==="varos"||cat==="tengerpart-kikoto")&&evening)m|=BLOCK_BIT.esti;
+  if(lh!==null&&lh>=7&&lh<21)m|=BLOCK_BIT.ejszakai;
+  return m;
+}
+function ensureBlockMask(i,date){
+  ensureCamIndex();
+  var bucket=Math.floor(date.getTime()/900000);
+  if(blockMaskStamp[i]!==bucket){blockMaskStamp[i]=bucket;camIndex[i].block=blockMaskOf(i,date);}
+}
+/* Kategória-készlet helyi-idő feltétel nélkül (tágítás első lépcsője) */
+function blockCatOk(i,blockId){
+  var b=blockById(blockId), cat=CAMS[i].cat||"panorama-taj";
+  if(blockId==="vilagjaro")return cat!=="forgalmi";
+  if(blockId==="ejszakai")return true;
+  return b.cats&&b.cats.indexOf(cat)>=0;
 }
 function wxMaskOf(d){
   if(!d)return 0; var code=d.code, m=0;
@@ -406,7 +536,9 @@ function matchesIdx(i,masks){
    Gomb száma: az adott érték darabszáma a többi csoport piszkozatával. */
 function computeFacets(){
   ensureCamIndex(); ensureWxMasks();
-  var d=draftMasks(), now=new Date(), out={total:0,cat:{mind:0},qual:{mind:0},sun:{mind:0},wx:{mind:0}};
+  var d=draftMasks(), now=new Date(), out={total:0,cat:{mind:0},qual:{mind:0},sun:{mind:0},wx:{mind:0},block:{auto:0}};
+  var draftEff=effectiveBlockId(now,draftBlock), autoId=blockAt(now).id;
+  BLOCKS.forEach(function(b){out.block[b.id]=0;});
   CATS.slice(1).forEach(function(x){out.cat[x[0]]=0;});
   QUALS.slice(1).forEach(function(x){out.qual[x[0]]=0;});
   SUNS.slice(1).forEach(function(x){out.sun[x[0]]=0;});
@@ -416,11 +548,16 @@ function computeFacets(){
         wOk=!d.wx||(c.wx&d.wx)!==0;
     if((cOk&&qOk&&wOk)||(d.sun&&((qOk&&wOk)||(cOk&&wOk)||(cOk&&qOk))))ensureSunMask(i,now);
     var sOk=!d.sun||(c.sun&d.sun)!==0;
-    if(cOk&&qOk&&sOk&&wOk)out.total++;
-    if(qOk&&sOk&&wOk){out.cat.mind++; for(var v in CAT_BIT)if(c.cat&CAT_BIT[v])out.cat[v]++;}
-    if(cOk&&sOk&&wOk){out.qual.mind++; for(var v2 in QUAL_BIT)if(c.qual&QUAL_BIT[v2])out.qual[v2]++;}
-    if(cOk&&qOk&&wOk){out.sun.mind++; for(var v3 in SUN_BIT)if(c.sun&SUN_BIT[v3])out.sun[v3]++;}
-    if(cOk&&qOk&&sOk){out.wx.mind++; for(var v4 in WX_BIT)if(c.wx&WX_BIT[v4])out.wx[v4]++;}
+    ensureBlockMask(i,now);
+    var bOk=(c.block&BLOCK_BIT[draftEff])!==0;
+    if(cOk&&qOk&&sOk&&wOk&&bOk)out.total++;
+    if(qOk&&sOk&&wOk&&bOk){out.cat.mind++; for(var v in CAT_BIT)if(c.cat&CAT_BIT[v])out.cat[v]++;}
+    if(cOk&&sOk&&wOk&&bOk){out.qual.mind++; for(var v2 in QUAL_BIT)if(c.qual&QUAL_BIT[v2])out.qual[v2]++;}
+    if(cOk&&qOk&&wOk&&bOk){out.sun.mind++; for(var v3 in SUN_BIT)if(c.sun&SUN_BIT[v3])out.sun[v3]++;}
+    if(cOk&&qOk&&sOk&&bOk){out.wx.mind++; for(var v4 in WX_BIT)if(c.wx&WX_BIT[v4])out.wx[v4]++;}
+    if(cOk&&qOk&&sOk&&wOk){for(var bi=0;bi<BLOCKS.length;bi++)
+      if(c.block&BLOCK_BIT[BLOCKS[bi].id])out.block[BLOCKS[bi].id]++;
+      out.block.auto=out.block[autoId];}
   }
   return out;
 }
@@ -507,6 +644,24 @@ function buildFilterRows(focusKey){
       });
     });
   }
+  (function(){
+    var el=$("blockRow");if(!el)return;
+    var nowB=blockAt(new Date());
+    var items=[["auto","Automatikus (most: "+nowB.name+")"]].concat(
+      BLOCKS.map(function(b){return [b.id,blockTimeText(b)+" "+b.name];}));
+    el.innerHTML='<span class="filterLabel">Adásmenet – műsorblokk (egy választható, Mentéssel lép életbe)</span>'+
+      items.map(function(it){
+        var on=draftBlock===it[0], n=facets.block[it[0]]||0;
+        return '<button type="button" data-g="block" data-v="'+it[0]+'" class="'+(on?"on":"")+
+          '" aria-pressed="'+on+'">'+(on?"✓ ":"")+it[1]+" ("+n+")</button>";
+      }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){
+        draftBlock=b.getAttribute("data-v");
+        listStart=0;buildFilterRows("block:"+draftBlock);buildList();
+      });
+    });
+  })();
   row("catRow","cat","Kategória",CATS,draftCats);
   row("qualRow","qual","Minőség",QUALS,draftQuals);
   row("sunRow","sun","Napkelte / napnyugta / éjszaka",SUNS,draftSuns);
@@ -521,9 +676,11 @@ function buildFilterRows(focusKey){
   }
 }
 function saveFilters(){
-  var prevElig = eligibleCountNow();
+  var prevElig = eligibleCountNow(), prevBlock = savedBlock;
   savedCats=draftCats.slice();savedQuals=draftQuals.slice();savedSuns=draftSuns.slice();savedWxs=draftWxs.slice();
+  savedBlock=draftBlock;
   try{
+    localStorage.setItem("panoramaBlock",savedBlock);
     localStorage.setItem("panoramaCats",JSON.stringify(savedCats));
     localStorage.setItem("panoramaQuals",JSON.stringify(savedQuals));
     localStorage.setItem("panoramaSuns",JSON.stringify(savedSuns));
@@ -534,9 +691,11 @@ function saveFilters(){
   var btn=$("filterSaveBtn");if(btn)btn.focus();
   /* ha a szóló kamera nem felel meg az új mentett szűrőnek, ugorjunk megfelelőre */
   if(typeof fixNextEligibility==="function")fixNextEligibility();
-  if(typeof currentIdx==="number"&&CAMS[currentIdx]&&(prepareMasks(savedMasks()),ensureSunMask(currentIdx,new Date()),!matchesIdx(currentIdx,savedMasks()))){
+  updateBlockBadge(true);
+  if(prevBlock!==savedBlock)showGuideCard(true);
+  if(typeof currentIdx==="number"&&CAMS[currentIdx]&&!isEligibleNow(currentIdx)){
     var elig=eligibleCamsAt(new Date()).filter(function(i){return i!==currentIdx;});
-    if(elig.length&&typeof goTo==="function")goTo(elig[0]);
+    if(elig.length&&typeof goTo==="function")goTo(elig[Math.floor(Math.random()*elig.length)]);
   }
   var newElig = eligibleCountNow(), dElig = newElig - prevElig, fewerNow = CAMS.length - newElig;
   showUpdateNotice(
@@ -555,14 +714,17 @@ function invalidateEligible(){eligibleCache.key="";}
 function eligibleCamsAt(date){
   ensureCamIndex();
   var m=savedMasks();
-  var key=Math.floor(date.getTime()/900000)+"|"+m.cat+"|"+m.qual+"|"+m.sun+"|"+m.wx+"|"+wxLoadedAt;
+  var blk=effectiveBlockId(date);
+  var key=Math.floor(date.getTime()/900000)+"|"+m.cat+"|"+m.qual+"|"+m.sun+"|"+m.wx+"|"+wxLoadedAt+"|"+blk;
   if(eligibleCache.key===key&&eligibleCache.list)return eligibleCache.list;
   prepareMasks(m,date);
   var all=filteredIndices(); if(!all.length)all=CAMS.map(function(_,i){return i;});
   if(m.sun){var sunList=all.filter(function(i){ensureSunMask(i,date);return (camIndex[i].sun&m.sun)!==0;}); if(sunList.length)all=sunList;}
   if(m.wx){ if(wxLoadedAt){var wxList=all.filter(function(i){return (camIndex[i].wx&m.wx)!==0;}); if(wxList.length)all=wxList;} else fetchWx(); }
   var result=all;
-  if(isNightModeAt(date)){
+  if(blk==="ejszakai"){
+    /* meglévő éjszakai szabály: helyben nappal/kora este, fokozatos
+       tágítás, ha 30-nál kevesebb kamera maradna */
     var hours={}, bands=[[7,21],[6,22],[5,23]];
     for(var b=0;b<bands.length;b++){
       var lo=bands[b][0], hi=bands[b][1], list=[];
@@ -570,6 +732,15 @@ function eligibleCamsAt(date){
         if(!(tz in hours))hours[tz]=hourInTz(tz,date);
         var h=hours[tz]; if(h!==null&&h>=lo&&h<hi)list.push(all[n]);}
       if(list.length>=Math.min(30,all.length)){result=list;break;}
+    }
+  } else {
+    var bit=BLOCK_BIT[blk];
+    var blist=all.filter(function(i){ensureBlockMask(i,date);return (camIndex[i].block&bit)!==0;});
+    if(blist.length>=30)result=blist;
+    else{
+      var clist=all.filter(function(i){return blockCatOk(i,blk);});
+      if(clist.length>=30)result=clist;
+      /* különben a normál eligible készlet marad (üres soha) */
     }
   }
   var set={}; result.forEach(function(i){set[i]=1;});
@@ -617,6 +788,30 @@ var currentIdx = 0, nextIdx = 1, switchAt = 0, failStreak = 0;
    hibaszámláló nullázódik és a kamera azonnal visszakerül a körbe.
    Csak session-szintű állapot, erőforrás-igénye elhanyagolható. */
 var quarantine = {}, provenIdx = -1, provenAt = 0, probing = false, probeToken = 0;
+/* Bizonyított tartalékkészlet (2026-12-31 beragadás-javítás): a dwell
+   elejétől párhuzamos, decode nélküli hálózati előellenőrzés tölt fel
+   legalább 3 bizonyított jelöltet, így hibás kamerák sorozata sem
+   tudja a váltást a 26 mp-es abszolút határon túl tartani. playedOk:
+   ténylegesen lejátszott kamerák, végső tartalék. */
+var provenPool = [], playedOk = [], probeInFlight = 0, probeQueue = [],
+    probeTried = {}, probeFlying = {}, probeWaiters = [], probeRounds = 0, probeExhaustedAt = 0;
+function syncProven(){ provenIdx = provenPool.length ? provenPool[0].idx : -1; provenAt = provenPool.length ? provenPool[0].at : 0; }
+function prunePool(){
+  var now = Date.now();
+  provenPool = provenPool.filter(function(e){
+    return e.idx >= 0 && e.idx !== currentIdx && CAMS[e.idx] &&
+           now - e.at < 120000 && isEligibleNow(e.idx);
+  });
+  syncProven();
+}
+function poolRemove(idx){
+  provenPool = provenPool.filter(function(e){ return e.idx !== idx; });
+  syncProven();
+}
+function notePlayedOk(idx){
+  if (idx < 0) return;
+  playedOk = [idx].concat(playedOk.filter(function(i){ return i !== idx; })).slice(0, 8);
+}
 function isQuarantined(idx){ var q = quarantine[idx]; return !!q && q.until > Date.now(); }
 function noteCamFail(idx){
   if (idx < 0) return;
@@ -625,7 +820,7 @@ function noteCamFail(idx){
   var mins = [2, 5, 15, 30, 60][Math.min(q.fails - 1, 4)];
   q.until = Date.now() + mins * 60000;
   quarantine[idx] = q;
-  if (provenIdx === idx) provenIdx = -1;
+  poolRemove(idx);
 }
 function noteCamOk(idx){ if (idx >= 0) delete quarantine[idx]; }
 var hideTimer = 0;
@@ -745,12 +940,13 @@ function fixNextEligibility(){
   if (leavingLayer === back || back.camIdx < 0 || back.camIdx !== nextIdx) return false;
   if (back.camIdx === currentIdx || back.camIdx === manualBackIdx) return false;
   if (isEligibleNow(back.camIdx) && !isQuarantined(back.camIdx)) return false;
-  var repl = idxAfter(back.camIdx);
+  prunePool();
+  var repl = provenPool.length ? provenPool[0].idx : idxAfter(back.camIdx);
   if (repl === back.camIdx || repl === currentIdx) return false;
-  nextIdx = repl; provenIdx = -1;
+  nextIdx = repl;
   back.el.style.opacity = 0; back.el.style.zIndex = 0;
   stopLayer(back); back.camIdx = repl; back.loaded = false;
-  if (pendingSwitch) ensureProvenNext();
+  if (pendingSwitch) maybeStartBack(); else ensureProvenNext();
   return true;
 }
 var leavingLayer = null, leavingSince = 0;
@@ -859,7 +1055,6 @@ function startLayer(layer, camIdx, playNow){
    karanténba kerül; az adásban lévő kamera közben végig mozog, második
    dekódolás csak bizonyítottan élő jelöltnél, a váltás előtt indul.
    Így nincs álló kép, fekete, spinner vagy play-jel a jelöltkeresés alatt. */
-var warmLinks = [];
 function frontBufferAhead(){
   try {
     var v = front.video, b = v.buffered;
@@ -873,18 +1068,8 @@ function probeCam(camIdx, cb){
   var conn = navigator.connection || {};
   if (conn.saveData || /2g/.test(conn.effectiveType || "")){ cb(true); return; }
   try { fetchWeather(false, [cam]); } catch (e) {}
-  var origin = "";
-  try { origin = new URL(cam.stream).origin; } catch (e) {}
-  if (origin){
-    warmLinks.forEach(function(l){ l.remove(); }); warmLinks = [];
-    ["preconnect", "dns-prefetch"].forEach(function(rel){
-      var l = document.createElement("link");
-      l.rel = rel; l.href = origin; if (rel === "preconnect") l.crossOrigin = "anonymous";
-      document.head.appendChild(l); warmLinks.push(l);
-    });
-  }
   var ac = new AbortController(), done = false;
-  var killer = setTimeout(function(){ ac.abort(); }, 3500);
+  var killer = setTimeout(function(){ ac.abort(); }, 2600);
   function finish(ok){ if (done) return; done = true; clearTimeout(killer); cb(ok); }
   var opts = { signal: ac.signal, credentials: "omit", priority: "low" };
   function abs(u, base){ try { return new URL(u, base).href; } catch (e) { return u; } }
@@ -914,7 +1099,7 @@ function probeCam(camIdx, cb){
     var segs = lines(pl.text).filter(function(x){ return x[0] !== "#"; });
     if (!segs.length) throw 0;
     var seg = abs(segs[Math.max(0, segs.length - 2)], pl.url);
-    return fetch(seg, Object.assign({ cache: "force-cache", headers: { Range: "bytes=0-65535" } }, opts)).then(function(r){
+    return fetch(seg, Object.assign({ cache: "force-cache", headers: { Range: "bytes=0-32767" } }, opts)).then(function(r){
       if (!r.ok) throw 0;
       var ct = (r.headers.get("content-type") || "").toLowerCase();
       if (ct.indexOf("text/html") >= 0) throw 0;
@@ -929,56 +1114,129 @@ function probeCam(camIdx, cb){
     });
   }).then(function(){ finish(true); }).catch(function(){ finish(false); });
 }
-/* Jelöltlánc: sorban ellenőriz, a hibás karanténba megy, a következő jön.
-   Egyetlen könnyű hálózati ellenőrzés fut egyszerre, decode nélkül. */
-function ensureProvenNext(done){
-  if (typeof nyeBusy === "function" && nyeBusy()) return;
-  if (provenIdx === nextIdx && provenIdx >= 0 && Date.now() - provenAt < 30000){
-    if (done) done();
-    maybeStartBackAuto();
-    return;
+/* Jelöltkészlet: több jelölt könnyű, párhuzamos hálózati
+   előellenőrzése decode nélkül, a dwell elejétől. A hibás karanténba
+   megy, de a karantén soha nem zár ki mindent: ha csak karanténos
+   jelölt marad, a leghamarabb lejáró pihenőjű is bizonyíthat, sikerre
+   a karantén törlődik. Nincs soros lánc és nincs ping-pong: minden
+   jelölt körönként egyszer próbálkozik, a körök száma korlátozott. */
+var PROVEN_TARGET = 3, PROBE_CONC = WEAK ? 3 : 4, PROBE_MAX_ROUNDS = 3;
+function flushProbeWaiters(){
+  if (!provenPool.length && probeInFlight > 0) return;
+  var w = probeWaiters; probeWaiters = [];
+  w.forEach(function(f){ try { f(); } catch (e) {} });
+}
+function buildProbeQueue(){
+  ensureEligibleInBag(currentIdx, -1);
+  var set = eligibleSetNow(), seen = {}, first = [], quar = [];
+  function inPool(idx){ return provenPool.some(function(e){ return e.idx === idx; }); }
+  function consider(idx){
+    if (idx < 0 || idx === currentIdx || seen[idx] || probeTried[idx] ||
+        probeFlying[idx] || !set[idx] || inPool(idx)) return;
+    seen[idx] = 1;
+    (isQuarantined(idx) ? quar : first).push(idx);
   }
-  if (probing) return;
-  probing = true;
-  var token = ++probeToken, tries = 0;
-  (function attempt(){
-    if (token !== probeToken){ probing = false; return; }
-    if (nextIdx < 0 || nextIdx === currentIdx) nextIdx = idxAfter(currentIdx);
-    if (nextIdx === currentIdx || tries >= 10){ probing = false; return; }
-    if (manualBackIdx < 0 && (isQuarantined(nextIdx) || !isEligibleNow(nextIdx))){
-      nextIdx = idxAfter(nextIdx); attempt(); return;
+  for (var i = 0; i < camBag.length && first.length + quar.length < 60; i++)
+    if (camBagIn[camBag[i]]) consider(camBag[i]);
+  var list = eligibleCache.list || [];
+  for (var j = 0; j < list.length && first.length + quar.length < 60; j++) consider(list[j]);
+  quar.sort(function(a, b){
+    return (quarantine[a] ? quarantine[a].until : 0) - (quarantine[b] ? quarantine[b].until : 0);
+  });
+  /* ténylegesen lejátszott kamera előrébb kerül: végső tartalék */
+  var played = playedOk.filter(function(idx){
+    return idx !== currentIdx && set[idx] && !probeTried[idx] && !probeFlying[idx] && !inPool(idx);
+  });
+  var out = [], used = {};
+  first.slice(0, 10).concat(played, first.slice(10), quar).forEach(function(idx){
+    if (!used[idx] && out.length < 40){ used[idx] = 1; out.push(idx); }
+  });
+  return out;
+}
+function poolAdd(idx){
+  delete quarantine[idx]; /* bizonyított: karantén törölve */
+  var found = null;
+  provenPool.forEach(function(e){ if (e.idx === idx) found = e; });
+  if (found) found.at = Date.now();
+  else provenPool.push({ idx: idx, at: Date.now() });
+  prunePool();
+  if (manualBackIdx < 0 && !back.loaded && leavingLayer !== back && provenPool.length){
+    nextIdx = provenPool[0].idx;
+    if (back.camIdx !== nextIdx){ back.camIdx = nextIdx; back.loaded = false; }
+  }
+}
+function ensureProvenNext(done){
+  if (hold) return; /* kézi tartás alatt nincs probe/decode */
+  if (typeof nyeBusy === "function" && nyeBusy()) return;
+  if (done) probeWaiters.push(done);
+  prunePool();
+  if (provenPool.length >= PROVEN_TARGET){ flushProbeWaiters(); maybeStartBackAuto(); return; }
+  if (provenPool.length) flushProbeWaiters();
+  if (!probeQueue.length && probeInFlight === 0){
+    if (probeRounds >= PROBE_MAX_ROUNDS){
+      /* körök kimerültek: 10 mp szünet után új kör indulhat, így egy
+         átmeneti hálózati hiba sem zárja ki végleg a bizonyítást */
+      if (Date.now() - probeExhaustedAt < 10000){ flushProbeWaiters(); return; }
+      probeRounds = 0;
     }
-    var cand = nextIdx; tries++;
-    probeCam(cand, function(ok){
-      if (token !== probeToken){ probing = false; return; }
-      if (ok){
-        provenIdx = cand; provenAt = Date.now(); probing = false;
-        if (done) done();
-        maybeStartBackAuto();
-      } else {
-        noteCamFail(cand);
-        nextIdx = idxAfter(cand);
-        if (back.camIdx === cand && !back.loaded) back.camIdx = nextIdx;
-        attempt();
-      }
-    });
-  })();
+    probeRounds++;
+    probeTried = {};
+    probeQueue = buildProbeQueue();
+    if (!probeQueue.length){ probeExhaustedAt = Date.now(); flushProbeWaiters(); return; }
+    if (probeRounds >= PROBE_MAX_ROUNDS) probeExhaustedAt = Date.now();
+  }
+  var token = probeToken;
+  while (probeInFlight < PROBE_CONC && probeQueue.length &&
+         provenPool.length + probeInFlight < PROVEN_TARGET + 2){
+    (function(cand){
+      probeTried[cand] = 1; probeFlying[cand] = 1; probeInFlight++; probing = true;
+      probeCam(cand, function(ok){
+        probeInFlight--; delete probeFlying[cand]; probing = probeInFlight > 0;
+        if (token !== probeToken) return; /* elavult kör eredménye nem számít */
+        if (nyeBusy()) return;
+        if (ok){ poolAdd(cand); flushProbeWaiters(); maybeStartBackAuto(); }
+        else noteCamFail(cand);
+        ensureProvenNext();
+      });
+    })(probeQueue.shift());
+  }
 }
 function maybeStartBackAuto(){
   if (pendingSwitch) maybeStartBack();
-  else if (switchAt && Date.now() - switchAt >= (DWELL_SEC - 6) * 1000) maybeStartBack();
+  else if (switchAt && Date.now() - switchAt >= (DWELL_SEC - 5) * 1000) maybeStartBack();
 }
-/* Dekódolás csak bizonyított jelöltnél indul, közvetlenül váltás előtt
-   vagy függő váltásnál — addig egy dekódoló dolgozik, az adásé. */
+/* Dekódolás csak bizonyított jelöltnél indul (egy dekódoló az adásé,
+   a következő csak váltás előtt), kivéve a végső kétségbeesett esetet:
+   ha 22 mp-ig egy jelölt sem bizonyított hálózatilag (pl. CORS miatt
+   minden probe hamis negatív), a ténylegesen lejátszott tartalék vagy
+   a soron következő kamera dekódolása indul el inkább, mint hogy az
+   adás a 26 mp-es határon túl beragadjon. */
 function maybeStartBack(){
+  if (hold) return;
   if (typeof nyeBusy === "function" && nyeBusy()) return;
   if (leavingLayer === back || back.loaded) return;
-  if (back.camIdx !== nextIdx){ back.camIdx = nextIdx; back.loaded = false; }
-  if (provenIdx !== nextIdx || provenIdx < 0 || Date.now() - provenAt > 30000){
-    provenIdx = -1; ensureProvenNext(); return;
+  prunePool();
+  if (manualBackIdx >= 0){
+    nextIdx = manualBackIdx;
+  } else if (provenPool.length){
+    nextIdx = provenPool[0].idx;
+  } else {
+    ensureProvenNext();
+    var elapsed = switchAt ? Date.now() - switchAt : 0;
+    var desperate = pendingSwitch && (elapsed >= 22000 ||
+      (pendingSince && Date.now() - pendingSince >= 8000));
+    if (!desperate) return;
+    var set = eligibleSetNow(), pick = -1;
+    for (var i = 0; i < playedOk.length; i++)
+      if (playedOk[i] !== currentIdx && set[playedOk[i]] && !isQuarantined(playedOk[i])){ pick = playedOk[i]; break; }
+    if (pick < 0) pick = (nextIdx >= 0 && nextIdx !== currentIdx) ? nextIdx : idxAfter(currentIdx);
+    if (pick < 0 || pick === currentIdx) return;
+    nextIdx = pick;
   }
+  if (back.camIdx !== nextIdx){ back.camIdx = nextIdx; back.loaded = false; }
   startLayer(back, nextIdx, true);
   if (pendingSwitch) watchBackProgress();
+  ensureProvenNext(); /* tartalékkészlet újratöltése dekódolás közben is */
 }
 /* Bizonyított mozgás eseményvezérelten: képkocka-figyelő csak váltáskor,
    nem 500 ms-os polling; tartalék 80 ms-os ellenőrzés rövid ideig. */
@@ -1019,11 +1277,13 @@ function swapToNext(force){
   if (back.hls){ try { back.hls.startLoad(-1); } catch (e) {} }
   if (back.video.paused){ var sp2 = back.video.play(); if (sp2 && sp2.catch) sp2.catch(function(){}); }
   clearSwitchTimers(); pendingSince = 0;
-  var old = front;
+  var old = front, prevIdx = currentIdx;
   front = back; back = old;
   currentIdx = front.camIdx; manualBackIdx = -1; markCamPlayed(currentIdx);
   noteCamOk(currentIdx); /* siker: hibaszámláló nullázva, vissza a körbe */
-  provenIdx = -1; probeToken++; probing = false;
+  notePlayedOk(prevIdx); notePlayedOk(currentIdx);
+  poolRemove(currentIdx);
+  probeQueue = []; probeRounds = 0; /* új dwell: új bizonyítási kör, a készlet megmarad */
   front.el.style.zIndex = 2; front.el.style.opacity = 1;
   back.el.style.zIndex = 1; /* a távozó kép alul marad az átúszás alatt */
   pendingSwitch = false; pendingSince = 0;
@@ -1034,14 +1294,15 @@ function swapToNext(force){
   setTimeout(function(){
     if (back !== leaving || back.camIdx !== leavingCam) return;
     leavingLayer = null; leavingSince = 0;
-    nextIdx = idxAfter(currentIdx); provenIdx = -1;
+    prunePool();
+    nextIdx = provenPool.length ? provenPool[0].idx : idxAfter(currentIdx);
     leaving.el.style.opacity = 0; leaving.el.style.zIndex = 0;
     stopLayer(leaving);
     if (nyeBusy()){ leaving.camIdx=-1; leaving.loaded=false; return; }
     leaving.camIdx = nextIdx; leaving.loaded = false;
-    /* következő dekódolása nem indul azonnal: előbb hálózati bizonyítás
-       a dwell alatt, decode csak váltás előtt (egy dekódoló) */
-    if (pendingSwitch) ensureProvenNext();
+    /* bizonyított tartalékkészlet töltése azonnal, decode nélkül;
+       dekódolás csak váltás előtt (egy dekódoló az adásé) */
+    if (pendingSwitch) maybeStartBack(); else ensureProvenNext();
     scheduleSwitchTimers();
   }, nyeBusy() ? 120 : (WEAK ? 240 : 480));
 }
@@ -1054,7 +1315,7 @@ function requestAdvance(){
   /* előző kamera mozog tovább, amíg a következő bizonyítottan nem fut;
      bizonyítatlan jelölt dekódolása el sem indul */
   pendingSwitch = true; if (!pendingSince) pendingSince = Date.now();
-  if (back.loaded) watchBackProgress(); else ensureProvenNext();
+  if (back.loaded) watchBackProgress(); else maybeStartBack();
 }
 function goTo(camIdx){
   if (nyeBusy()) return;
@@ -1062,8 +1323,9 @@ function goTo(camIdx){
   clearSwitchTimers();
   if (back.camIdx === camIdx){ requestAdvance(); return; }
   failStreak = 0;
-  nextIdx = camIdx; manualBackIdx = camIdx; provenIdx = -1;
-  probeToken++; probing = false; /* kézi választás felülírja a karantént is */
+  nextIdx = camIdx; manualBackIdx = camIdx;
+  /* kézi választás felülírja a karantént is; a tartalékkészlet töltése
+     közben folytatódhat, de a kézi jelöltet nem írja felül */
   leavingLayer = null;
   back.el.style.opacity = 0; back.el.style.zIndex = 0;
   startLayer(back, camIdx);
@@ -1087,11 +1349,15 @@ function onFail(layer){
   if (manualBackIdx === failedIdx) manualBackIdx = -1;
   if (layer === back){
     stopLayer(back);
-    var replacement = idxAfter(failedIdx);
+    prunePool();
+    var replacement = provenPool.length ? provenPool[0].idx : idxAfter(failedIdx);
     if (replacement === currentIdx) replacement = idxAfter(replacement);
     nextIdx = replacement; back.camIdx = replacement; back.loaded = false;
-    /* cserejelölt is előbb hálózatilag bizonyít, front közben mozog */
+    /* következő bizonyított tartalék jön, front közben végig mozog;
+       ha már váltási idő van, a tartalék dekódolása azonnal indul */
     ensureProvenNext();
+    if (pendingSwitch || (switchAt && Date.now() - switchAt >= (DWELL_SEC - 5) * 1000))
+      maybeStartBack();
     return;
   }
   front.ready = false;
@@ -1106,11 +1372,48 @@ function scheduleSwitchTimers(){
   if (!started || hold || pendingSwitch || nyeBusy()) return;
   var remain = DWELL_SEC * 1000 - (Date.now() - switchAt);
   function at(ms, fn){ if (ms <= 0) fn(); else switchTimers.push(setTimeout(fn, ms)); }
-  /* dwell-13 mp: jelöltlánc hálózati bizonyítása decode nélkül;
-     dwell-5 mp: bizonyított jelölt dekódolása indul (egy dekódoló addig) */
-  at(remain - 13000, function(){ fixNextEligibility(); if (!hold) ensureProvenNext(); });
+  /* dwell eleje: bizonyított tartalékkészlet töltése párhuzamos,
+     decode nélküli előellenőrzéssel; dwell-5 mp: bizonyított jelölt
+     dekódolása indul (egy dekódoló addig); dwell+2,5 mp: eszkaláció;
+     dwell+5,4 mp (25,4 mp): abszolút határ, kényszerváltás tartalékra */
+  at(remain - 18500, function(){ fixNextEligibility(); if (!hold) ensureProvenNext(); });
   at(remain - 5000, function(){ fixNextEligibility(); if (!hold) maybeStartBack(); });
   at(remain, function(){ if (!hold) requestAdvance(); });
+  at(remain + 2500, function(){ if (!hold) escalateAdvance(); });
+  at(remain + 5400, function(){ if (!hold) forceHardAdvance(); });
+}
+/* Eszkaláció a dwell után: ha a dekódolt jelölt nem mozog, a következő
+   bizonyított tartalék jön; a front képe közben végig mozog. */
+function escalateAdvance(){
+  if (!started || hold || nyeBusy()) return;
+  if (back.camIdx >= 0 && back.camIdx !== currentIdx && back.ready &&
+      back.video.readyState >= 2){ pendingSwitch = true; swapToNext(true); return; }
+  pendingSwitch = true; if (!pendingSince) pendingSince = Date.now();
+  if (back.loaded && back.camIdx >= 0 && back.camIdx !== currentIdx &&
+      leavingLayer !== back && Date.now() - back.since > 2500){ onFail(back); return; }
+  if (!back.loaded) maybeStartBack(); else watchBackProgress();
+}
+/* ABSZOLÚT HATÁR 25,4 mp (dwell+5,4): a kamera normál adásban soha nem
+   marad 26 mp-nél tovább. Képkockával rendelkező bizonyított tartalékra
+   azonnal váltunk. Ha még képkocka sincs (totális hálózati hiba), a régi
+   mozgó kép marad látható fekete helyett, de switchAt NEM indul újra:
+   a watchdog minden ütemben eszkalál és 3 mp-enként tartalékot forgat,
+   amíg egy bizonyított tartalék mozogni nem kezd. Kézi tartás (hold) és
+   a szilveszteri kapcsolás (30 perc) kivétel. */
+function forceHardAdvance(){
+  if (!started || hold || nyeBusy() || !switchAt) return;
+  var now = Date.now();
+  if (leavingLayer === back && now - leavingSince > 2000){
+    leavingLayer = null; leavingSince = 0;
+    if (back.camIdx === currentIdx){ prunePool(); nextIdx = provenPool.length ? provenPool[0].idx : idxAfter(currentIdx); back.camIdx = nextIdx; back.loaded = false; }
+  }
+  if (back.camIdx >= 0 && back.camIdx !== currentIdx && back.video.readyState >= 2){
+    pendingSwitch = true; swapToNext(true); return;
+  }
+  pendingSwitch = true; if (!pendingSince) pendingSince = now;
+  if (back.loaded && back.camIdx >= 0 && back.camIdx !== currentIdx && leavingLayer !== back){
+    if (now - back.since > 3000) onFail(back); else watchBackProgress();
+  } else maybeStartBack();
 }
 /* belső időzítő: kapcsolódási/fagyás watchdog (a néző nem látja) */
 setInterval(function(){
@@ -1125,16 +1428,17 @@ setInterval(function(){
     }
     return;
   }
-  /* ABSZOLÚT HATÁR dwell+6 mp (26 mp): ha addig nincs bizonyított
-     következő, az előző kamera mozog tovább új dwell-lel inkább, mint
-     fagyott/fekete kép vagy bizonyítatlan csere; a váltási szándék
-     (pendingSwitch + jelöltlánc) megmarad. Kézi tartás (hold) kivétel. */
-  if (!hold && switchAt && now - switchAt > (DWELL_SEC + 6) * 1000){
-    if (leavingLayer === back && now - leavingSince > 2000){ leavingLayer = null; leavingSince = 0; }
-    if (front.ready && progAt && now - progAt < 3000){
-      switchAt = now;
-      if (!pendingSwitch) scheduleSwitchTimers(); else ensureProvenNext();
-    } else if (!pendingSwitch) requestAdvance();
+  /* ABSZOLÚT HATÁR 25,4 mp: kényszerváltás bizonyított tartalékra.
+     A régi hiba oka ez volt: itt új dwell indult (switchAt = now),
+     ezért ragadhatott be egy kamera akár 3 percre is, miközben a
+     soros probe-lánc hibás jelölteken őrölt, karantén esetén pedig
+     végtelen ping-pongba futhatott. Most switchAt soha nem indul
+     újra magától; az eszkaláció a határig tartalékot forgat. */
+  if (!hold && switchAt && now - switchAt >= (DWELL_SEC + 6) * 1000 - 600){
+    forceHardAdvance();
+    if (!pendingSwitch) return;
+  } else if (!hold && switchAt && now - switchAt >= (DWELL_SEC + 2.5) * 1000 && pendingSwitch){
+    escalateAdvance();
     if (!pendingSwitch) return;
   }
   /* képfagyás-figyelő: ha a kép nem halad, előbb élő élre ugrunk,
@@ -1159,17 +1463,27 @@ setInterval(function(){
       }
     }
   }
+  /* halott front sem maradhat sokáig: ha 7 mp alatt nincs kép és van
+     bizonyított tartalék, azonnal arra váltunk (nem várunk 20 mp-et) */
+  if (!front.ready && !hold && front.camIdx >= 0 && now - front.since > 7000 && provenPool.length){
+    onFail(front); return;
+  }
   if (!front.ready && now - front.since > CONNECT_TIMEOUT_MS){ onFail(front); return; }
-  /* bizonyított jelölt dekódolása 7 mp alatt nem indul: karantén + csere,
-     front közben végig mozog (kézi választás 12 mp türelmet kap) */
+  /* bizonyított jelölt dekódolása 3,5 mp alatt nem indul: karantén +
+     következő tartalék, front közben végig mozog. Így 15/18,5/22 mp-nél
+     három tartalék is sorra kerülhet a 25,4 mp-es határ előtt.
+     Kézi választás 12 mp türelmet kap, de a határzónában már csak 2,5-öt. */
+  var backLimit = (switchAt && now - switchAt > 21000) ? 2500
+                : (back.camIdx === manualBackIdx ? 12000 : 3500);
   if (back.loaded && back.camIdx >= 0 && !back.ready && leavingLayer !== back &&
-      now - back.since > (back.camIdx === manualBackIdx ? 12000 : 7000)){ onFail(back); return; }
+      now - back.since > backLimit){ onFail(back); return; }
   /* kész, de nem mozgó következő kép sem tarthatja vissza a váltást */
-  if (pendingSwitch && back.ready && back.camIdx >= 0 && backProgAt && now - backProgAt > 3000 && back.video.currentTime <= backProgTime + 0.04){ onFail(back); return; }
+  if (pendingSwitch && back.ready && back.camIdx >= 0 && backProgAt && now - backProgAt > 2200 && back.video.currentTime <= backProgTime + 0.04){ onFail(back); return; }
   if (pendingSwitch){
     fixNextEligibility();
     if (leavingLayer === back && now - leavingSince > 2000){ leavingLayer = null; leavingSince = 0; if (back.camIdx === currentIdx){ nextIdx = idxAfter(currentIdx); back.camIdx = nextIdx; back.loaded = false; } }
-    if (!back.loaded && back.camIdx >= 0 && leavingLayer !== back) ensureProvenNext();
+    if (!back.loaded && back.camIdx >= 0 && leavingLayer !== back) maybeStartBack();
+    else ensureProvenNext(); /* tartalék töltése a dekódolási kísérlet alatt */
     maybeSwap();
     if (!pendingSwitch) return;
     if (!pendingSince) pendingSince = now;
@@ -1181,9 +1495,9 @@ setInterval(function(){
   /* dwell letelt: váltunk akkor is, ha a front ready jelzése elveszett */
   if (elapsedSec >= DWELL_SEC){ requestAdvance(); return; }
   fixNextEligibility();
-  /* jelöltlánc bizonyítása dwell-13 mp-től hálózaton, decode csak
-     dwell-5 mp-től bizonyított jelöltnél */
-  if (elapsedSec >= DWELL_SEC - 13) ensureProvenNext();
+  /* tartalékkészlet bizonyítása a dwell elejétől hálózaton, decode
+     csak dwell-5 mp-től bizonyított jelöltnél */
+  if (elapsedSec >= 1.5) ensureProvenNext();
   if (elapsedSec >= DWELL_SEC - 5) maybeStartBack();
 }, WEAK ? 1000 : 500);
 
@@ -1439,7 +1753,59 @@ function updateSky(force){
     $("sunSet").textContent = "—"; $("sunSet").style.left = "92%";
   }
 }
+/* Bal felső diszkrét blokkjelzés + bal középső műsormenet-kártya.
+   Csak változáskor írunk DOM-ot; a kártya induláskor, minden
+   órahatáron/blokkváltáskor és kézi hívásra úszik be ~12 mp-re. */
+var lastBadgeSig="", lastBlockId="", lastGuideHour=-1, guideTimer=0;
+function updateBlockBadge(force){
+  var b=blockById(effectiveBlockId(new Date()));
+  var sig=b.id+"|"+savedBlock;
+  if(!force&&sig===lastBadgeSig)return b;
+  lastBadgeSig=sig;
+  var el=$("blockBadge");
+  if(el){
+    el.querySelector(".bbName").textContent=b.name;
+    el.querySelector(".bbTime").textContent=blockTimeText(b)+(savedBlock!=="auto"?" · kézi":"");
+  }
+  if(lastBlockId&&lastBlockId!==b.id){
+    invalidateEligible();
+    if(typeof fixNextEligibility==="function")fixNextEligibility();
+  }
+  lastBlockId=b.id;
+  return b;
+}
+function showGuideCard(manual){
+  if(!started)return;
+  if(!manual&&typeof nyeBusy==="function"&&nyeBusy())return;
+  if(!manual&&$("listPanel")&&!$("listPanel").hidden)return;
+  var eff=effectiveBlockId(new Date());
+  var html='<div class="gTitle">📺 Mai műsor</div>'+BLOCKS.map(function(b){
+    var now=b.id===eff;
+    return '<div class="gRow'+(now?" now":"")+'"><span class="gTime">'+blockTimeText(b)+
+      '</span><span class="gName">'+esc(b.name)+'</span>'+
+      (now?'<span class="gTag">MOST</span>':"")+'</div>';
+  }).join("")+'<div class="gFoot">'+(savedBlock==="auto"
+    ?"Automatikus adásmenet · blokk kézzel: Szűrők/Lista"
+    :"Kézi blokkválasztás · vissza Automatikusra: Szűrők/Lista")+'</div>';
+  var card=$("guideCard");if(!card)return;
+  card.innerHTML=html;
+  card.classList.remove("show");void card.offsetWidth;
+  card.classList.add("show");
+  clearTimeout(guideTimer);
+  guideTimer=setTimeout(function(){card.classList.remove("show");},12000);
+}
+function checkBlockClock(){
+  var hm=budapestHM(new Date());
+  updateBlockBadge(false);
+  if(lastGuideHour===-1){lastGuideHour=hm.h;return;}
+  if(hm.h!==lastGuideHour){
+    lastGuideHour=hm.h;
+    invalidateEligible();
+    if(started)showGuideCard(false);
+  }
+}
 function tickClock(){
+  checkBlockClock();
   if(!CAMS.length) return;
   updateSky(false);
   var cw = weatherById[CAMS[currentIdx].id];
@@ -1455,8 +1821,9 @@ var listQuery = "", listStart = 0, LIST_PAGE = 60;
 var listCache = {key:"", items:null};
 function filteredCams(){
   var d = draftMasks();
+  var draftEff=effectiveBlockId(new Date(),draftBlock);
   var key = d.cat+"|"+d.qual+"|"+d.sun+"|"+d.wx+"|"+listQuery+"|"
-          + Math.floor(Date.now()/900000) + "|" + wxLoadedAt;
+          + Math.floor(Date.now()/900000) + "|" + wxLoadedAt + "|" + draftEff;
   if(listCache.key===key&&listCache.items)return listCache.items;
   prepareMasks(d);
   if(listQuery)ensureSearchIndex();
@@ -1468,6 +1835,7 @@ function filteredCams(){
     if(d.qual&&(c.qual&d.qual)===0)continue;
     if(d.wx&&(c.wx&d.wx)===0)continue;
     if(d.sun){ensureSunMask(i,now); if((c.sun&d.sun)===0)continue;}
+    ensureBlockMask(i,now); if((c.block&BLOCK_BIT[draftEff])===0)continue;
     if(listQuery&&c.search.indexOf(listQuery)<0)continue;
     out.push(i);
   }
@@ -1740,7 +2108,8 @@ $("btnShuffle").addEventListener("click", function(){
   shuffleOn = !shuffleOn;
   this.classList.toggle("on", shuffleOn);
   buildOrder(currentIdx);
-  nextIdx = idxAfter(currentIdx); provenIdx = -1; probeToken++; probing = false;
+  provenPool = []; probeQueue = []; probeRounds = 0; probeToken++; syncProven();
+  nextIdx = idxAfter(currentIdx);
   if (!pendingSwitch){ leavingLayer = null; back.el.style.opacity = 0; back.el.style.zIndex = 0; stopLayer(back); back.camIdx = nextIdx; back.loaded = false; scheduleSwitchTimers(); }
   pokeControls();
 });
@@ -1796,6 +2165,7 @@ function closeListPanel(){ $("listPanel").hidden=true; focusEl($("btnList")); }
 function controlsVisible(){ var c=$("controls");
   return started&&!c.hidden&&c.style.display!=="none"; }
 function showControlsFocused(){ pokeControls(); focusEl($("btnList")); }
+$("btnGuide").addEventListener("click", function(){ showGuideCard(true); pokeControls(); });
 $("btnList").addEventListener("click", function(){
   if ($("listPanel").hidden) openListPanel(); else closeListPanel();
 });
@@ -1822,6 +2192,7 @@ document.addEventListener("keydown", function(e){
     else if (k==="Enter"){ e.preventDefault(); focusEl($("listItems").querySelector(".camItem")); }
     pokeControls(); return;
   }
+  if (k==="g"||k==="G"||k==="Guide"||k==="Info"){ e.preventDefault(); showGuideCard(true); pokeControls(); return; }
   if (panelOpen){
     if (back){ e.preventDefault(); closeListPanel(); return; }
     if (dir){ e.preventDefault(); spatialMove($("listPanel"),dir); return; }
@@ -1938,22 +2309,39 @@ function nyeNextEntry(){
     if(Date.parse(NYE_SCHEDULE[i].midnight)-60000>n-29*60000) return NYE_SCHEDULE[i];
   return null;
 }
+var nyeLineCache="";
+function nyeFmtSwitch(entry){
+  var d=new Date(Date.parse(entry.midnight)-60000);
+  return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+}
 function nyeLine(){
-  var el=$("nyeText"); if(!el)return;
+  var el=$("nyeText"), sub=$("nyeNext"); if(!el)return;
+  var main="", extra="";
   if(nyeState==="live"&&nyeEntry){
-    el.textContent="🎆 Élő kapcsolás: "+nyeChainItem(nyeEntry,nyeChainPos).place+(nyeChainPos>0?" (tartalék "+nyeChainPos+")":"")+" — "+(nyeEntry.hangulat?"éjféli hangulat":"éjfél");
-  } else if(nyeState==="prebuffer"&&nyeEntry){
-    el.textContent="🎆 Kapcsolás készül: "+nyeEntry.place+"…";
-  } else if(nyeFailMsg&&nyeNow()<nyeFailUntil){
-    el.textContent=nyeFailMsg;
-  } else {
+    main="🎆 Élő kapcsolás · "+(nyeEntry.hangulat?"éjféli hangulat":"éjfél");
+    extra=nyeChainItem(nyeEntry,nyeChainPos).place+(nyeChainPos>0?" (tartalék "+nyeChainPos+")":"");
     var nx=nyeNextEntry();
-    if(nx){
-      var d=new Date(Date.parse(nx.midnight)-60000);
-      var hh=("0"+d.getHours()).slice(-2), mm=("0"+d.getMinutes()).slice(-2);
-      el.textContent="🎆 Szilveszter élőben · következő kapcsolás "+hh+":"+mm+" — "+nx.place;
-    } else el.textContent="🎆 Boldog új évet!";
+    if(nx&&nx!==nyeEntry) extra+="\nKövetkező "+nyeFmtSwitch(nx)+" · "+nx.place;
+  } else if(nyeState==="prebuffer"&&nyeEntry){
+    main="🎆 Kapcsolás készül "+nyeFmtSwitch(nyeEntry);
+    extra=nyeEntry.place+"…";
+  } else if(nyeFailMsg&&nyeNow()<nyeFailUntil){
+    main=nyeFailMsg;
+  } else {
+    var nx2=nyeNextEntry();
+    if(nx2){
+      main="🎆 Következő kapcsolás "+nyeFmtSwitch(nx2);
+      extra=nx2.place;
+    } else main="🎆 Boldog új évet!";
   }
+  var sig=main+"|"+extra;
+  if(sig===nyeLineCache)return; /* másodpercenkénti tick nem fest újra */
+  nyeLineCache=sig;
+  el.textContent=main;
+  if(sub){ sub.textContent=""; extra.split("\n").forEach(function(line,i){
+    if(i)sub.appendChild(document.createElement("br"));
+    sub.appendChild(document.createTextNode(line));
+  }); }
 }
 
 /* Helyszíni hang szintfigyelése: van kamera, amelynek hangsávja létezik,
@@ -2062,7 +2450,8 @@ function nyeFail(entry,advanceNow){
      különben a rotáció később mégis ráugrana */
   stopLayer(back);
   back.el.style.opacity=0; back.el.style.zIndex=0;
-  nextIdx=idxAfter(currentIdx); back.camIdx=nextIdx; back.loaded=false; provenIdx=-1;
+  provenPool=[]; probeQueue=[]; probeRounds=0; syncProven();
+  nextIdx=idxAfter(currentIdx); back.camIdx=nextIdx; back.loaded=false;
   switchAt=Date.now(); scheduleSwitchTimers();
   /* B terv vége: azonnal normál adásra állunk vissza bizonyított
      jelölttel; a front képe addig marad, nincs fekete/hibaszöveg */
@@ -2309,6 +2698,9 @@ function ensureHls(cb){
 function startBroadcast(){
   if (started || !CAMS.length) return;
   started = true;
+  document.body.classList.add("started");
+  updateBlockBadge(true);
+  setTimeout(function(){ showGuideCard(false); }, 700);
   $("startScreen").hidden = true;
   $("controls").hidden = false; hideControls();
   currentIdx = takeFirstCam(); markCamPlayed(currentIdx);
