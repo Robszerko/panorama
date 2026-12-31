@@ -1856,6 +1856,10 @@ document.addEventListener("keydown", function(e){
 
 /* ===== SZILVESZTERI MÓD (csak HLS) =====
    Aktív 2026.12.31 00:00 – 2027.01.02 00:00 Europe/Budapest, automatikusan.
+   Egy kapcsolás összesen 20 perc: éjfél előtt 1 perccel kapcsol be,
+   éjfél után 19 percig marad, hogy a tűzijáték ne vágódjon el.
+   A legsűrűbb (félórás) éjféli helyszíneknél is marad 8,5 perc
+   normál adás a következő kapcsolás előpufferelése előtt.
    Teszt: ?szilveszter=teszt (alap: Budapest-kapcsolás ~90 mp múlva),
    ?szilveszter=teszt&ora=21 az adott éjféli állomáshoz. */
 var NYE_START=Date.parse("2026-12-31T00:00:00+01:00");
@@ -1909,7 +1913,7 @@ function setMusicDuck(factor,pauseAfter){
 function nyeNextEntry(){
   var n=nyeNow();
   for(var i=0;i<NYE_SCHEDULE.length;i++)
-    if(Date.parse(NYE_SCHEDULE[i].midnight)-60000>n-11*60000) return NYE_SCHEDULE[i];
+    if(Date.parse(NYE_SCHEDULE[i].midnight)-60000>n-19*60000) return NYE_SCHEDULE[i];
   return null;
 }
 function nyeLine(){
@@ -1994,7 +1998,7 @@ function nyeAudioMonitorStop(){
 }
 function nyeEnterLive(entry,usingBackup){
   nyeState="live"; nyeEntry=entry; nyeUsingBackup=usingBackup;
-  nyeLiveUntil=entry.liveUntil?Date.parse(entry.liveUntil):Date.parse(entry.midnight)+11*60000;
+  nyeLiveUntil=entry.liveUntil?Date.parse(entry.liveUntil):Date.parse(entry.midnight)+19*60000;
   hold=true; clearSwitchTimers();
   var hasAudio=usingBackup?entry.backupAudio:entry.primaryAudio;
   if(hasAudio){
