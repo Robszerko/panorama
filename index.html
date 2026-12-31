@@ -244,6 +244,7 @@ body.nye #startScreen h1 b{color:#f2b63c}
       <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Hangerő">
       <span class="sep"></span><span class="grp">Egyéb</span>
       <button type="button" id="btnNye" aria-label="Szilveszteri mód ki- és bekapcsolása" title="Szilveszteri mód">🎆<span class="lbl">Szilveszter</span></button>
+      <button type="button" id="btnNyeBackup" aria-label="Szilveszteri tartalék helyszínre váltás" title="Tartalék helyszín (T)">🎆<span class="lbl">Tartalék</span></button>
       <button type="button" id="btnList" aria-label="Kameralista">☰</button>
       <button type="button" id="btnGfx" aria-label="Grafika elrejtése vagy mutatása">◐</button>
       <a id="btnApk" class="apkLink" href="https://cherry1-blocks.tkpflix.workers.dev/blocks/panorama/panorama-tv.apk?v=0.3.9" download="panorama-tv-0.3.9.apk" aria-label="Panoráma TV Android APK letöltése" title="APK letöltése">APK</a>
@@ -1852,6 +1853,7 @@ document.addEventListener("keydown", function(e){
   else if (k==="-" ) stepRadio(-1);
   else if (k==="f" || k==="F") toggleFullscreen();
   else if (k==="m" || k==="M") $("btnMute").click();
+  else if (k==="t" || k==="T"){ if(typeof nyeManualBackup==="function") nyeManualBackup(); }
   else if (k===" "){ e.preventDefault(); $("btnHold").click(); }
 });
 
@@ -1867,7 +1869,7 @@ document.addEventListener("keydown", function(e){
    ?szilveszter=teszt&ora=21 az adott éjféli állomáshoz. */
 var NYE_START=Date.parse("2026-12-31T00:00:00+01:00");
 var NYE_END=Date.parse("2027-01-02T00:00:00+01:00");
-var NYE_SCHEDULE=[{"midnight": "2026-12-31T12:00:00+01:00", "place": "New Plymouth, Új-Zéland", "primary": "https://s128.ipcamlive.com/streams/80pjrqd7myt6gkrib/stream.m3u8", "backup": "https://s127.ipcamlive.com/streams/7f5prtmqnusfefjzh/stream.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T13:00:00+01:00", "place": "Jelizovo, Kamcsatka, Oroszország", "primary": "https://streamer.camera.rt.ru/public/master.m3u8?sid=df33ed60-4399-43fe-8069-2e42652b6fa1", "backup": null, "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2026-12-31T14:00:00+01:00", "place": "Magadan, Oroszország", "primary": "https://rec.maglan.ru:18080/hls/19119377/7c7097b18ef3b74be280/playlist.m3u8", "backup": "https://rec.maglan.ru:18080/hls/17143760/8d22b3bff2713a523709/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T14:30:00+01:00", "place": "Glenelg South / Victor Harbor, Ausztrália", "primary": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=5649ee44-5a6d-44b9-841c-a66faa436c2a&org=dit&f=.m3u8", "backup": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=880e3017-6166-415a-bc78-90875563d034&org=dit&f=.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T15:00:00+01:00", "place": "Vlagyivosztok, Oroszország", "primary": "https://cams.podryad.tv:18080/hls/3707350/21c58016541b8fc9ea2c/playlist.m3u8", "backup": "https://hls-pik.cdnvideo.ru/pik/cam527/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T16:00:00+01:00", "place": "Szöul, Dél-Korea", "primary": "https://topiscctv1.eseoul.go.kr/sd2/ch22.stream/playlist.m3u8", "backup": "https://topiscctv1.eseoul.go.kr/sd1/ch97.stream/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T17:00:00+01:00", "place": "Makaó", "primary": "https://streaming1.dsatmacau.com/traffic/m1001.m3u8", "backup": "https://streaming1.dsatmacau.com/traffic/m2173.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T18:00:00+01:00", "place": "Semarang, Indonézia", "primary": "https://livepantau.semarangkota.go.id/34e4387f-0ff0-459a-ab9d-e87b515e0b37/index.m3u8", "backup": "https://livepantau.semarangkota.go.id/e2861448-81af-46b6-a5fa-c7bb80d81850/index.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T19:00:00+01:00", "place": "Biskek, Kirgizisztán", "primary": "https://webcam.elcat.kg/Bishkek_Ala-Too_Square/index.m3u8", "backup": "https://webcam.elcat.kg/Karakol_Vezd_25_11_2019/tracks-v1/mono.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2026-12-31T19:30:00+01:00", "place": "Kolkata / Indore, India", "primary": "https://stream.aqi.in/live/0388000200c64f99ddf5.m3u8", "backup": "https://stream.aqi.in/live/0388000200c64f9cdeff.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2026-12-31T20:00:00+01:00", "place": "Almati, Kazahsztán", "primary": "https://ipcam.kz/cam1/tracks-v1/mono.m3u8", "backup": "https://flussonic.fish-net.kz/Cam_Buharjiray82_most/tracks-v1/index.fmp4.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T21:00:00+01:00", "place": "Mauritius", "primary": "https://stream.myt.mu/prod/CASERNES_CITY_CENTRE.stream_720p/playlist.m3u8", "backup": "https://camsecure.uk/HLS/villaosumare.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T22:00:00+01:00", "place": "Moszkva / Groznij, Oroszország", "primary": "https://rtsp2.videocam.online/live/CityBay4.stream/chunklist.m3u8", "backup": "https://camera.vt.ru:8888/cam1/main_stream.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2026-12-31T23:00:00+01:00", "place": "Bukarest, Románia / Mangalia", "primary": "https://s5.webcamromania.ro/piataromanab/index.m3u8", "backup": "https://w4.webcamromania.ro/orasulmangalia/index.m3u8", "primaryAudio": false, "backupAudio": true, "hangulat": false}, {"midnight": "2027-01-01T00:00:00+01:00", "place": "Budapest, Magyarország", "primary": "https://live.justbudapest.com/memfs/67a38dca-b52d-4f64-adc3-bae97205e180.m3u8", "backup": "https://cdn-004.whatsupcams.com/hls/hr_dubrovnik07.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2027-01-01T01:00:00+01:00", "place": "Ísafjörður / Húsavík, Izland", "primary": "https://bang.snerpa.is/live/live/sundahofn2.stream/playlist.m3u8", "backup": "https://vefmyndavel.nordurthing.is/app/camera2.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2027-01-01T04:00:00+01:00", "place": "Villa Gesell, Argentína", "primary": "https://cammuelle2.gesell.com.ar/playlist.m3u8", "backup": "https://cam104.gesell.com.ar/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2027-01-01T04:30:00+01:00", "place": "St. John's, Kanada", "primary": "https://2-fss-1.streamhoster.com/pl_122/201748-2036522-1/chunklist.m3u8", "backup": "https://2-fss-2.streamhoster.com/pl_126/amlst:201748-1330902/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2027-01-01T05:00:00+01:00", "place": "Barbados / Tobago", "primary": "https://stream.iwcpinc.com/IWCP_BEACH/_definst_/Paynes_Bay_1_Beachview.stream/playlist.m3u8", "backup": "https://cams1.csn-tt.com:31333/live/tab_castara.stream/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2027-01-01T06:00:00+01:00", "place": "Myrtle Beach / Fernandina Beach, USA", "primary": "https://5ab0d1d85f91f.streamlock.net/Riptydz/cam-rt-beach.stream/playlist.m3u8", "backup": "https://livebeachcam.slidersseaside.com/memfs/87d81467-0a40-4326-a8af-4e208a934616.m3u8", "primaryAudio": false, "backupAudio": true, "hangulat": false}, {"midnight": "2027-01-01T07:00:00+01:00", "place": "Clarksville / Columbia, Tennessee, USA", "primary": "https://live5.brownrice.com:444/heritage/heritage.stream/main_playlist.m3u8", "backup": "https://live5.brownrice.com:444/columbiatn/columbiatn.stream/main_playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2027-01-01T08:00:00+01:00", "place": "Aspen / Vail, USA", "primary": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=96df6124-707d-447f-b79c-47f9003e3dfd&f=.m3u8", "backup": "https://live5.brownrice.com:444/lionsheadvillage/lionsheadvillage.stream/main_playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2027-01-01T09:00:00+01:00", "place": "Las Vegas / Palm Springs, USA", "primary": "https://d1wse2.its.nv.gov:443/vegasxcd02/cd6bb3a6-cd11-49ce-8f6e-cfec36f42949_lvflirxcd03_public.stream/playlist.m3u8", "backup": "https://www.vision-environnement.com/live/pixelcaster_proxy.php?url=https://cs9.pixelcaster.com/live/aw-psat2.stream/chunks.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2027-01-01T10:00:00+01:00", "place": "Hope / Juneau, Alaszka, USA", "primary": "https://cams.portofcams.com/hope-alaska/index.m3u8", "backup": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=03709ab7-4a7b-4ac2-8bec-c1855c7402ee&f=.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2027-01-01T11:00:00+01:00", "place": "Waikīkī, Honolulu, Hawaii, USA", "primary": "https://cams.portofcams.com/east-lewers-st/index.m3u8", "backup": null, "primaryAudio": true, "backupAudio": true, "hangulat": false}];
+var NYE_SCHEDULE=[{"midnight": "2026-12-31T12:00:00+01:00", "place": "New Plymouth, Új-Zéland", "primary": "https://s128.ipcamlive.com/streams/80pjrqd7myt6gkrib/stream.m3u8", "backup": "https://s127.ipcamlive.com/streams/7f5prtmqnusfefjzh/stream.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false}, {"midnight": "2026-12-31T13:00:00+01:00", "place": "Jelizovo, Kamcsatka, Oroszország", "primary": "https://streamer.camera.rt.ru/public/master.m3u8?sid=df33ed60-4399-43fe-8069-2e42652b6fa1", "backup": null, "primaryAudio": false, "backupAudio": false, "hangulat": true}, {"midnight": "2026-12-31T14:00:00+01:00", "place": "Magadan, Oroszország", "primary": "https://rec.maglan.ru:18080/hls/19119377/7c7097b18ef3b74be280/playlist.m3u8", "backup": "https://rec.maglan.ru:18080/hls/17143760/8d22b3bff2713a523709/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Magadan, Oroszország", "stream": "https://rec.maglan.ru:18080/hls/101863/985606ad36895351906f/playlist.m3u8", "audio": false}, {"place": "Ola, Oroszország", "stream": "https://rec.maglan.ru:18080/hls/142339/689f348b48902df32e5f/playlist.m3u8", "audio": false}]}, {"midnight": "2026-12-31T14:30:00+01:00", "place": "Glenelg South / Victor Harbor, Ausztrália", "primary": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=5649ee44-5a6d-44b9-841c-a66faa436c2a&org=dit&f=.m3u8", "backup": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=880e3017-6166-415a-bc78-90875563d034&org=dit&f=.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Glenelg North, Ausztrália", "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=bd6a8a37-a873-4994-a7c0-757a306c06e4&org=dit&f=.m3u8", "audio": false}, {"place": "Brighton, Ausztrália", "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=91614f11-d9cd-4974-a36f-3cc824ac78eb&org=dit&f=.m3u8", "audio": false}]}, {"midnight": "2026-12-31T15:00:00+01:00", "place": "Vlagyivosztok, Oroszország", "primary": "https://cams.podryad.tv:18080/hls/3707350/21c58016541b8fc9ea2c/playlist.m3u8", "backup": "https://hls-pik.cdnvideo.ru/pik/cam527/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Kholdomi, Oroszország", "stream": "https://streamer.camera.rt.ru/public/variant.m3u8?sid=b68c0481-e9b4-4ad7-9f5e-a59be8f21b51", "audio": false}, {"place": "Ust-Nera, Oroszország", "stream": "https://cam.a-telecom.ru/Ust-Nera/index.m3u8", "audio": false}]}, {"midnight": "2026-12-31T16:00:00+01:00", "place": "Szöul, Dél-Korea", "primary": "https://topiscctv1.eseoul.go.kr/sd2/ch22.stream/playlist.m3u8", "backup": "https://topiscctv1.eseoul.go.kr/sd1/ch97.stream/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Sauai Park Main Entrance, Gimpo, Dél-Korea", "stream": "https://gimpo.cctvstream.net:8443/c044/playlist.m3u8", "audio": false}, {"place": "Star Plaza, Ansan, Dél-Korea", "stream": "https://its.ansan.go.kr:50004/live/1830_FHD.stream/playlist.m3u8", "audio": false}]}, {"midnight": "2026-12-31T17:00:00+01:00", "place": "Makaó", "primary": "https://streaming1.dsatmacau.com/traffic/m1001.m3u8", "backup": "https://streaming1.dsatmacau.com/traffic/m2173.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Makaó, Kína", "stream": "https://streaming1.dsatmacau.com/traffic/b1312.m3u8", "audio": false}, {"place": "Posto Fronteiriço Qingmao-A, Makaó", "stream": "https://streaming1.dsatmacau.com/traffic/m2331.m3u8", "audio": false}]}, {"midnight": "2026-12-31T18:00:00+01:00", "place": "Semarang, Indonézia", "primary": "https://livepantau.semarangkota.go.id/34e4387f-0ff0-459a-ab9d-e87b515e0b37/index.m3u8", "backup": "https://livepantau.semarangkota.go.id/e2861448-81af-46b6-a5fa-c7bb80d81850/index.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Semarang, Indonézia", "stream": "https://livepantau.semarangkota.go.id/15250c6c-ddb5-4c8b-8b3d-73db7a2fc125/index.m3u8", "audio": false}, {"place": "Bantul, Indonézia", "stream": "https://stream.bantulkab.go.id/memfs/803b3df5-f009-4b2a-8984-be6618cf9f54.m3u8", "audio": false}]}, {"midnight": "2026-12-31T19:00:00+01:00", "place": "Biskek, Kirgizisztán", "primary": "https://webcam.elcat.kg/Bishkek_Ala-Too_Square/index.m3u8", "backup": "https://webcam.elcat.kg/Karakol_Vezd_25_11_2019/tracks-v1/mono.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true, "backups": [{"place": "Biskek – Ala-Too tér, Kirgizisztán", "stream": "https://stream.kt.kg:5443/live/camera27.m3u8", "audio": false}, {"place": "Bishkek, Kirgizisztán", "stream": "https://webcam.elcat.kg/AlaArchaPark/index.m3u8", "audio": false}]}, {"midnight": "2026-12-31T19:30:00+01:00", "place": "Kolkata / Indore, India", "primary": "https://stream.aqi.in/live/0388000200c64f99ddf5.m3u8", "backup": "https://stream.aqi.in/live/0388000200c64f9cdeff.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true, "backups": [{"place": "Ahmedabad, India", "stream": "https://stream.aqi.in/live/0388000200c60ef4caff.m3u8", "audio": false}, {"place": "Badlapur, India", "stream": "https://stream.aqi.in/live/0388000200c60efacaff.m3u8", "audio": false}]}, {"midnight": "2026-12-31T20:00:00+01:00", "place": "Almati, Kazahsztán", "primary": "https://ipcam.kz/cam1/tracks-v1/mono.m3u8", "backup": "https://flussonic.fish-net.kz/Cam_Buharjiray82_most/tracks-v1/index.fmp4.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Simbulak, Kazahsztán", "stream": "https://ipcam.kz/cam5/tracks-v1/mono.m3u8", "audio": false}, {"place": "Almaty, Kazahsztán", "stream": "https://ipcam.kz/cam6/tracks-v1/mono.m3u8", "audio": false}]}, {"midnight": "2026-12-31T21:00:00+01:00", "place": "Mauritius", "primary": "https://stream.myt.mu/prod/CASERNES_CITY_CENTRE.stream_720p/playlist.m3u8", "backup": "https://camsecure.uk/HLS/villaosumare.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Mauritius, Mauritius", "stream": "https://stream.myt.mu/prod/PLAZA.stream_720p/playlist.m3u8", "audio": false}, {"place": "Mauritius, Mauritius", "stream": "https://stream.myt.mu/prod/PLACE_DARMES.stream_720p/playlist.m3u8", "audio": false}]}, {"midnight": "2026-12-31T22:00:00+01:00", "place": "Moszkva / Groznij, Oroszország", "primary": "https://rtsp2.videocam.online/live/CityBay4.stream/chunklist.m3u8", "backup": "https://camera.vt.ru:8888/cam1/main_stream.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true, "backups": [{"place": "Moszkva, Oroszország", "stream": "https://hls-pik.cdnvideo.ru/pik/cam526/playlist.m3u8", "audio": false}, {"place": "Moscow, Oroszország", "stream": "https://28.rxmx.ru/play.m3u8", "audio": false}]}, {"midnight": "2026-12-31T23:00:00+01:00", "place": "Bukarest, Románia / Mangalia", "primary": "https://s5.webcamromania.ro/piataromanab/index.m3u8", "backup": "https://w4.webcamromania.ro/orasulmangalia/index.m3u8", "primaryAudio": false, "backupAudio": true, "hangulat": false, "backups": [{"place": "Bucharest, Románia", "stream": "https://w2.webcamromania.ro/elitteskybar/index.m3u8", "audio": false}, {"place": "Ploieşti, Románia", "stream": "https://w3.webcamromania.ro/phploiesti/index.m3u8", "audio": false}]}, {"midnight": "2027-01-01T00:00:00+01:00", "place": "Budapest, Magyarország", "primary": "https://live.justbudapest.com/memfs/67a38dca-b52d-4f64-adc3-bae97205e180.m3u8", "backup": "https://cdn-004.whatsupcams.com/hls/hr_dubrovnik07.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true, "backups": [{"place": "Salgótarján, Magyarország", "stream": "https://gerda.volgyvaros.hu/hls/live.stream.m3u8", "audio": false}, {"place": "Salgótarján, Magyarország", "stream": "https://zelma.volgyvaros.hu/hls/live.stream.m3u8", "audio": false}]}, {"midnight": "2027-01-01T01:00:00+01:00", "place": "Ísafjörður / Húsavík, Izland", "primary": "https://bang.snerpa.is/live/live/sundahofn2.stream/playlist.m3u8", "backup": "https://vefmyndavel.nordurthing.is/app/camera2.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Súðavík, Izland", "stream": "https://bang.snerpa.is/live/live/sudavik1.stream/playlist.m3u8", "audio": false}, {"place": "Húsavík, Izland", "stream": "https://vefmyndavel.nordurthing.is/app/camera1.m3u8", "audio": false}]}, {"midnight": "2027-01-01T04:00:00+01:00", "place": "Villa Gesell, Argentína", "primary": "https://cammuelle2.gesell.com.ar/playlist.m3u8", "backup": "https://cam104.gesell.com.ar/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "112 y Playa (Villa Gesell), Argentína", "stream": "https://cam112yplaya.gesell.com.ar/playlist.m3u8", "audio": false}, {"place": "San Martín de los Andes, Argentína", "stream": "https://envivo.cotesma.coop/stream/s_0/stream_0.m3u8", "audio": false}]}, {"midnight": "2027-01-01T04:30:00+01:00", "place": "St. John's, Kanada", "primary": "https://2-fss-1.streamhoster.com/pl_122/201748-2036522-1/chunklist.m3u8", "backup": "https://2-fss-2.streamhoster.com/pl_126/amlst:201748-1330902/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "St. John's, Kanada", "stream": "https://1693215245.rsc.cdn77.org/f83551f128c685d4dfe980eb7aa6e3aa/tracks-v1/index.fmp4.m3u8", "audio": false}, {"place": "Torbay, Kanada", "stream": "https://1144119531.rsc.cdn77.org/c755b1513e4dd8c3ed8c91dce9f8bb62/tracks-v1/index.fmp4.m3u8", "audio": false}]}, {"midnight": "2027-01-01T05:00:00+01:00", "place": "Barbados / Tobago", "primary": "https://stream.iwcpinc.com/IWCP_BEACH/_definst_/Paynes_Bay_1_Beachview.stream/playlist.m3u8", "backup": "https://cams1.csn-tt.com:31333/live/tab_castara.stream/playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Roxborough River, Trinidad és Tobago", "stream": "https://cams1.csn-tt.com:31333/live/tab_rox.stream/playlist.m3u8", "audio": false}, {"place": "Parlatuvier Bay, Trinidad és Tobago", "stream": "https://cams1.csn-tt.com:31333/live/tab_parlatuvier.stream/playlist.m3u8", "audio": false}]}, {"midnight": "2027-01-01T06:00:00+01:00", "place": "Myrtle Beach / Fernandina Beach, USA", "primary": "https://5ab0d1d85f91f.streamlock.net/Riptydz/cam-rt-beach.stream/playlist.m3u8", "backup": "https://livebeachcam.slidersseaside.com/memfs/87d81467-0a40-4326-a8af-4e208a934616.m3u8", "primaryAudio": false, "backupAudio": true, "hangulat": false, "backups": [{"place": "Pawleys Island, Egyesült Államok", "stream": "https://live5.brownrice.com:444/pawleys1/pawleys1.stream/main_playlist.m3u8", "audio": false}, {"place": "Tybee Island, Egyesült Államok", "stream": "https://5b5d5bdb0d55e.streamlock.net/live/camera_hotel-tybee.stream/playlist.m3u8", "audio": false}]}, {"midnight": "2027-01-01T07:00:00+01:00", "place": "Clarksville / Columbia, Tennessee, USA", "primary": "https://live5.brownrice.com:444/heritage/heritage.stream/main_playlist.m3u8", "backup": "https://live5.brownrice.com:444/columbiatn/columbiatn.stream/main_playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true, "backups": [{"place": "Lebanon, Egyesült Államok", "stream": "https://live4.brownrice.com:444/lebanon1/lebanon1.stream/main_playlist.m3u8", "audio": false}, {"place": "Paducah, Egyesült Államok", "stream": "https://live.field59.com/kbsi/kbsi5/chunklist.m3u8", "audio": false}]}, {"midnight": "2027-01-01T08:00:00+01:00", "place": "Aspen / Vail, USA", "primary": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=96df6124-707d-447f-b79c-47f9003e3dfd&f=.m3u8", "backup": "https://live5.brownrice.com:444/lionsheadvillage/lionsheadvillage.stream/main_playlist.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Aspen, Egyesült Államok", "stream": "https://2-fss-2.streamhoster.com/pl_126/200612-1195858-1/chunklist.m3u8", "audio": false}, {"place": "Copper Mountain, Egyesült Államok", "stream": "https://b16.hdrelay.com/camera/0d6c3cf7-c523-41cf-9e01-0019ed77f9a3/relay/playlist.m3u8", "audio": false}]}, {"midnight": "2027-01-01T09:00:00+01:00", "place": "Las Vegas / Palm Springs, USA", "primary": "https://d1wse2.its.nv.gov:443/vegasxcd02/cd6bb3a6-cd11-49ce-8f6e-cfec36f42949_lvflirxcd03_public.stream/playlist.m3u8", "backup": "https://www.vision-environnement.com/live/pixelcaster_proxy.php?url=https://cs9.pixelcaster.com/live/aw-psat2.stream/chunks.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": false, "backups": [{"place": "Las Vegas Blvd & Spring Mountain - Sphere F1, Egyesült Államok", "stream": "https://d1wse2.its.nv.gov:443/vegasxcd02/d30da79c-c940-4369-8b3b-3cb086aaec28_lvflirxcd03_public.stream/playlist.m3u8", "audio": false}, {"place": "Rainbow Blvd & Spring Mountain Rd, Egyesült Államok", "stream": "https://d1wse2.its.nv.gov:443/vegasxcd02/da1471f2-284c-4805-bc78-a719c34fc05c_lvflirxcd02_public.stream/playlist.m3u8", "audio": false}]}, {"midnight": "2027-01-01T10:00:00+01:00", "place": "Hope / Juneau, Alaszka, USA", "primary": "https://cams.portofcams.com/hope-alaska/index.m3u8", "backup": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=03709ab7-4a7b-4ac2-8bec-c1855c7402ee&f=.m3u8", "primaryAudio": false, "backupAudio": false, "hangulat": true, "backups": [{"place": "Juneau, Egyesült Államok", "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=80e3ff33-fe45-451e-8ee6-d1330bf78473&f=.m3u8", "audio": false}, {"place": "Juneau, Egyesült Államok", "stream": "https://www.vision-environnement.com/live/hls-proxy.php?vauth=64692e4e-6677-4ee8-ac70-fb2edb9ee1aa&f=.m3u8", "audio": false}]}, {"midnight": "2027-01-01T11:00:00+01:00", "place": "Waikīkī, Honolulu, Hawaii, USA", "primary": "https://cams.portofcams.com/east-lewers-st/index.m3u8", "backup": null, "primaryAudio": true, "backupAudio": true, "hangulat": false, "backups": [{"place": "Hawaii, USA, Egyesült Államok", "stream": "https://cdn3.wowza.com/5/WTN5aDFuVUlKU1cv/W3CCHNL/TL-0338_Kuhio_and_Seaside.stream/playlist.m3u8", "audio": false}, {"place": "Hawaii, USA, Egyesült Államok", "stream": "https://cdn3.wowza.com/5/SXBEWXZIK3ZOTG5U/W1CCHNL_A/TL-0078_Kalakaua_and_Kapahulu.stream/playlist.m3u8", "audio": false}, {"place": "Aliamanu Makai, Egyesült Államok (Hawaii)", "stream": "https://cdn3.wowza.com/5/WTN5aDFuVUlKU1cv/W3CCHNL/TL-0153_Salt_Lake_and_Bouganville.stream/playlist.m3u8", "audio": false}]}];
 var nyeParams=new URLSearchParams(location.search);
 var nyeTest=nyeParams.get("szilveszter")==="teszt";
 var nyeOffset=0;
@@ -1893,9 +1895,9 @@ function nyeActive(){
   return n>=NYE_START && n<NYE_END;
 }
 var nyeState="idle"; /* idle|prebuffer|live|failed */
-var nyeEntry=null, nyeUsingBackup=false, nyeLiveUntil=0, nyeFailMsg="", nyeFailUntil=0;
-var nyeQueuedEntry=null, nyeQueuedUsingBackup=false; /* félórás helyszín: következő kapcsolás előpuffere élő adás alatt */
-var nyeBackFailed=false, nyeDead={}, nyeRescue=false, nyeRescueSince=0;
+var nyeEntry=null, nyeChainPos=0, nyeLiveUntil=0, nyeFailMsg="", nyeFailUntil=0;
+var nyeQueuedEntry=null, nyeQueuedChainPos=0; /* félórás helyszín: következő kapcsolás előpuffere élő adás alatt */
+var nyeBackFailed=false, nyeDead={}, nyeRescue=false, nyeRescueSince=0, nyeRescuePos=0;
 var nyeFrontProgCt=-1, nyeFrontProgAt=0, nyeRecoverStage=0;
 /* B terv: elsődleges hiba -> tartalék kamera; tartalék is hibás vagy
    adás közben szakad meg a jel -> azonnali visszaállás normál adásra,
@@ -1906,6 +1908,17 @@ function camIdxByStream(url){
   for(var i=0;i<CAMS.length;i++) if(CAMS[i].stream===url) return i;
   return -1;
 }
+/* Tartaléklánc: elsődleges + legalább 3 bizonyított tartalék helyszín
+   azonos időzónából; automatikus és kézi (Tartalék gomb / T) váltással. */
+function nyeChain(entry){
+  var c=[{stream:entry.primary,audio:!!entry.primaryAudio,place:entry.place}];
+  if(entry.backup)c.push({stream:entry.backup,audio:!!entry.backupAudio,place:entry.place});
+  (entry.backups||[]).forEach(function(b){c.push({stream:b.stream,audio:!!b.audio,place:b.place||entry.place});});
+  var seen={},out=[];
+  c.forEach(function(x){if(x.stream&&!seen[x.stream]){seen[x.stream]=true;out.push(x);}});
+  return out;
+}
+function nyeChainItem(entry,pos){var c=nyeChain(entry);return c[Math.min(pos,c.length-1)];}
 function setMusicDuck(factor,pauseAfter){
   musicDuck=factor;
   clearInterval(musicDuckTimer);
@@ -1928,7 +1941,7 @@ function nyeNextEntry(){
 function nyeLine(){
   var el=$("nyeText"); if(!el)return;
   if(nyeState==="live"&&nyeEntry){
-    el.textContent="🎆 Élő kapcsolás: "+nyeEntry.place+" — "+(nyeEntry.hangulat?"éjféli hangulat":"éjfél");
+    el.textContent="🎆 Élő kapcsolás: "+nyeChainItem(nyeEntry,nyeChainPos).place+(nyeChainPos>0?" (tartalék "+nyeChainPos+")":"")+" — "+(nyeEntry.hangulat?"éjféli hangulat":"éjfél");
   } else if(nyeState==="prebuffer"&&nyeEntry){
     el.textContent="🎆 Kapcsolás készül: "+nyeEntry.place+"…";
   } else if(nyeFailMsg&&nyeNow()<nyeFailUntil){
@@ -2005,14 +2018,14 @@ function nyeAudioMonitorStop(){
   if(nyeAudioTimer){ clearInterval(nyeAudioTimer); nyeAudioTimer=0; }
   nyeAudioSilent=false;
 }
-function nyeEnterLive(entry,usingBackup){
-  nyeState="live"; nyeEntry=entry; nyeUsingBackup=usingBackup;
-  nyeQueuedEntry=null; nyeQueuedUsingBackup=false;
+function nyeEnterLive(entry,pos){
+  nyeState="live"; nyeEntry=entry; nyeChainPos=pos||0;
+  nyeQueuedEntry=null; nyeQueuedChainPos=0;
   nyeRescue=false; nyeBackFailed=false; nyeRecoverStage=0;
   nyeFrontProgCt=-1; nyeFrontProgAt=Date.now();
   nyeLiveUntil=entry.liveUntil?Date.parse(entry.liveUntil):Date.parse(entry.midnight)+29*60000;
   hold=true; clearSwitchTimers();
-  var hasAudio=usingBackup?entry.backupAudio:entry.primaryAudio;
+  var hasAudio=nyeChainItem(entry,nyeChainPos).audio;
   if(hasAudio){
     front.video.muted=false; front.video.volume=muted?0:Math.max(volume,0.7);
     var p=front.video.play(); if(p&&p.catch)p.catch(function(){});
@@ -2027,7 +2040,7 @@ function nyeEnterLive(entry,usingBackup){
 function nyeExit(resume){
   if(nyeState==="idle")return;
   nyeAudioMonitorStop();
-  nyeState="idle"; nyeEntry=null; nyeQueuedEntry=null; nyeQueuedUsingBackup=false; nyeRescue=false;
+  nyeState="idle"; nyeEntry=null; nyeQueuedEntry=null; nyeQueuedChainPos=0; nyeRescue=false;
   front.video.muted=true;
   setMusicDuck(1,false);
   hold=false; switchAt=Date.now();
@@ -2041,7 +2054,7 @@ function nyeManualOverride(){
 function nyeFail(entry,advanceNow){
   nyeAudioMonitorStop();
   if(entry) nyeDead[entry.midnight+"|"+entry.place]=true; /* nem próbáljuk újra ugyanazt a kapcsolást */
-  nyeState="idle"; nyeEntry=null; nyeQueuedEntry=null; nyeQueuedUsingBackup=false; nyeRescue=false; nyeBackFailed=false;
+  nyeState="idle"; nyeEntry=null; nyeQueuedEntry=null; nyeQueuedChainPos=0; nyeRescue=false; nyeBackFailed=false;
   front.video.muted=true; setMusicDuck(1,false);
   nyeFailMsg=""; nyeFailUntil=0; /* hibaszöveg nem kerül adásba: régi kép marad csendben */
   hold=false; pendingSwitch=false; pendingSince=0; manualBackIdx=-1;
@@ -2056,23 +2069,44 @@ function nyeFail(entry,advanceNow){
   if (started && (advanceNow || !front.ready || front.video.readyState<2)) requestAdvance();
   nyeLine();
 }
-function nyeStartBackup(entry){
-  var bIdx=entry&&entry.backup?camIdxByStream(entry.backup):-1;
-  if(bIdx<0||bIdx===currentIdx) return false;
-  nextIdx=bIdx; manualBackIdx=bIdx; pendingSwitch=false;
-  nyeBackCt=-1; nyeBackMoving=false; nyeBackFailed=false;
-  back.el.style.opacity=0; back.el.style.zIndex=0;
-  startLayer(back,bIdx,true);
-  return true;
+function nyeStartBackup(entry,fromPos){
+  var chain=nyeChain(entry);
+  for(var pos=(fromPos||0)+1;pos<chain.length;pos++){
+    var bIdx=camIdxByStream(chain[pos].stream);
+    if(bIdx<0||bIdx===currentIdx) continue;
+    nextIdx=bIdx; manualBackIdx=bIdx; pendingSwitch=false;
+    nyeBackCt=-1; nyeBackMoving=false; nyeBackFailed=false;
+    back.el.style.opacity=0; back.el.style.zIndex=0;
+    startLayer(back,bIdx,true);
+    return pos;
+  }
+  return -1;
+}
+function nyeManualBackup(){
+  if(nyeState==="live"&&nyeQueuedEntry){
+    var qp=nyeStartBackup(nyeQueuedEntry,nyeQueuedChainPos);
+    if(qp>0)nyeQueuedChainPos=qp;
+    nyeLine(); return;
+  }
+  if(nyeState==="live"&&nyeEntry&&!nyeRescue){
+    nyeRescue=true; nyeRescueSince=Date.now();
+    var rp=nyeStartBackup(nyeEntry,nyeChainPos);
+    if(rp>0){nyeRescuePos=rp; nyeLine(); return;}
+    nyeRescue=false; nyeLine(); return;
+  }
+  if(nyeState==="prebuffer"&&nyeEntry){
+    var pp=nyeStartBackup(nyeEntry,nyeChainPos);
+    if(pp>0)nyeChainPos=pp;
+    nyeLine();
+  }
 }
 function nyeLiveSignalLost(){
   if(nyeState!=="live"||!nyeEntry||nyeQueuedEntry) return;
-  if(nyeRescue){ var e1=nyeEntry; nyeFail(e1,true); return; } /* tartalék is kiesett */
-  if(!nyeUsingBackup&&nyeEntry.backup){
-    nyeRescue=true; nyeRescueSince=Date.now();
-    if(nyeStartBackup(nyeEntry)) return;
-    nyeRescue=false;
-  }
+  var fromPos=nyeRescue?nyeRescuePos:nyeChainPos;
+  nyeRescue=true; nyeRescueSince=Date.now();
+  var np=nyeStartBackup(nyeEntry,fromPos);
+  if(np>0){nyeRescuePos=np; return;}
+  nyeRescue=false;
   var e2=nyeEntry; nyeFail(e2,true); /* nincs tartalék: vissza normál adásra */
 }
 function nyeTick(){
@@ -2094,7 +2128,7 @@ function nyeTick(){
         }
       }
       if(back.camIdx>=0&&nyeBackMoving){
-        var rEntry=nyeEntry; pendingSwitch=false; swapToNext(true); nyeEnterLive(rEntry,true); return;
+        var rEntry=nyeEntry,rPos=nyeRescuePos; pendingSwitch=false; swapToNext(true); nyeEnterLive(rEntry,rPos); return;
       }
       nyeLine(); return;
     }
@@ -2120,7 +2154,7 @@ function nyeTick(){
         if(qe!==nyeEntry&&!nyeDead[qe.midnight+"|"+qe.place]&&n>=qsw-90000&&n<qsw+10000&&qsw<=nyeLiveUntil+60000){
           var qidx=camIdxByStream(qe.primary);
           if(qidx>=0){
-            nyeQueuedEntry=qe; nyeQueuedUsingBackup=false;
+            nyeQueuedEntry=qe; nyeQueuedChainPos=0;
             nyeBackCt=-1; nyeBackMoving=false; nyeBackFailed=false;
             if(qidx!==currentIdx){
               nextIdx=qidx; manualBackIdx=qidx; pendingSwitch=false;
@@ -2134,12 +2168,13 @@ function nyeTick(){
     }
     if(nyeQueuedEntry){
       var qsw2=Date.parse(nyeQueuedEntry.midnight)-60000;
-      var qWant=camIdxByStream(nyeQueuedUsingBackup?nyeQueuedEntry.backup:nyeQueuedEntry.primary);
-      if(qWant>=0&&qWant===currentIdx&&n>=qsw2){ nyeEnterLive(nyeQueuedEntry,nyeQueuedUsingBackup); return; }
+      var qWant=camIdxByStream(nyeChainItem(nyeQueuedEntry,nyeQueuedChainPos).stream);
+      if(qWant>=0&&qWant===currentIdx&&n>=qsw2){ nyeEnterLive(nyeQueuedEntry,nyeQueuedChainPos); return; }
       if(nyeBackFailed){
-        if(!nyeQueuedUsingBackup&&nyeQueuedEntry.backup&&nyeStartBackup(nyeQueuedEntry)){ nyeQueuedUsingBackup=true; nyeLine(); return; }
+        var qnp=nyeStartBackup(nyeQueuedEntry,nyeQueuedChainPos);
+        if(qnp>0){ nyeQueuedChainPos=qnp; nyeLine(); return; }
         var qDead=nyeQueuedEntry; nyeDead[qDead.midnight+"|"+qDead.place]=true;
-        nyeQueuedEntry=null; nyeQueuedUsingBackup=false; nyeBackFailed=false;
+        nyeQueuedEntry=null; nyeQueuedChainPos=0; nyeBackFailed=false;
         stopLayer(back); back.el.style.opacity=0; back.el.style.zIndex=0;
         if(n>=nyeLiveUntil){ nyeExit(true); }
         nyeLine(); return; /* előző helyszín marad lejáratig, utána normál adás */
@@ -2160,18 +2195,15 @@ function nyeTick(){
         startLayer(back,qWant,n>=qsw2-12000); nyeLine(); return;
       }
       if(back.camIdx>=0&&nyeBackMoving&&n>=qsw2){
-        var qEntry=nyeQueuedEntry, qUb=nyeQueuedUsingBackup;
+        var qEntry=nyeQueuedEntry, qUb=nyeQueuedChainPos;
         pendingSwitch=false;
         swapToNext(true);
         nyeEnterLive(qEntry,qUb);
         return;
       }
-      if(!nyeQueuedUsingBackup&&n>=qsw2+8000&&nyeQueuedEntry.backup){
-        var qbIdx=camIdxByStream(nyeQueuedEntry.backup);
-        if(qbIdx>=0){ nyeQueuedUsingBackup=true; nextIdx=qbIdx; manualBackIdx=qbIdx;
-          nyeBackCt=-1; nyeBackMoving=false;
-          back.el.style.opacity=0; back.el.style.zIndex=0;
-          startLayer(back,qbIdx,true); nyeLine(); return; }
+      if(n>=qsw2+8000&&nyeQueuedChainPos===0){
+        var qtp=nyeStartBackup(nyeQueuedEntry,0);
+        if(qtp>0){ nyeQueuedChainPos=qtp; nyeLine(); return; }
       }
       if(n>=qsw2+55000){ var qFail=nyeQueuedEntry; nyeFail(qFail,true); return; }
       nyeLine(); return; /* átadás folyamatban: front marad, nincs kilépés/ütközés */
@@ -2182,7 +2214,8 @@ function nyeTick(){
   if(nyeState==="prebuffer"&&nyeEntry){
     var sw=Date.parse(nyeEntry.midnight)-60000;
     if(nyeBackFailed){
-      if(!nyeUsingBackup&&nyeEntry.backup&&nyeStartBackup(nyeEntry)){ nyeUsingBackup=true; nyeLine(); return; }
+      var pnp=nyeStartBackup(nyeEntry,nyeChainPos);
+      if(pnp>0){ nyeChainPos=pnp; nyeLine(); return; }
       var pFail=nyeEntry; nyeFail(pFail,false); return; /* front normál kamera mozog tovább */
     }
     /* előpufferelt réteg életben tartása: ha megállt, újraindítjuk;
@@ -2199,7 +2232,7 @@ function nyeTick(){
         if(nyeBackCt<0 || bct!==nyeBackCt) nyeBackCt=bct;
       }
     }
-    var wantIdx=camIdxByStream(nyeUsingBackup?nyeEntry.backup:nyeEntry.primary);
+    var wantIdx=camIdxByStream(nyeChainItem(nyeEntry,nyeChainPos).stream);
     if(wantIdx>=0&&back.camIdx!==wantIdx){
       /* valami lecserélte a back réteget: visszaállítjuk a kapcsolás kameráját */
       nextIdx=wantIdx; manualBackIdx=wantIdx; pendingSwitch=false;
@@ -2211,18 +2244,15 @@ function nyeTick(){
     var frontBroken = front.camIdx<0 || (front.video.readyState<2 && Date.now()-front.since>8000) ||
       (front.ready && nyeFrontCtAt && Date.now()-nyeFrontCtAt>10000 && front.video.readyState<3);
     if(back.camIdx>=0&&nyeBackMoving&&(n>=sw||frontBroken)){
-      var entry=nyeEntry,ub=nyeUsingBackup;
+      var entry=nyeEntry,ub=nyeChainPos;
       pendingSwitch=false;
       swapToNext(true);
       nyeEnterLive(entry,ub);
       return;
     }
-    if(!nyeUsingBackup&&n>=sw+8000&&nyeEntry.backup){
-      var bIdx=camIdxByStream(nyeEntry.backup);
-      if(bIdx>=0){ nyeUsingBackup=true; nextIdx=bIdx; manualBackIdx=bIdx;
-        nyeBackCt=-1; nyeBackMoving=false;
-        back.el.style.opacity=0; back.el.style.zIndex=0;
-        startLayer(back,bIdx,true); nyeLine(); return; }
+    if(n>=sw+8000&&nyeChainPos===0){
+      var tp=nyeStartBackup(nyeEntry,0);
+      if(tp>0){ nyeChainPos=tp; nyeLine(); return; }
     }
     if(n>=sw+55000){ var e2=nyeEntry; nyeFail(e2,false); return; }
     nyeLine(); return;
@@ -2233,8 +2263,8 @@ function nyeTick(){
     if(!nyeDead[en.midnight+"|"+en.place]&&n>=swt-90000&&n<swt+10000){
       var idx=camIdxByStream(en.primary);
       if(idx<0){ nyeFail(en); return; }
-      if(idx===currentIdx){ nyeEnterLive(en,false); return; }
-      nyeState="prebuffer"; nyeEntry=en; nyeUsingBackup=false; hold=true;
+      if(idx===currentIdx){ nyeEnterLive(en,0); return; }
+      nyeState="prebuffer"; nyeEntry=en; nyeChainPos=0; hold=true;
       clearSwitchTimers(); pendingSwitch=false;
       nextIdx=idx; manualBackIdx=idx; provenIdx=-1;
       leavingLayer=null; nyeBackCt=-1; nyeBackMoving=false; nyeBackFailed=false;
@@ -2252,6 +2282,8 @@ function nyeTick(){
 setInterval(nyeTick,1000);
 (function(){
   var btn=$("btnNye");
+  var bbtn=$("btnNyeBackup");
+  if(bbtn)bbtn.addEventListener("click",function(){ nyeManualBackup(); pokeControls(); });
   if(btn)btn.addEventListener("click",function(){
     nyeOverride=!nyeActive();
     if(!nyeOverride&&nyeState!=="idle")nyeExit(true);
